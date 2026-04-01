@@ -1,0 +1,104 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:quick_actions/quick_actions.dart';
+import 'screens/home_screen.dart';
+import 'screens/stop_detail_screen.dart';
+import 'services/favourites_service.dart';
+
+class WhereIsMyBusApp extends StatefulWidget {
+  const WhereIsMyBusApp({super.key});
+
+  @override
+  State<WhereIsMyBusApp> createState() => _WhereIsMyBusAppState();
+}
+
+class _WhereIsMyBusAppState extends State<WhereIsMyBusApp>
+    with WidgetsBindingObserver {
+  final _navigatorKey = GlobalKey<NavigatorState>();
+  final QuickActions _quickActions = const QuickActions();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _setupQuickActions();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) {
+      _updateQuickActionItems();
+    }
+  }
+
+  void _setupQuickActions() {
+    _quickActions.initialize((type) {
+      // type format: "busStopCode_serviceNo"
+      final parts = type.split('_');
+      if (parts.length >= 2) {
+        final busStopCode = parts[0];
+        final serviceNo = parts.sublist(1).join('_');
+        final favs = context.read<FavouritesService>();
+        final fav = favs.all
+            .where(
+              (f) => f.busStopCode == busStopCode && f.serviceNo == serviceNo,
+            )
+            .firstOrNull;
+        final description = fav?.stopDescription ?? busStopCode;
+        _navigatorKey.currentState?.push(
+          MaterialPageRoute(
+            builder: (_) => StopDetailScreen(
+              busStopCode: busStopCode,
+              stopDescription: description,
+            ),
+          ),
+        );
+      }
+    });
+    _updateQuickActionItems();
+  }
+
+  void _updateQuickActionItems() {
+    final favs = context.read<FavouritesService>().topFavourites(4);
+    _quickActions.setShortcutItems(
+      favs
+          .map((f) => ShortcutItem(
+                type: '${f.busStopCode}_${f.serviceNo}',
+                localizedTitle: '${f.serviceNo} @ ${f.stopDescription}',
+                icon: 'bus_icon',
+              ))
+          .toList(),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      navigatorKey: _navigatorKey,
+      title: 'Where Is My Bus',
+      theme: ThemeData(
+        colorSchemeSeed: Colors.blue,
+        useMaterial3: true,
+        scaffoldBackgroundColor: Colors.grey[50],
+        appBarTheme: AppBarTheme(
+          backgroundColor: Colors.grey[50],
+          foregroundColor: Colors.black87,
+        ),
+        cardTheme: CardThemeData(
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: BorderSide(color: Colors.grey[200]!),
+          ),
+        ),
+      ),
+      home: const HomeScreen(),
+    );
+  }
+}
