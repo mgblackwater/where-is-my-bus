@@ -22,8 +22,8 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  void _navigateToStopDetail(String busStopCode, String description) {
-    Navigator.push(
+  Future<void> _navigateToStopDetail(String busStopCode, String description) async {
+    await Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => StopDetailScreen(
@@ -31,9 +31,9 @@ class _HomeScreenState extends State<HomeScreen> {
           stopDescription: description,
         ),
       ),
-    ).then((_) {
-      context.read<HomeProvider>().refreshFavouriteArrivals();
-    });
+    );
+    if (!mounted) return;
+    context.read<HomeProvider>().refreshFavouriteArrivals();
   }
 
   @override
