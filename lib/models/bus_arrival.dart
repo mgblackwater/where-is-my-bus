@@ -28,6 +28,34 @@ class ArrivalInfo {
     return mins == 0 ? 'Arr' : '$mins min';
   }
 
+  /// Returns a short label for the bus type (e.g. 'SD', 'DD', 'BD').
+  String get typeShort {
+    switch (type) {
+      case 'SD':
+        return 'SD';
+      case 'DD':
+        return 'DD';
+      case 'BD':
+        return 'BD';
+      default:
+        return type;
+    }
+  }
+
+  /// Returns a human-readable description of the passenger load.
+  String get loadDescription {
+    switch (load) {
+      case 'SEA':
+        return 'Seats available';
+      case 'SDA':
+        return 'Standing available';
+      case 'LSD':
+        return 'Limited standing';
+      default:
+        return load;
+    }
+  }
+
   factory ArrivalInfo.fromJson(Map<String, dynamic> json) {
     return ArrivalInfo(
       estimatedArrival: DateTime.parse(json['EstimatedArrival'] as String),
