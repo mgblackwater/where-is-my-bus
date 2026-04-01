@@ -1,0 +1,146 @@
+import 'dart:async';
+import 'package:flutter/foundation.dart';
+import 'package:geolocator/geolocator.dart';
+import '../models/bus_arrival.dart';
+import '../models/bus_stop.dart';
+import '../models/favourite.dart';
+import '../services/bus_stop_cache_service.dart';
+import '../services/favourites_service.dart';
+import '../services/location_service.dart';
+import '../services/lta_api_service.dart';
+
+class HomeProvider extends ChangeNotifier {
+  final LtaApiService _api;
+  final FavouritesService _favouritesService;
+  final BusStopCacheService _busStopCache;
+  final LocationService _locationService;
+
+  Map<String, List<BusArrival>> _favouriteArrivals = {};
+  Map<String, List<BusArrival>> get favouriteArrivals => _favouriteArrivals;
+
+  List<BusStop> _nearbyStops = [];
+  List<BusStop> get nearbyStops => _nearbyStops;
+
+  double? _currentLat;
+  double? _currentLng;
+  double? get currentLat => _currentLat;
+  double? get currentLng => _currentLng;
+
+  bool _isLoadingFavourites = false;
+  bool get isLoadingFavourites => _isLoadingFavourites;
+
+  bool _isLoadingNearby = false;
+  bool get isLoadingNearby => _isLoadingNearby;
+
+  String? _error;
+  String? get error => _error;
+
+  String? _locationError;
+  String? get locationError => _locationError;
+
+  Timer? _refreshTimer;
+
+  HomeProvider({
+    required LtaApiService api,
+    required FavouritesService favouritesService,
+    required BusStopCacheService busStopCache,
+    required LocationService locationService,
+  })  : _api = api,
+        _favouritesService = favouritesService,
+        _busStopCache = busStopCache,
+        _locationService = locationService;
+
+  List<Favourite> get favourites => _favouritesService.all;
+
+  Future<void> init() async {
+    await _busStopCache.loadStops();
+    await refresh();
+    _startAutoRefresh();
+  }
+
+  void _startAutoRefresh() {
+    _refreshTimer?.cancel();
+    _refreshTimer = Timer.periodic(
+      const Duration(seconds: 30),
+      (_) => refreshFavouriteArrivals(),
+    );
+  }
+
+  Future<void> refresh() async {
+    await Future.wait([
+      refreshFavouriteArrivals(),
+      refreshNearbyStops(),
+    ]);
+  }
+
+  Future<void> refreshFavouriteArrivals() async {
+    final favs = _favouritesService.all;
+    if (favs.isEmpty) {
+      _favouriteArrivals = {};
+      notifyListeners();
+      return;
+    }
+
+    _isLoadingFavourites = true;
+    _error = null;
+    notifyListeners();
+
+    try {
+      final arrivals = <String, List<BusArrival>>{};
+      final stopCodes = favs.map((f) => f.busStopCode).toSet();
+      for (final stopCode in stopCodes) {
+        arrivals[stopCode] = await _api.fetchBusArrivals(stopCode);
+      }
+      _favouriteArrivals = arrivals;
+    } catch (e) {
+      _error = 'Failed to load arrival times';
+    } finally {
+      _isLoadingFavourites = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> refreshNearbyStops() async {
+    _isLoadingNearby = true;
+    _locationError = null;
+    notifyListeners();
+
+    try {
+      final position = await _locationService.getCurrentPosition();
+      _currentLat = position.latitude;
+      _currentLng = position.longitude;
+      _nearbyStops = _busStopCache.getNearbyStops(
+        position.latitude,
+        position.longitude,
+      );
+    } on LocationServiceDisabledException {
+      _locationError = 'Location services are disabled. Please enable GPS.';
+    } on PermissionDeniedException {
+      _locationError = 'Location permission denied. Please enable in Settings.';
+    } catch (e) {
+      _locationError = 'Unable to get your location';
+    } finally {
+      _isLoadingNearby = false;
+      notifyListeners();
+    }
+  }
+
+  BusArrival? getArrivalForFavourite(Favourite fav) {
+    final arrivals = _favouriteArrivals[fav.busStopCode];
+    if (arrivals == null) return null;
+    return arrivals
+        .cast<BusArrival?>()
+        .firstWhere((a) => a!.serviceNo == fav.serviceNo, orElse: () => null);
+  }
+
+  double? distanceToStop(BusStop stop) {
+    if (_currentLat == null || _currentLng == null) return null;
+    return _busStopCache.distanceTo(_currentLat!, _currentLng!, stop);
+  }
+
+  @override
+  void dispose() {
+    _refreshTimer?.cancel();
+    super.dispose();
+  }
+}
