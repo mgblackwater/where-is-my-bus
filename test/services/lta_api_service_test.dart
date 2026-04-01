@@ -1,7 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:where_is_my_bus/models/bus_arrival.dart';
-import 'package:where_is_my_bus/models/bus_stop.dart';
 import 'package:where_is_my_bus/services/lta_api_service.dart';
 
 class FakeInterceptor extends Interceptor {

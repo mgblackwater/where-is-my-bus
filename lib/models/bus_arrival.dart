@@ -22,7 +22,7 @@ class ArrivalInfo {
   }
 
   /// Returns 'Arr' when the bus is arriving (0 minutes away),
-  /// otherwise returns '<n> min'.
+  /// otherwise returns 'n min'.
   String get displayText {
     final mins = minutesAway;
     return mins == 0 ? 'Arr' : '$mins min';
