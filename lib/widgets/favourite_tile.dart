@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/bus_arrival.dart';
 import '../models/favourite.dart';
 import 'arrival_time_text.dart';
+import 'load_indicator.dart';
 
 class FavouriteTile extends StatelessWidget {
   final Favourite favourite;
@@ -40,10 +41,7 @@ class FavouriteTile extends StatelessWidget {
         ),
         title: Text(favourite.stopDescription),
         subtitle: arrival?.nextBus != null
-            ? Text(
-                '${arrival!.nextBus!.typeShort} · ${arrival!.nextBus!.loadDescription}',
-                style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-              )
+            ? LoadIndicator(arrival: arrival!.nextBus!)
             : null,
         trailing: arrival != null
             ? Row(
