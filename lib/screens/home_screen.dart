@@ -73,6 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         return FavouriteTile(
                           favourite: fav,
                           arrival: arrival,
+                          isLoaded: !provider.isLoadingFavourites,
                           onTap: () => _navigateToStopDetail(
                             fav.busStopCode,
                             fav.stopDescription,

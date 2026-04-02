@@ -7,12 +7,14 @@ import 'load_indicator.dart';
 class FavouriteTile extends StatelessWidget {
   final Favourite favourite;
   final BusArrival? arrival;
+  final bool isLoaded;
   final VoidCallback onTap;
 
   const FavouriteTile({
     super.key,
     required this.favourite,
     this.arrival,
+    this.isLoaded = false,
     required this.onTap,
   });
 
@@ -80,6 +82,15 @@ class FavouriteTile extends StatelessWidget {
                       ArrivalTimeText(arrival: arrival?.nextBus3),
                     ],
                   ],
+                )
+              else if (isLoaded)
+                Text(
+                  'Not operating',
+                  style: TextStyle(
+                    color: Colors.grey[400],
+                    fontSize: 12,
+                    fontStyle: FontStyle.italic,
+                  ),
                 )
               else
                 const SizedBox(
