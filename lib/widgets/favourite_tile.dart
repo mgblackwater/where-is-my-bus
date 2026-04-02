@@ -20,49 +20,76 @@ class FavouriteTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      child: ListTile(
+      child: InkWell(
         onTap: onTap,
-        leading: Container(
-          width: 48,
-          height: 48,
-          decoration: BoxDecoration(
-            color: Colors.blue,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          alignment: Alignment.center,
-          child: Text(
-            favourite.serviceNo,
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-              fontSize: 16,
-            ),
+        borderRadius: BorderRadius.circular(12),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: [
+              // Bus number badge
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: Colors.blue,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                alignment: Alignment.center,
+                child: Text(
+                  favourite.serviceNo,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              // Stop name + bus type info
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      favourite.stopDescription,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 14,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    if (arrival?.nextBus != null)
+                      LoadIndicator(arrival: arrival!.nextBus!),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              // Arrival times stacked vertically
+              if (arrival != null)
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    ArrivalTimeText(arrival: arrival?.nextBus),
+                    if (arrival?.nextBus2 != null) ...[
+                      const SizedBox(height: 2),
+                      ArrivalTimeText(arrival: arrival?.nextBus2),
+                    ],
+                    if (arrival?.nextBus3 != null) ...[
+                      const SizedBox(height: 2),
+                      ArrivalTimeText(arrival: arrival?.nextBus3),
+                    ],
+                  ],
+                )
+              else
+                const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+            ],
           ),
         ),
-        title: Text(favourite.stopDescription),
-        subtitle: arrival?.nextBus != null
-            ? LoadIndicator(arrival: arrival!.nextBus!)
-            : null,
-        trailing: arrival != null
-            ? Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ArrivalTimeText(arrival: arrival?.nextBus),
-                  if (arrival?.nextBus2 != null) ...[
-                    Text(', ', style: TextStyle(color: Colors.grey[400])),
-                    ArrivalTimeText(arrival: arrival?.nextBus2),
-                  ],
-                  if (arrival?.nextBus3 != null) ...[
-                    Text(', ', style: TextStyle(color: Colors.grey[400])),
-                    ArrivalTimeText(arrival: arrival?.nextBus3),
-                  ],
-                ],
-              )
-            : const SizedBox(
-                width: 16,
-                height: 16,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
       ),
     );
   }
