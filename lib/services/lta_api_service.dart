@@ -11,18 +11,22 @@ class LtaApiService {
   final Dio _dio;
 
   LtaApiService({Dio? dio, String? apiKey})
-      : _dio = dio ??
-            Dio(
-              BaseOptions(
-                baseUrl: _baseUrl,
-                headers: {
-                  'AccountKey': apiKey ?? '',
-                  'accept': 'application/json',
-                },
-              ),
-            );
+    : _dio =
+          dio ??
+          Dio(
+            BaseOptions(
+              baseUrl: _baseUrl,
+              headers: {
+                'AccountKey': apiKey ?? '',
+                'accept': 'application/json',
+              },
+            ),
+          );
 
-  Future<List<BusArrival>> fetchBusArrivals(String busStopCode, {String? serviceNo}) async {
+  Future<List<BusArrival>> fetchBusArrivals(
+    String busStopCode, {
+    String? serviceNo,
+  }) async {
     final params = <String, dynamic>{'BusStopCode': busStopCode};
     if (serviceNo != null) {
       params['ServiceNo'] = serviceNo;

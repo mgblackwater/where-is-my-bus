@@ -68,11 +68,13 @@ class _WhereIsMyBusAppState extends State<WhereIsMyBusApp>
     final favs = context.read<FavouritesService>().topFavourites(4);
     _quickActions.setShortcutItems(
       favs
-          .map((f) => ShortcutItem(
-                type: '${f.busStopCode}_${f.serviceNo}',
-                localizedTitle: '${f.serviceNo} @ ${f.stopDescription}',
-                icon: 'bus_icon',
-              ))
+          .map(
+            (f) => ShortcutItem(
+              type: '${f.busStopCode}_${f.serviceNo}',
+              localizedTitle: '${f.serviceNo} @ ${f.stopDescription}',
+              icon: 'bus_icon',
+            ),
+          )
           .toList(),
     );
   }

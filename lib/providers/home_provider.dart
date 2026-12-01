@@ -45,10 +45,10 @@ class HomeProvider extends ChangeNotifier {
     required FavouritesService favouritesService,
     required BusStopCacheService busStopCache,
     required LocationService locationService,
-  })  : _api = api,
-        _favouritesService = favouritesService,
-        _busStopCache = busStopCache,
-        _locationService = locationService;
+  }) : _api = api,
+       _favouritesService = favouritesService,
+       _busStopCache = busStopCache,
+       _locationService = locationService;
 
   List<Favourite> get favourites => _favouritesService.all;
 
@@ -67,10 +67,7 @@ class HomeProvider extends ChangeNotifier {
   }
 
   Future<void> refresh() async {
-    await Future.wait([
-      refreshFavouriteArrivals(),
-      refreshNearbyStops(),
-    ]);
+    await Future.wait([refreshFavouriteArrivals(), refreshNearbyStops()]);
   }
 
   Future<void> refreshFavouriteArrivals() async {
@@ -128,9 +125,10 @@ class HomeProvider extends ChangeNotifier {
   BusArrival? getArrivalForFavourite(Favourite fav) {
     final arrivals = _favouriteArrivals[fav.busStopCode];
     if (arrivals == null) return null;
-    return arrivals
-        .cast<BusArrival?>()
-        .firstWhere((a) => a!.serviceNo == fav.serviceNo, orElse: () => null);
+    return arrivals.cast<BusArrival?>().firstWhere(
+      (a) => a!.serviceNo == fav.serviceNo,
+      orElse: () => null,
+    );
   }
 
   double? distanceToStop(BusStop stop) {

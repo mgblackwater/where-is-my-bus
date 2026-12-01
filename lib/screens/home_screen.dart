@@ -22,7 +22,10 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  Future<void> _navigateToStopDetail(String busStopCode, String description) async {
+  Future<void> _navigateToStopDetail(
+    String busStopCode,
+    String description,
+  ) async {
     await Navigator.push(
       context,
       MaterialPageRoute(
@@ -39,10 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Where Is My Bus'),
-        elevation: 0,
-      ),
+      appBar: AppBar(title: const Text('Where Is My Bus'), elevation: 0),
       body: Consumer<HomeProvider>(
         builder: (context, provider, _) {
           return RefreshIndicator(
@@ -61,27 +61,25 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SliverToBoxAdapter(
                     child: EmptyState(
                       icon: Icons.star_border,
-                      message: 'No favourites yet.\nTap a bus at any stop to add it.',
+                      message:
+                          'No favourites yet.\nTap a bus at any stop to add it.',
                     ),
                   )
                 else
                   SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (context, index) {
-                        final fav = provider.favourites[index];
-                        final arrival = provider.getArrivalForFavourite(fav);
-                        return FavouriteTile(
-                          favourite: fav,
-                          arrival: arrival,
-                          isLoaded: !provider.isLoadingFavourites,
-                          onTap: () => _navigateToStopDetail(
-                            fav.busStopCode,
-                            fav.stopDescription,
-                          ),
-                        );
-                      },
-                      childCount: provider.favourites.length,
-                    ),
+                    delegate: SliverChildBuilderDelegate((context, index) {
+                      final fav = provider.favourites[index];
+                      final arrival = provider.getArrivalForFavourite(fav);
+                      return FavouriteTile(
+                        favourite: fav,
+                        arrival: arrival,
+                        isLoaded: !provider.isLoadingFavourites,
+                        onTap: () => _navigateToStopDetail(
+                          fav.busStopCode,
+                          fav.stopDescription,
+                        ),
+                      );
+                    }, childCount: provider.favourites.length),
                   ),
 
                 const SliverToBoxAdapter(
@@ -115,26 +113,21 @@ class _HomeScreenState extends State<HomeScreen> {
                   )
                 else
                   SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (context, index) {
-                        final stop = provider.nearbyStops[index];
-                        final distance = provider.distanceToStop(stop);
-                        return NearbyStopTile(
-                          stop: stop,
-                          distanceMeters: distance,
-                          onTap: () => _navigateToStopDetail(
-                            stop.busStopCode,
-                            stop.description,
-                          ),
-                        );
-                      },
-                      childCount: provider.nearbyStops.length,
-                    ),
+                    delegate: SliverChildBuilderDelegate((context, index) {
+                      final stop = provider.nearbyStops[index];
+                      final distance = provider.distanceToStop(stop);
+                      return NearbyStopTile(
+                        stop: stop,
+                        distanceMeters: distance,
+                        onTap: () => _navigateToStopDetail(
+                          stop.busStopCode,
+                          stop.description,
+                        ),
+                      );
+                    }, childCount: provider.nearbyStops.length),
                   ),
 
-                const SliverToBoxAdapter(
-                  child: SizedBox(height: 32),
-                ),
+                const SliverToBoxAdapter(child: SizedBox(height: 32)),
               ],
             ),
           );

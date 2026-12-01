@@ -1,17 +1,23 @@
-# where_is_my_bus
+# Where Is My Bus SG
 
-A new Flutter project.
+Live bus arrival times for Singapore, from LTA DataMall. Find a stop, see when the next buses come, and keep your favourite stops one tap away. No account, no ads, no tracking.
 
-## Getting Started
+## Run it
 
-This project is a starting point for a Flutter application.
+You need Flutter stable (3.41 or later; the app needs Dart `^3.11.1`) and an LTA DataMall API key.
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+flutter pub get
+flutter run --dart-define=LTA_API_KEY=your_key
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+The key is passed only at build time. Never commit it.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Get it
+
+- iOS: on the App Store as "Where Is My Bus SG".
+- Android: coming after the iOS 2.0 release.
+
+## Development notes
+
+Working notes live in `dev/` (`plan.md`, `spec.md`, `progress.md`). `docs/` is the public website.

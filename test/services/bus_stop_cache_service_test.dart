@@ -22,7 +22,9 @@ void main() {
       if (!Hive.isAdapterRegistered(0)) {
         Hive.registerAdapter(BusStopAdapter());
       }
-      box = await Hive.openBox<BusStop>('bus_stops_test_${DateTime.now().millisecondsSinceEpoch}');
+      box = await Hive.openBox<BusStop>(
+        'bus_stops_test_${DateTime.now().millisecondsSinceEpoch}',
+      );
     });
 
     tearDown(() async {
@@ -74,7 +76,11 @@ void main() {
       final api = FakeLtaApiService([]);
       final service = BusStopCacheService(api: api, box: box);
 
-      final nearby = service.getNearbyStops(1.29685, 103.853, radiusMeters: 5000);
+      final nearby = service.getNearbyStops(
+        1.29685,
+        103.853,
+        radiusMeters: 5000,
+      );
 
       expect(nearby, hasLength(2));
       expect(nearby[0].busStopCode, '01013');

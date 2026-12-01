@@ -13,7 +13,9 @@ void main() {
       if (!Hive.isAdapterRegistered(1)) {
         Hive.registerAdapter(FavouriteAdapter());
       }
-      box = await Hive.openBox<Favourite>('favourites_test_${DateTime.now().millisecondsSinceEpoch}');
+      box = await Hive.openBox<Favourite>(
+        'favourites_test_${DateTime.now().millisecondsSinceEpoch}',
+      );
       service = FavouritesService(box: box);
     });
 

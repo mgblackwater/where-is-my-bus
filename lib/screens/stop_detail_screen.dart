@@ -68,7 +68,10 @@ class _StopDetailBody extends StatelessWidget {
                 if (provider.lastUpdated != null)
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 6,
+                      horizontal: 16,
+                    ),
                     color: Colors.grey[100],
                     child: Text(
                       'Last updated: ${DateFormat('h:mm a').format(provider.lastUpdated!)}',
@@ -76,9 +79,7 @@ class _StopDetailBody extends StatelessWidget {
                       style: TextStyle(fontSize: 12, color: Colors.grey[500]),
                     ),
                   ),
-                Expanded(
-                  child: _buildContent(provider),
-                ),
+                Expanded(child: _buildContent(provider)),
               ],
             ),
           );
@@ -97,10 +98,7 @@ class _StopDetailBody extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            EmptyState(
-              icon: Icons.error_outline,
-              message: provider.error!,
-            ),
+            EmptyState(icon: Icons.error_outline, message: provider.error!),
             const SizedBox(height: 16),
             TextButton.icon(
               onPressed: provider.refresh,

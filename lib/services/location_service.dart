@@ -17,13 +17,12 @@ class LocationService {
 
     if (permission == LocationPermission.deniedForever) {
       throw const PermissionDeniedException(
-          'Location permissions are permanently denied');
+        'Location permissions are permanently denied',
+      );
     }
 
     return await Geolocator.getCurrentPosition(
-      locationSettings: const LocationSettings(
-        accuracy: LocationAccuracy.high,
-      ),
+      locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
     );
   }
 }

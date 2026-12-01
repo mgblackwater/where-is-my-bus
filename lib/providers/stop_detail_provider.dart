@@ -29,8 +29,8 @@ class StopDetailProvider extends ChangeNotifier {
     required FavouritesService favouritesService,
     required this.busStopCode,
     required this.stopDescription,
-  })  : _api = api,
-        _favouritesService = favouritesService;
+  }) : _api = api,
+       _favouritesService = favouritesService;
 
   Future<void> init() async {
     await refresh();

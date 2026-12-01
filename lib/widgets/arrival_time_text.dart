@@ -16,10 +16,10 @@ class ArrivalTimeText extends StatelessWidget {
     final color = mins <= 0
         ? Colors.green
         : mins <= 5
-            ? Colors.green
-            : mins <= 10
-                ? Colors.orange
-                : Colors.black87;
+        ? Colors.green
+        : mins <= 10
+        ? Colors.orange
+        : Colors.black87;
 
     return Text(
       arrival!.displayText,
