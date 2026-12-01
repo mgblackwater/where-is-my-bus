@@ -1,0 +1,8 @@
+# Copy to android/key.properties (git-ignored) and fill in your own values.
+# This is the upload key for the new Google Play listing (Task 17+).
+# Never commit key.properties or the keystore. Keep a backup of both offline.
+# storeFile is relative to android/app/ (or an absolute path).
+storeFile=/absolute/path/to/where-is-my-bus-upload.jks
+storePassword=CHANGE_ME
+keyAlias=upload
+keyPassword=CHANGE_ME
