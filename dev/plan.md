@@ -121,11 +121,11 @@
 - [x] Replace the boilerplate `README.md` with a short one: what the app is, how to run it with `--dart-define=LTA_API_KEY=…`, and store links.
 - [x] Tick Task 0, commit `chore: set up growth branch, CI and dev notes`, and `git push -u origin growth`. Creating the work branch is the one allowed direct push.
 
-### Task 1: Platform basics: iOS 16 minimum, quick-action icon, Android manifest fixes
+### Task 1: Platform basics: iOS 16 minimum, quick-action icon, Android manifest fixes ✅
 
 **Files:** `ios/Podfile`, `ios/Runner.xcodeproj` (deployment target), `android/app/src/main/AndroidManifest.xml`, `android/app/build.gradle.kts` (or `.gradle`), `android/app/src/main/res/drawable*/bus_icon.xml`, `ios/Runner/Assets.xcassets/bus_icon.imageset/`, `pubspec.yaml` (`flutter_launcher_icons` adaptive config), `assets/icon/foreground.png`, `assets/icon/monochrome.png`, `test/android_manifest_test.dart`
 
-- [ ] **Step 1: Failing test.** `test/android_manifest_test.dart` parses the main manifest and checks four things:
+- [x] **Step 1: Failing test.** `test/android_manifest_test.dart` parses the main manifest and checks four things:
   - it has `android.permission.INTERNET`;
   - `android:label` is `Where Is My Bus SG`;
   - there is no `ACCESS_BACKGROUND_LOCATION`;
@@ -133,23 +133,23 @@
   - `res/mipmap-anydpi-v26/ic_launcher.xml` exists.
 
   Run it and expect FAIL.
-- [ ] **Step 1b: iOS minimum.** If you approved it (spec §10.3), set `IPHONEOS_DEPLOYMENT_TARGET = 16.0` in the Runner target and the `Podfile` (`platform :ios, '16.0'`). Run `cd ios && pod install` on the Mac and commit `Podfile.lock`. Build with `flutter build ios --no-codesign --dart-define=LTA_API_KEY=dummy`. The Android fixes below are cheap and stop the Android project rotting, so they land now even though Android ships later.
-- [ ] **Step 2: Manifest and label.** Add the `INTERNET` permission, set the label, enable predictive back, and set `minSdk 24`.
-- [ ] **Step 3: Adaptive and themed icon.**
+- [x] **Step 1b: iOS minimum.** If you approved it (spec §10.3), set `IPHONEOS_DEPLOYMENT_TARGET = 16.0` in the Runner target and the `Podfile` (`platform :ios, '16.0'`). Run `cd ios && pod install` on the Mac and commit `Podfile.lock`. Build with `flutter build ios --no-codesign --dart-define=LTA_API_KEY=dummy`. The Android fixes below are cheap and stop the Android project rotting, so they land now even though Android ships later.
+- [x] **Step 2: Manifest and label.** Add the `INTERNET` permission, set the label, enable predictive back, and set `minSdk 24`.
+- [x] **Step 3: Adaptive and themed icon.**
   - Cut the foreground from `assets/app_icon.png`; the safe zone is the centre 66 %.
   - Set `adaptive_icon_background` to the icon's background colour, and add `adaptive_icon_monochrome`.
   - Run `dart run flutter_launcher_icons`.
-- [ ] **Step 4: `bus_icon` on both platforms.**
+- [x] **Step 4: `bus_icon` on both platforms.**
   - Android: a vector drawable of a simple bus glyph, 24 dp.
   - iOS: a template image set (1x/2x/3x, or a single PDF with "Preserve Vector Data").
   - Quick actions already ask for `bus_icon`.
-- [ ] **Step 5: Release signing.** Read `android/key.properties` if it exists, otherwise use debug signing. Copy the pattern from `apps/clearscan/android/app/build.gradle*`.
-- [ ] **Step 6: Application ID.** Set `applicationId` (and `namespace` only if you chose to change it) to your choice. Move `MainActivity` to the matching package folder if the namespace changes.
-- [ ] **Step 7: Build and check.**
+- [x] **Step 5: Release signing.** Read `android/key.properties` if it exists, otherwise use debug signing. Copy the pattern from `apps/clearscan/android/app/build.gradle*`.
+- [x] **Step 6: Application ID.** Set `applicationId` (and `namespace` only if you chose to change it) to your choice. Move `MainActivity` to the matching package folder if the namespace changes.
+- [x] **Step 7: Build and check.**
   - Run `flutter build appbundle --release --dart-define=LTA_API_KEY=dummy` and expect a successful build.
   - Run the test and expect PASS.
   - Run `./scripts/verify.sh where-is-my-bus --build`.
-- [ ] **Step 8: Commit** `fix(android): internet permission, label, adaptive icon, release signing`.
+- [x] **Step 8: Commit** `fix(android): internet permission, label, adaptive icon, release signing`.
 
 ### Task 2: Stop data refresh, road names, routes and services cache
 
