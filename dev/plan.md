@@ -151,7 +151,7 @@
   - Run `./scripts/verify.sh where-is-my-bus --build`.
 - [x] **Step 8: Commit** `fix(android): internet permission, label, adaptive icon, release signing`.
 
-### Task 2: Stop data refresh, road names, routes and services cache
+### Task 2: Stop data refresh, road names, routes and services cache ✅
 
 **Files:**
 - Modify: `lib/models/bus_stop.dart`, `lib/services/bus_stop_cache_service.dart`, `lib/services/lta_api_service.dart`, `lib/main.dart`
@@ -182,7 +182,7 @@
   - `BusService? service(String serviceNo, int direction);`
 
 Steps:
-- [ ] **Step 1: Failing tests.**
+- [x] **Step 1: Failing tests.**
   - `v1 BusStop bytes still load with roadName ''` (write with a copy of the v1 adapter, read with the new one);
   - `refreshes when older than 7 days, not before`;
   - `failed refresh keeps the old list`;
@@ -190,10 +190,10 @@ Steps:
   - `route() sorted by sequence`;
   - `allServiceNos natural order`;
   - `servicesAtStop`.
-- [ ] **Step 2: Run** the tests and expect FAIL.
-- [ ] **Step 3: Implement.** `RouteRepository.load()` runs after stops load, without blocking Home; it shows nothing in the UI if it fails.
-- [ ] **Step 4: Run** the tests and expect PASS. Then run verify.
-- [ ] **Step 5: Commit** `feat: weekly stop refresh, road names, routes and services cache`.
+- [x] **Step 2: Run** the tests and expect FAIL.
+- [x] **Step 3: Implement.** `RouteRepository.load()` runs after stops load, without blocking Home; it shows nothing in the UI if it fails.
+- [x] **Step 4: Run** the tests and expect PASS. Then run verify.
+- [x] **Step 5: Commit** `feat: weekly stop refresh, road names, routes and services cache`.
 
 ### Task 3: Search (F1)
 

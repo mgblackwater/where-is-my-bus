@@ -2,3 +2,4 @@
 
 2026-12-01 Task 0 growth branch set up (Flutter 3.41.x on PATH) — direct push — dart format only, CI added, VERIFY PASS
 2026-12-01 Task 1 Platform basics — PR #1 — iOS 16 + Podfile.lock, Android manifest/label/predictive back/minSdk 24, adaptive+themed icon, bus_icon both platforms, key.properties signing, app ID com.mgblackwater.whereismybus
+2026-12-02 Task 2 Stop data refresh, road names, routes and services cache — PR #2 — roadName was already in v1 (5-field adapter), so no adapter change; RouteRepository stores one list per service|direction
