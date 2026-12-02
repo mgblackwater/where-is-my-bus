@@ -24,7 +24,10 @@ class PlatformFeatures {
     this.map = false,
   });
 
-  static const PlatformFeatures _ios = PlatformFeatures(map: true);
+  static const PlatformFeatures _ios = PlatformFeatures(
+    map: true,
+    widget: true, // Task 11
+  );
   static const PlatformFeatures _android = PlatformFeatures(map: true);
 
   static PlatformFeatures? _override;

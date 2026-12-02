@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../core/constants.dart';
 import '../core/platform_features.dart';
 import '../services/location_service.dart';
 import '../services/settings_service.dart';
@@ -76,12 +78,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     body: 'Tap ♡ next to a bus at any stop to keep it on Home.',
                   ),
                   if (features.widget)
-                    const _Card(
+                    _Card(
                       icon: Icons.widgets_outlined,
                       title: 'Add the widget',
                       body:
-                          'Add the widget to your Lock Screen to see your '
-                          'next bus without opening the app.',
+                          'Add the widget to your Home Screen or Lock Screen '
+                          'to see your next bus without opening the app.',
+                      action: TextButton(
+                        onPressed: () => launchUrl(
+                          Uri.parse(kAddWidgetHelpUrl),
+                          mode: LaunchMode.externalApplication,
+                        ),
+                        child: const Text('How to add a widget'),
+                      ),
                     ),
                   const _Card(
                     icon: Icons.schedule,
@@ -126,8 +135,14 @@ class _Card extends StatelessWidget {
   final IconData icon;
   final String title;
   final String body;
+  final Widget? action;
 
-  const _Card({required this.icon, required this.title, required this.body});
+  const _Card({
+    required this.icon,
+    required this.title,
+    required this.body,
+    this.action,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -147,6 +162,7 @@ class _Card extends StatelessWidget {
                   Text(title, style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 4),
                   Text(body),
+                  ?action,
                 ],
               ),
             ),
