@@ -45,7 +45,10 @@ void main() async {
     servicesBox: servicesBox,
     metaBox: metaBox,
   );
-  final favouritesService = FavouritesService(box: favouritesBox);
+  final favouritesService = FavouritesService(
+    box: favouritesBox,
+    settingsBox: metaBox,
+  );
   final locationService = LocationService();
 
   runApp(

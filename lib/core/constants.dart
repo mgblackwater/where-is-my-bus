@@ -21,6 +21,10 @@ const Duration kWidgetStaleAfter = Duration(minutes: 5);
 /// The rating prompt may show on this day of use.
 const int kRatingPromptDay = 5;
 
+/// Favourite groups: "Going out" shows first before this hour,
+/// "Coming back" from this hour on.
+const int kGroupEveningFromHour = 12;
+
 /// Longest custom name for a favourite.
 const int kCustomNameMaxLength = 30;
 

@@ -69,7 +69,39 @@ class HomeProvider extends ChangeNotifier {
        _locationService = locationService,
        _routeRepository = routeRepository;
 
-  List<Favourite> get favourites => _favouritesService.all;
+  /// Favourites as shown: grouped by time of day when [grouping] is on.
+  List<Favourite> get favourites =>
+      _favouritesService.ordered(now: _clock.now(), grouping: grouping);
+
+  /// Favourites in your own order (for Edit mode).
+  List<Favourite> get manualFavourites => _favouritesService.all;
+
+  bool get grouping => _favouritesService.grouping;
+
+  Future<void> setGrouping(bool on) async {
+    await _favouritesService.setGrouping(on);
+    notifyListeners();
+  }
+
+  Future<void> renameFavourite(Favourite fav, String? name) async {
+    await _favouritesService.rename(fav.key, name);
+    notifyListeners();
+  }
+
+  Future<void> setFavouriteGroup(Favourite fav, FavGroup? group) async {
+    await _favouritesService.setGroup(fav.key, group);
+    notifyListeners();
+  }
+
+  Future<void> reorderFavourites(int oldIndex, int newIndex) async {
+    await _favouritesService.reorder(oldIndex, newIndex);
+    notifyListeners();
+  }
+
+  Future<void> removeFavourite(Favourite fav) async {
+    await _favouritesService.remove(fav.busStopCode, fav.serviceNo);
+    notifyListeners();
+  }
 
   Future<void> init() async {
     await _busStopCache.loadStops();

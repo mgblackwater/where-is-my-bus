@@ -3,7 +3,11 @@ import 'package:provider/provider.dart';
 import 'package:quick_actions/quick_actions.dart';
 import 'screens/home_screen.dart';
 import 'screens/stop_detail_screen.dart';
+import 'models/favourite.dart';
 import 'services/favourites_service.dart';
+
+/// The home-screen quick action title for a favourite.
+String quickActionTitle(Favourite f) => '${f.serviceNo} @ ${f.displayName}';
 
 class WhereIsMyBusApp extends StatefulWidget {
   const WhereIsMyBusApp({super.key});
@@ -71,7 +75,7 @@ class _WhereIsMyBusAppState extends State<WhereIsMyBusApp>
           .map(
             (f) => ShortcutItem(
               type: '${f.busStopCode}_${f.serviceNo}',
-              localizedTitle: '${f.serviceNo} @ ${f.stopDescription}',
+              localizedTitle: quickActionTitle(f),
               icon: 'bus_icon',
             ),
           )
