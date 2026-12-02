@@ -15,6 +15,9 @@ class BusArrivalTile extends StatelessWidget {
   /// Grey the times out: they are older than 90 s.
   final bool stale;
 
+  /// Opens this bus's route (the ⋯ menu). Hidden when null.
+  final VoidCallback? onOpenRoute;
+
   const BusArrivalTile({
     super.key,
     required this.arrival,
@@ -22,6 +25,7 @@ class BusArrivalTile extends StatelessWidget {
     required this.onToggleFavourite,
     this.trustOf,
     this.stale = false,
+    this.onOpenRoute,
   });
 
   Widget _time(ArrivalInfo? info) => ArrivalTimeText(
@@ -91,6 +95,15 @@ class BusArrivalTile extends StatelessWidget {
               ),
               onPressed: onToggleFavourite,
             ),
+            if (onOpenRoute != null)
+              PopupMenuButton<String>(
+                tooltip: 'More',
+                icon: const Icon(Icons.more_horiz),
+                onSelected: (_) => onOpenRoute!(),
+                itemBuilder: (_) => const [
+                  PopupMenuItem(value: 'route', child: Text('Route')),
+                ],
+              ),
           ],
         ),
       ),

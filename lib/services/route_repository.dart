@@ -126,6 +126,17 @@ class RouteRepository {
   /// Every service number in natural order: 2 < 10 < 10e < 961 < 961M < NR1.
   List<String> allServiceNos() => List.unmodifiable(_serviceNos);
 
+  /// The route row for a service at a stop (the first direction that
+  /// serves it), or null.
+  BusRouteStop? routeStop(String serviceNo, String busStopCode) {
+    for (final d in directions(serviceNo)) {
+      for (final r in route(serviceNo, d)) {
+        if (r.busStopCode == busStopCode) return r;
+      }
+    }
+    return null;
+  }
+
   BusService? service(String serviceNo, int direction) =>
       _servicesBox.get(_key(serviceNo, direction));
 }

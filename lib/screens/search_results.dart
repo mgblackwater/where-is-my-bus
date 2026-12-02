@@ -70,7 +70,7 @@ class ServiceResultTile extends StatelessWidget {
         ),
         title: Text('Bus $serviceNo'),
         subtitle: Text(
-          'Stops served by this bus',
+          'Route, first and last bus',
           style: TextStyle(fontSize: 12, color: Colors.grey[600]),
         ),
         trailing: const Icon(Icons.chevron_right),
