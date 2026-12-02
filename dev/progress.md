@@ -4,3 +4,4 @@
 2026-12-01 Task 1 Platform basics — PR #1 — iOS 16 + Podfile.lock, Android manifest/label/predictive back/minSdk 24, adaptive+themed icon, bus_icon both platforms, key.properties signing, app ID com.mgblackwater.whereismybus
 2026-12-02 Task 2 Stop data refresh, road names, routes and services cache — PR #2 — roadName was already in v1 (5-field adapter), so no adapter change; RouteRepository stores one list per service|direction
 2026-12-02 Task 3 Search (F1) — PR #3 — search field in the app bar; service results open ServiceStopsScreen until F8; widget-test Hive writes seeded in setUpAll (fake-async writes never flush)
+2026-12-02 Task 4 Honest ETA rules — PR #4 — a bus counts as live only when Monitored 1 and both coordinates are real; logic only, UI in Task 5
