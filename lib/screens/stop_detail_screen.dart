@@ -9,6 +9,8 @@ import '../widgets/bus_arrival_tile.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/updated_ago.dart';
 import '../widgets/why_wrong_sheet.dart';
+import '../core/platform_features.dart';
+import '../widgets/alert_sheet.dart';
 import 'route_screen.dart';
 
 class StopDetailScreen extends StatelessWidget {
@@ -186,6 +188,15 @@ class _StopDetailBodyState extends State<_StopDetailBody> {
           onToggleFavourite: () => provider.toggleFavourite(arrival.serviceNo),
           trustOf: (info) => provider.trustOf(arrival, info),
           stale: provider.isStale,
+          onAlert: PlatformFeatures.current.alerts && alertsOf(context) != null
+              ? () => startArrivalAlert(
+                  context,
+                  busStopCode: busStopCode,
+                  serviceNo: arrival.serviceNo,
+                  title: stopDescription,
+                  current: provider.arrivals,
+                )
+              : null,
           onOpenRoute: () => Navigator.push(
             context,
             MaterialPageRoute(

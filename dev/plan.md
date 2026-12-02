@@ -441,7 +441,7 @@ Steps:
 - [x] **Step 8: Commit** `feat(ios): home and lock screen widgets`.
 - [ ] ⛔ HUMAN (issue #13): add the App Group to both App IDs in the Apple developer portal and regenerate profiles. Then check the widget on a real iPhone over a morning commute.
 
-### Task 12: Live Activity and arrival reminder (F5)
+### Task 12: Live Activity and arrival reminder (F5) ✅
 
 **Files:**
 - Dart: `lib/core/alert_rules.dart`, `lib/services/arrival_alert_service.dart`, `lib/services/live_activity_bridge.dart` (an interface over `live_activities`, with a fake), `lib/services/reminder_scheduler.dart` (an interface over `flutter_local_notifications`, with a fake), `lib/widgets/alert_sheet.dart`, `lib/services/background_refresh.dart`
@@ -464,7 +464,7 @@ Steps:
   - `Stream<List<AlertRequest>> active`.
 
 Steps:
-- [ ] **Step 1: Failing Dart tests.**
+- [x] **Step 1: Failing Dart tests.**
   - `reminderAt is ETA minus threshold`;
   - `no reminder if already inside threshold, notify now instead`;
   - `reminder text names the estimate time`;
@@ -474,23 +474,23 @@ Steps:
   - `third alert refused`;
   - `onFetch re-schedules reminder to new ETA`;
   - `permission denied returns false and explains`.
-- [ ] **Step 2: Implement the Dart side.**
+- [x] **Step 2: Implement the Dart side.**
   - A 🔔 on each bus row in Stop Detail and on each favourite opens `AlertSheet` (threshold chips + **Start**).
   - Active alerts show as a chip on Home, and tapping one stops it.
   - While the app is open, Stop Detail's existing 30 s refresh plus a 20 s alert timer call `onFetch`.
-- [ ] **Step 3: Live Activity UI (Swift).**
+- [x] **Step 3: Live Activity UI (Swift).**
   - It shows the service, the stop or custom name, and a countdown with `Text(timerInterval: now...eta, countsDown: true)`.
   - Below it: the "live"/"sched" mark and "estimate from 08:12".
   - In the stale state it shows "Tap for live time".
   - Tapping it deep-links to `whereismybus://stop/<code>`.
   - XCTest checks the state-to-text mapping.
-- [ ] **Step 4: Background refresh.**
+- [x] **Step 4: Background refresh.**
   - Register `BGAppRefreshTask` `sg.whereismybus.refresh` (earliest begin 5 min) only while an alert is active.
   - When it runs, fetch, then call `onFetch`, then schedule the next one.
   - Document in `dev/progress.md` that iOS decides when it runs. The design does not depend on it running.
-- [ ] **Step 5: Turn it on.** Set `PlatformFeatures.liveActivity = true` and `alerts = true` on iOS. Build on the Mac, and verify.
-- [ ] **Step 6: Commit** `feat(ios): live activity countdown and arrival reminders`.
-- [ ] ⛔ HUMAN: on a real iPhone, start a reminder, lock the phone, and check three things: the countdown ticks, the reminder fires, and the activity ends itself.
+- [x] **Step 5: Turn it on.** Set `PlatformFeatures.liveActivity = true` and `alerts = true` on iOS. Build on the Mac, and verify.
+- [x] **Step 6: Commit** `feat(ios): live activity countdown and arrival reminders`.
+- [ ] ⛔ HUMAN (issue #15): on a real iPhone, start a reminder, lock the phone, and check three things: the countdown ticks, the reminder fires, and the activity ends itself.
 
 ### Task 13: Get-off (alight) alert (F10, iOS)
 

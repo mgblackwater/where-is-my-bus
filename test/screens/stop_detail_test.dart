@@ -36,7 +36,10 @@ class _FlakyApi extends LtaApiService {
         serviceNo: '961',
         operator: 'SMRT',
         nextBus: ArrivalInfo(
-          estimatedArrival: DateTime.now().add(const Duration(minutes: 20)),
+          // Half a minute of slack so a slow test run still reads 20 min.
+          estimatedArrival: DateTime.now().add(
+            const Duration(minutes: 20, seconds: 30),
+          ),
           load: 'SEA',
           feature: 'WAB',
           type: 'SD',

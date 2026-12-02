@@ -21,6 +21,10 @@ import 'services/search_service.dart';
 import 'services/settings_service.dart';
 import 'services/tile_config.dart';
 import 'services/widget_service.dart';
+import 'services/arrival_alert_service.dart';
+import 'services/background_refresh.dart';
+import 'services/live_activity_bridge.dart';
+import 'services/reminder_scheduler.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -60,6 +64,13 @@ void main() async {
   final widgetBridge = HomeWidgetPackageBridge();
   await widgetBridge.init().catchError((Object _) => null);
   final widgetService = WidgetService(widgetBridge, apiKey: apiKey);
+  final alerts = ArrivalAlertService(
+    activities: LiveActivitiesPluginBridge(),
+    reminders: LocalNotificationsScheduler(),
+    fetch: (stop, service) => api.fetchBusArrivals(stop, serviceNo: service),
+  );
+  final background = BackgroundRefresh()..attach(alerts.refreshAll);
+  alerts.active.listen((list) => background.setEnabled(list.isNotEmpty));
   final reviewPrompt = ReviewPromptService(
     requester: const InAppReviewRequester(appStoreId: kAppStoreId),
     version: () async => (await PackageInfo.fromPlatform()).version,
@@ -74,6 +85,7 @@ void main() async {
         Provider.value(value: settings),
         Provider.value(value: TileConfig.oneMap()),
         Provider<HomeWidgetBridge>.value(value: widgetBridge),
+        Provider.value(value: alerts),
         Provider.value(value: api),
         Provider.value(value: favouritesService),
         Provider.value(value: busStopCache),

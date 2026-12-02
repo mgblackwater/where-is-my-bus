@@ -27,6 +27,8 @@ class PlatformFeatures {
   static const PlatformFeatures _ios = PlatformFeatures(
     map: true,
     widget: true, // Task 11
+    liveActivity: true, // Task 12
+    alerts: true, // Task 12
   );
   static const PlatformFeatures _android = PlatformFeatures(map: true);
 

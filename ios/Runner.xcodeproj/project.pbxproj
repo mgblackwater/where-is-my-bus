@@ -14,8 +14,10 @@
 		31CAFCB70B6CF69F612C71FB /* SharedSwiftTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15ABD8FBACA522812F8F0605 /* SharedSwiftTests.swift */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
+		3B672B259E4B339638B83307 /* NativeBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D6605B007D5148FD52207B7 /* NativeBridge.swift */; };
 		45FF348C63609B7036290CB3 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 87EEECC29BA391A4E96DA519 /* Foundation.framework */; };
 		47277CFA12426E9CE30AE7E3 /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D593A4F295709407C5CA8819 /* Pods_RunnerTests.framework */; };
+		65D79A29BA227EF874087AC8 /* BusLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13C2F6D9A7EE2B9EF0FC56C3 /* BusLiveActivity.swift */; };
 		74578DD94CC7805F0C771ED1 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2185A3DBBF0C105723C3CFF9 /* WidgetKit.framework */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */; };
@@ -25,10 +27,14 @@
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		ADC77AE8F9DD11AE263E16F0 /* RefreshIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6111ED09F57D785FD646E0FF /* RefreshIntent.swift */; };
 		B1B8B4C2F418857550E3A262 /* SnapshotParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = D103453A880BE0B26C749EB1 /* SnapshotParser.swift */; };
+		C0F8D53790D86248F4E69940 /* BusActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B07E2D57D48D94210474950A /* BusActivityAttributes.swift */; };
 		CE6A648CCDC9CE87F8E617D7 /* SnapshotParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = D103453A880BE0B26C749EB1 /* SnapshotParser.swift */; };
 		D3BC943C3B4CC9F486679FB4 /* BusWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CCD7B8D559C334E7BBE5D12A /* BusWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		DC329B4B9F50DCA861F61E85 /* BusWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D89B02EAD0CB2B4E04D3C576 /* BusWidget.swift */; };
+		DF97F280ACCBD53EB836A49E /* BusActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B07E2D57D48D94210474950A /* BusActivityAttributes.swift */; };
+		E7F91659F4D663A6ABDB542C /* ActivityStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70A26E3AF1C45EBF7072F2E2 /* ActivityStateTests.swift */; };
 		ED8F363408DD06892F9F5B13 /* arrival_rule_cases.json in Resources */ = {isa = PBXBuildFile; fileRef = A91A69776C3A5C43319DC03F /* arrival_rule_cases.json */; };
+		F2DC5D1382C4CAFF7618118B /* BusActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B07E2D57D48D94210474950A /* BusActivityAttributes.swift */; };
 		FB8DB1E9CCA7256947A911AA /* LtaClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 964395BC9966B88E401A90E7 /* LtaClient.swift */; };
 		FD47FC542415A3E35C7CEF86 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 823A5EF7D823266B0963D11B /* Pods_Runner.framework */; };
 		FF7A87F64F8B94EE977A85C2 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F76B2219EFA4E8F8EF1D2BB1 /* SwiftUI.framework */; };
@@ -77,6 +83,7 @@
 
 /* Begin PBXFileReference section */
 		12FABF70B117D6706440DCB6 /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
+		13C2F6D9A7EE2B9EF0FC56C3 /* BusLiveActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BusLiveActivity.swift; sourceTree = "<group>"; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
 		15ABD8FBACA522812F8F0605 /* SharedSwiftTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SharedSwiftTests.swift; sourceTree = "<group>"; };
@@ -89,6 +96,8 @@
 		5CBBEF51AB6EBBCA1A1A8455 /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
 		6111ED09F57D785FD646E0FF /* RefreshIntent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RefreshIntent.swift; sourceTree = "<group>"; };
 		6C5964D7E33CC5EEB454CC72 /* widget_snapshot.json */ = {isa = PBXFileReference; includeInIndex = 1; path = widget_snapshot.json; sourceTree = "<group>"; };
+		6D6605B007D5148FD52207B7 /* NativeBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NativeBridge.swift; sourceTree = "<group>"; };
+		70A26E3AF1C45EBF7072F2E2 /* ActivityStateTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ActivityStateTests.swift; sourceTree = "<group>"; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
 		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -109,6 +118,7 @@
 		9AE60862E48126F4486A8956 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A27F2EB9817D58BE3B9965EF /* AppIntents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppIntents.framework; path = System/Library/Frameworks/AppIntents.framework; sourceTree = SDKROOT; };
 		A91A69776C3A5C43319DC03F /* arrival_rule_cases.json */ = {isa = PBXFileReference; includeInIndex = 1; path = arrival_rule_cases.json; sourceTree = "<group>"; };
+		B07E2D57D48D94210474950A /* BusActivityAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BusActivityAttributes.swift; sourceTree = "<group>"; };
 		CCD7B8D559C334E7BBE5D12A /* BusWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BusWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		D103453A880BE0B26C749EB1 /* SnapshotParser.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SnapshotParser.swift; sourceTree = "<group>"; };
 		D3D8E6B7F8BD2A381FEA9B82 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
@@ -169,6 +179,7 @@
 			children = (
 				331C807B294A618700263BE5 /* RunnerTests.swift */,
 				15ABD8FBACA522812F8F0605 /* SharedSwiftTests.swift */,
+				70A26E3AF1C45EBF7072F2E2 /* ActivityStateTests.swift */,
 			);
 			path = RunnerTests;
 			sourceTree = "<group>";
@@ -178,6 +189,7 @@
 			children = (
 				D103453A880BE0B26C749EB1 /* SnapshotParser.swift */,
 				964395BC9966B88E401A90E7 /* LtaClient.swift */,
+				B07E2D57D48D94210474950A /* BusActivityAttributes.swift */,
 			);
 			name = Shared;
 			path = Shared;
@@ -192,6 +204,7 @@
 				9AE60862E48126F4486A8956 /* Info.plist */,
 				8F325DA9CBAE045DB9D9BC37 /* BusWidget.entitlements */,
 				D4494A8D2908FD77CDC55DFE /* BusWidget.xcconfig */,
+				13C2F6D9A7EE2B9EF0FC56C3 /* BusLiveActivity.swift */,
 			);
 			name = BusWidget;
 			path = BusWidget;
@@ -264,6 +277,7 @@
 				7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 				8140EB05AA004567C334223A /* Runner.entitlements */,
+				6D6605B007D5148FD52207B7 /* NativeBridge.swift */,
 			);
 			path = Runner;
 			sourceTree = "<group>";
@@ -537,6 +551,8 @@
 				DC329B4B9F50DCA861F61E85 /* BusWidget.swift in Sources */,
 				81D05605B2110830DD6F3809 /* Provider.swift in Sources */,
 				ADC77AE8F9DD11AE263E16F0 /* RefreshIntent.swift in Sources */,
+				DF97F280ACCBD53EB836A49E /* BusActivityAttributes.swift in Sources */,
+				65D79A29BA227EF874087AC8 /* BusLiveActivity.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -548,6 +564,8 @@
 				CE6A648CCDC9CE87F8E617D7 /* SnapshotParser.swift in Sources */,
 				FB8DB1E9CCA7256947A911AA /* LtaClient.swift in Sources */,
 				31CAFCB70B6CF69F612C71FB /* SharedSwiftTests.swift in Sources */,
+				F2DC5D1382C4CAFF7618118B /* BusActivityAttributes.swift in Sources */,
+				E7F91659F4D663A6ABDB542C /* ActivityStateTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -558,6 +576,8 @@
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 				7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */,
+				C0F8D53790D86248F4E69940 /* BusActivityAttributes.swift in Sources */,
+				3B672B259E4B339638B83307 /* NativeBridge.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

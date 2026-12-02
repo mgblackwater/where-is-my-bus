@@ -18,6 +18,9 @@ class BusArrivalTile extends StatelessWidget {
   /// Opens this bus's route (the ⋯ menu). Hidden when null.
   final VoidCallback? onOpenRoute;
 
+  /// 🔔 "Remind me". Hidden when null.
+  final VoidCallback? onAlert;
+
   const BusArrivalTile({
     super.key,
     required this.arrival,
@@ -26,6 +29,7 @@ class BusArrivalTile extends StatelessWidget {
     this.trustOf,
     this.stale = false,
     this.onOpenRoute,
+    this.onAlert,
   });
 
   Widget _time(ArrivalInfo? info) => ArrivalTimeText(
@@ -88,6 +92,12 @@ class BusArrivalTile extends StatelessWidget {
                 ],
               ),
             ),
+            if (onAlert != null)
+              IconButton(
+                tooltip: 'Remind me',
+                icon: const Icon(Icons.notifications_none),
+                onPressed: onAlert,
+              ),
             IconButton(
               icon: Icon(
                 isFavourite ? Icons.favorite : Icons.favorite_border,
