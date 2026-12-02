@@ -53,6 +53,9 @@ const String kFeedbackEmail = 'feedback@example.com';
 /// HUMAN: the App Store ID for "Rate the app" (empty hides the row).
 const String kAppStoreId = '';
 
+/// Apple's steps for adding a widget (onboarding card 3).
+const String kAddWidgetHelpUrl = 'https://support.apple.com/en-us/118610';
+
 const String kPrivacyUrl =
     'https://mgblackwater.github.io/where-is-my-bus/privacy/';
 

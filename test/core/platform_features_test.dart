@@ -8,14 +8,18 @@ void main() {
     debugDefaultTargetPlatformOverride = null;
   });
 
-  test('only the map has shipped so far, on both platforms', () {
+  test('what has shipped on each platform', () {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    expect(PlatformFeatures.current.widget, isTrue);
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    expect(PlatformFeatures.current.widget, isFalse);
+
     for (final p in [TargetPlatform.iOS, TargetPlatform.android]) {
       debugDefaultTargetPlatformOverride = p;
       final f = PlatformFeatures.current;
       expect(f.map, isTrue, reason: '$p');
       expect(
         [
-          f.widget,
           f.liveActivity,
           f.alerts,
           f.alightAlert,

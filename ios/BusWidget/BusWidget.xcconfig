@@ -1,0 +1,2 @@
+// Version numbers come from Flutter so the extension matches the app.
+#include "../Flutter/Generated.xcconfig"

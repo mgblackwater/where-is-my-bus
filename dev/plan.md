@@ -418,28 +418,28 @@ Steps:
 - [x] **Step 3: Run** the tests and verify. **Commit** `feat: widget snapshot and deep links`.
 
 
-### Task 11: iOS widgets: Home Screen, Lock Screen, StandBy (F7)
+### Task 11: iOS widgets: Home Screen, Lock Screen, StandBy (F7) ✅
 
 **Files:** `ios/BusWidget/` (a new Widget Extension target: `BusWidget.swift`, `Provider.swift`, `LtaClient.swift`, `RefreshIntent.swift`, `Info.plist`), App Group entitlements for `Runner` and `BusWidget` (`group.com.whereismybus.whereIsMyBus`), `ios/Runner.xcodeproj`
 
 Steps:
-- [ ] **Step 1: Add the extension target** (iOS 16 minimum, the same as the app).
+- [x] **Step 1: Add the extension target** (iOS 16 minimum, the same as the app).
   - Families: `systemSmall` (also used in StandBy), `systemMedium`, `systemLarge`, `accessoryRectangular`, `accessoryInline`.
   - The same `LtaClient.swift` and `SnapshotParser.swift` sit in a small shared Swift folder `ios/Shared/`. Tasks 12 and 14 reuse them.
   - Light and dark.
-- [ ] **Step 2: Data flow.**
+- [x] **Step 2: Data flow.**
   - The timeline provider reads the snapshot from App Group `UserDefaults`, and asks for a new timeline every 15 min.
   - On reload it calls `LtaClient` (`URLSession`, the same endpoint and `Monitored` rule as Dart) for the saved favourites.
   - If the fetch fails, it keeps the old snapshot.
-- [ ] **Step 3: Tap to refresh.** On iOS 17+, `RefreshIntent: AppIntent` fetches and reloads the timeline. On iOS 16 and older, the button deep-links into the app.
-- [ ] **Step 4: Stale and empty states.**
+- [x] **Step 3: Tap to refresh.** On iOS 17+, `RefreshIntent: AppIntent` fetches and reloads the timeline. On iOS 16 and older, the button deep-links into the app.
+- [x] **Step 4: Stale and empty states.**
   - Stale (> 5 min) greys the times and shows "Tap ↻ for live times".
   - With no favourites, it shows "Save a bus in the app".
-- [ ] **Step 5: Tests.** A unit test target `BusWidgetTests` for the JSON parser and the `Monitored` rule, if the scheme can run it in CI. This task runs on the Mac; note `Mac only` in `dev/progress.md`.
-- [ ] **Step 6: Build.** Run `flutter build ios --no-codesign --dart-define=LTA_API_KEY=dummy` on the Mac, plus verify.
-- [ ] **Step 7: Turn it on.** Set `PlatformFeatures.widget = true` on iOS. Onboarding card 3 links to Apple's "add a widget" steps.
-- [ ] **Step 8: Commit** `feat(ios): home and lock screen widgets`.
-- [ ] ⛔ HUMAN: add the App Group to both App IDs in the Apple developer portal and regenerate profiles. Then check the widget on a real iPhone over a morning commute.
+- [x] **Step 5: Tests.** A unit test target `BusWidgetTests` for the JSON parser and the `Monitored` rule, if the scheme can run it in CI. This task runs on the Mac; note `Mac only` in `dev/progress.md`.
+- [x] **Step 6: Build.** Run `flutter build ios --no-codesign --dart-define=LTA_API_KEY=dummy` on the Mac, plus verify.
+- [x] **Step 7: Turn it on.** Set `PlatformFeatures.widget = true` on iOS. Onboarding card 3 links to Apple's "add a widget" steps.
+- [x] **Step 8: Commit** `feat(ios): home and lock screen widgets`.
+- [ ] ⛔ HUMAN (issue #13): add the App Group to both App IDs in the Apple developer portal and regenerate profiles. Then check the widget on a real iPhone over a morning commute.
 
 ### Task 12: Live Activity and arrival reminder (F5)
 
