@@ -8,9 +8,12 @@ const Duration kStopRefreshAge = Duration(days: 7);
 /// Arrival times grey out with their age after this long without a fetch.
 const Duration kStaleAfter = Duration(seconds: 90);
 
-/// "Arr?" after this many refreshes with under [kArrNoMoveMetres] movement.
-const int kArrNoMoveRefreshes = 3;
-const double kArrNoMoveMetres = 50;
+/// "Arr?" after this many refreshes with under [kStuckDistanceM] movement.
+const int kStuckRefreshes = 3;
+const double kStuckDistanceM = 50;
+
+/// A stuck bus resets when its estimate moves out by more than this.
+const Duration kStuckResetJump = Duration(minutes: 2);
 
 /// A widget snapshot older than this is shown as stale ("Tap ↻").
 const Duration kWidgetStaleAfter = Duration(minutes: 5);

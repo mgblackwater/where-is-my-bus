@@ -231,7 +231,7 @@ Steps:
 - [x] **Step 4: Location denied state.** The "Location off" message on Home now says "Search for a stop above, or turn on location."
 - [x] **Step 5: Run** the tests and verify. **Commit** `feat: search stops, roads and bus services`.
 
-### Task 4: Honest ETA rules (F2, logic)
+### Task 4: Honest ETA rules (F2, logic) ✅
 
 **Files:**
 - Modify: `lib/models/bus_arrival.dart`
@@ -253,7 +253,7 @@ Steps:
   - `bool isStale(DateTime fetchedAt, DateTime now)`: more than `kStaleAfter` (90 s).
 
 Steps:
-- [ ] **Step 1: Failing tests.**
+- [x] **Step 1: Failing tests.**
   - `Monitored 1 with lat/lng is live`;
   - `Monitored 0 is scheduled`;
   - `missing or zero fields are treated as scheduled`;
@@ -263,8 +263,8 @@ Steps:
   - `reset when estimate jumps out`;
   - `ageLabel`;
   - `isStale boundary at 90 s`.
-- [ ] **Step 2: Run** the tests and expect FAIL. **Step 3: Implement.** **Step 4: Run** the tests and expect PASS.
-- [ ] **Step 5: Commit** `feat: live vs scheduled and stuck-arrival rules`.
+- [x] **Step 2: Run** the tests and expect FAIL. **Step 3: Implement.** **Step 4: Run** the tests and expect PASS.
+- [x] **Step 5: Commit** `feat: live vs scheduled and stuck-arrival rules`.
 
 ### Task 5: Honest ETA UI (F2) and wheelchair marker
 
