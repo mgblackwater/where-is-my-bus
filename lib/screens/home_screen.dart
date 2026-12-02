@@ -14,6 +14,8 @@ import '../widgets/rename_dialog.dart';
 import '../widgets/search_bar_field.dart';
 import '../widgets/updated_ago.dart';
 import '../core/alert_rules.dart';
+import '../core/alight_tracker.dart';
+import '../services/alight_alert_service.dart';
 import '../core/platform_features.dart';
 import '../widgets/alert_sheet.dart';
 import 'about_screen.dart';
@@ -195,35 +197,61 @@ class _HomeScreenState extends State<HomeScreen> {
   /// Running alerts as chips; tapping one stops it.
   List<Widget> _activeAlertSlivers() {
     final alerts = alertsOf(context);
-    if (alerts == null) return const [];
+    final alight = alightOf(context);
     return [
-      SliverToBoxAdapter(
-        child: StreamBuilder<List<AlertRequest>>(
-          stream: alerts.active,
-          initialData: alerts.current,
-          builder: (context, snap) {
-            final list = snap.data ?? const [];
-            if (list.isEmpty) return const SizedBox.shrink();
-            return Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final a in list)
-                    InputChip(
-                      avatar: const Icon(Icons.notifications_active, size: 18),
-                      label: Text('${a.serviceNo} · ${a.title}'),
-                      tooltip: 'Stop this reminder',
-                      onDeleted: () => alerts.stop(a.id),
-                      onPressed: () => alerts.stop(a.id),
-                    ),
-                ],
-              ),
-            );
-          },
+      if (alight != null)
+        SliverToBoxAdapter(
+          child: StreamBuilder<AlightState?>(
+            stream: alight.state,
+            initialData: alight.current,
+            builder: (context, snap) {
+              final s = snap.data;
+              if (s == null || !alight.running) return const SizedBox.shrink();
+              return Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                child: InputChip(
+                  avatar: const Icon(Icons.directions_walk, size: 18),
+                  label: Text(s.summary),
+                  tooltip: 'Stop the get-off alert',
+                  onDeleted: alight.stop,
+                  onPressed: alight.stop,
+                ),
+              );
+            },
+          ),
         ),
-      ),
+      if (alerts != null) ...[
+        SliverToBoxAdapter(
+          child: StreamBuilder<List<AlertRequest>>(
+            stream: alerts.active,
+            initialData: alerts.current,
+            builder: (context, snap) {
+              final list = snap.data ?? const [];
+              if (list.isEmpty) return const SizedBox.shrink();
+              return Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final a in list)
+                      InputChip(
+                        avatar: const Icon(
+                          Icons.notifications_active,
+                          size: 18,
+                        ),
+                        label: Text('${a.serviceNo} · ${a.title}'),
+                        tooltip: 'Stop this reminder',
+                        onDeleted: () => alerts.stop(a.id),
+                        onPressed: () => alerts.stop(a.id),
+                      ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+      ],
     ];
   }
 

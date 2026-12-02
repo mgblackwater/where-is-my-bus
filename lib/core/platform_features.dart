@@ -29,6 +29,7 @@ class PlatformFeatures {
     widget: true, // Task 11
     liveActivity: true, // Task 12
     alerts: true, // Task 12
+    alightAlert: true, // Task 13
   );
   static const PlatformFeatures _android = PlatformFeatures(map: true);
 

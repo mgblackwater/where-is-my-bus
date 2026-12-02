@@ -14,7 +14,12 @@ import 'package:where_is_my_bus/screens/route_screen.dart';
 import 'package:where_is_my_bus/services/bus_stop_cache_service.dart';
 import 'package:where_is_my_bus/services/lta_api_service.dart';
 import 'package:where_is_my_bus/services/route_repository.dart';
+import 'package:where_is_my_bus/services/alight_alert_service.dart';
 import 'package:where_is_my_bus/services/tile_config.dart';
+
+import '../services/alight_alert_service_test.dart' show FakeSession;
+import '../services/arrival_alert_service_test.dart' show FakeReminders;
+
 import 'package:where_is_my_bus/widgets/route_map.dart';
 
 class _LiveApi extends LtaApiService {
@@ -130,8 +135,9 @@ void main() {
   late _LiveApi liveApi;
   setUp(() => liveApi = _LiveApi());
 
-  Widget app(Widget home) => MultiProvider(
+  Widget app(Widget home, {AlightAlertService? alight}) => MultiProvider(
     providers: [
+      if (alight != null) Provider.value(value: alight),
       Provider<AppClock>.value(value: _Clock()),
       Provider.value(value: routes),
       Provider.value(value: cache),
@@ -191,12 +197,26 @@ void main() {
     await tester.pumpAndSettle();
 
     PlatformFeatures.debugOverride = const PlatformFeatures(alightAlert: true);
+    final alight = _SpyAlight(routes, cache);
     await tester.pumpWidget(const SizedBox());
-    await tester.pumpWidget(app(const RouteScreen(serviceNo: '961')));
+    await tester.pumpWidget(
+      app(const RouteScreen(serviceNo: '961'), alight: alight),
+    );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('More').first);
+    // The second stop, Bt Batok Int.
+    await tester.tap(find.byTooltip('More').at(1));
     await tester.pumpAndSettle();
     expect(find.text('Get-off alert here'), findsOneWidget);
+
+    await tester.tap(find.text('Get-off alert here'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(alight.starts, [('961', 1, '44229')]);
+    expect(find.textContaining('Get-off alert on'), findsOneWidget);
+    alight.dispose();
+    // Let the SnackBar time out before the test ends.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5));
   });
 
   testWidgets('map toggle shows the route map with live buses', (tester) async {
@@ -228,4 +248,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('still loading'), findsOneWidget);
   });
+}
+
+/// Records the start call; the service itself has its own tests.
+class _SpyAlight extends AlightAlertService {
+  final List<(String, int, String)> starts = [];
+
+  _SpyAlight(RouteRepository routes, BusStopCacheService cache)
+    : super(
+        session: FakeSession(),
+        reminders: FakeReminders(),
+        routeOf: routes.route,
+        stopOf: cache.getStop,
+      );
+
+  @override
+  Future<bool> start({
+    required String serviceNo,
+    required int direction,
+    required String destinationCode,
+  }) async {
+    starts.add((serviceNo, direction, destinationCode));
+    return true;
+  }
 }

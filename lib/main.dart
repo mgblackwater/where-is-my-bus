@@ -22,7 +22,9 @@ import 'services/settings_service.dart';
 import 'services/tile_config.dart';
 import 'services/widget_service.dart';
 import 'services/arrival_alert_service.dart';
+import 'services/alight_alert_service.dart';
 import 'services/background_refresh.dart';
+import 'services/location_session.dart';
 import 'services/live_activity_bridge.dart';
 import 'services/reminder_scheduler.dart';
 
@@ -64,12 +66,23 @@ void main() async {
   final widgetBridge = HomeWidgetPackageBridge();
   await widgetBridge.init().catchError((Object _) => null);
   final widgetService = WidgetService(widgetBridge, apiKey: apiKey);
+  final liveActivities = LiveActivitiesPluginBridge();
+  final reminders = LocalNotificationsScheduler();
   final alerts = ArrivalAlertService(
-    activities: LiveActivitiesPluginBridge(),
-    reminders: LocalNotificationsScheduler(),
+    activities: liveActivities,
+    reminders: reminders,
     fetch: (stop, service) => api.fetchBusArrivals(stop, serviceNo: service),
   );
   final background = BackgroundRefresh()..attach(alerts.refreshAll);
+  final alight = AlightAlertService(
+    session: GeolocatorLocationSession(),
+    reminders: reminders,
+    activities: liveActivities,
+    routeOf: routeRepository.route,
+    stopOf: busStopCache.getStop,
+    // A running get-off session is free background time for arrival alerts.
+    onBackgroundTime: alerts.refreshAll,
+  );
   alerts.active.listen((list) => background.setEnabled(list.isNotEmpty));
   final reviewPrompt = ReviewPromptService(
     requester: const InAppReviewRequester(appStoreId: kAppStoreId),
@@ -86,6 +99,7 @@ void main() async {
         Provider.value(value: TileConfig.oneMap()),
         Provider<HomeWidgetBridge>.value(value: widgetBridge),
         Provider.value(value: alerts),
+        Provider.value(value: alight),
         Provider.value(value: api),
         Provider.value(value: favouritesService),
         Provider.value(value: busStopCache),

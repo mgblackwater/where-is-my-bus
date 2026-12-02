@@ -51,6 +51,19 @@ final class ActivityStateTests: XCTestCase {
     XCTAssertEqual(m.fallback(now: later), "Due")
   }
 
+  func testGetOffAlertShowsStopsLeft() {
+    let m = model([
+      "serviceNo": "961", "title": "Get off at Bt Batok Ctrl", "busStopCode": "43009",
+      "hasBus": false, "etaMs": 0, "live": true, "estimateFrom": "",
+      "alightText": "3 stops to Bt Batok Ctrl", "stopsLeft": NSNumber(value: 3),
+    ])
+    XCTAssertTrue(m.isAlight)
+    XCTAssertEqual(m.detail(isStale: false), "3 stops to Bt Batok Ctrl")
+    XCTAssertEqual(m.detail(isStale: true), "Lost location: watch for your stop")
+    XCTAssertEqual(m.fallback(now: fetched), "3")
+    XCTAssertNil(m.countdown(now: fetched))
+  }
+
   func testValuesAsUserDefaultsStoresThem() {
     // UserDefaults hands back NSNumber for bools and ints.
     var v = base
