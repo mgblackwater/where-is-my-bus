@@ -391,7 +391,7 @@ Steps:
 - [x] **Step 3: Run** the tests and verify. **Commit** `feat: map of nearby stops and live buses`.
 - [ ] HUMAN (issue #10): register as a OneMap developer (terms ask app builders to), or tell the loop to turn the map off. Needed before Task 15.
 
-### Task 10: Widget snapshot (F7, Dart side)
+### Task 10: Widget snapshot (F7, Dart side) ✅
 
 **Files:**
 - Create: `lib/services/widget_service.dart`, `lib/core/widget_snapshot.dart`
@@ -408,14 +408,14 @@ Steps:
 - Deep link: `whereismybus://stop/<code>` opens Stop Detail. Wire it through `HomeWidget.widgetClicked` and the quick-actions navigator.
 
 Steps:
-- [ ] **Step 1: Failing tests.**
+- [x] **Step 1: Failing tests.**
   - `snapshot round-trips JSON`;
   - `stale snapshot is flagged`;
   - `rows follow favourite order and cap at 4`;
   - `publish called after each favourites refresh and on favourites change`;
   - `deep link opens Stop Detail`.
-- [ ] **Step 2: Implement.** Call `publish` after each successful favourites refresh and when favourites change.
-- [ ] **Step 3: Run** the tests and verify. **Commit** `feat: widget snapshot and deep links`.
+- [x] **Step 2: Implement.** Call `publish` after each successful favourites refresh and when favourites change.
+- [x] **Step 3: Run** the tests and verify. **Commit** `feat: widget snapshot and deep links`.
 
 
 ### Task 11: iOS widgets: Home Screen, Lock Screen, StandBy (F7)

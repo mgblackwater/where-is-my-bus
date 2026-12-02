@@ -5,6 +5,7 @@ import '../core/app_clock.dart';
 import '../core/arrival_trust.dart' as trust_rules;
 import '../core/arrival_trust.dart' show ArrivalTrust, StuckTracker;
 import '../core/last_bus.dart' as last_bus;
+import '../core/widget_snapshot.dart';
 import '../models/bus_arrival.dart';
 import '../models/bus_stop.dart';
 import '../models/favourite.dart';
@@ -15,6 +16,7 @@ import '../services/lta_api_service.dart';
 import '../services/review_prompt_service.dart';
 import '../services/route_repository.dart';
 import '../services/settings_service.dart';
+import '../services/widget_service.dart';
 
 /// Shown under Nearby Stops when location is off or not allowed.
 const String kLocationOffMessage =
@@ -29,6 +31,7 @@ class HomeProvider extends ChangeNotifier {
   final AppClock _clock;
   final SettingsService? _settings;
   final ReviewPromptService? _reviewPrompt;
+  final WidgetService? _widgets;
   final StuckTracker _stuck = StuckTracker();
 
   /// When the favourites' arrivals were last fetched successfully.
@@ -69,7 +72,9 @@ class HomeProvider extends ChangeNotifier {
     AppClock clock = const AppClock(),
     SettingsService? settings,
     ReviewPromptService? reviewPrompt,
+    WidgetService? widgetService,
   }) : _clock = clock,
+       _widgets = widgetService,
        _settings = settings,
        _reviewPrompt = reviewPrompt,
        _api = api,
@@ -89,27 +94,51 @@ class HomeProvider extends ChangeNotifier {
 
   Future<void> setGrouping(bool on) async {
     await _favouritesService.setGrouping(on);
-    notifyListeners();
+    await _favouritesChanged();
   }
 
   Future<void> renameFavourite(Favourite fav, String? name) async {
     await _favouritesService.rename(fav.key, name);
-    notifyListeners();
+    await _favouritesChanged();
   }
 
   Future<void> setFavouriteGroup(Favourite fav, FavGroup? group) async {
     await _favouritesService.setGroup(fav.key, group);
-    notifyListeners();
+    await _favouritesChanged();
   }
 
   Future<void> reorderFavourites(int oldIndex, int newIndex) async {
     await _favouritesService.reorder(oldIndex, newIndex);
-    notifyListeners();
+    await _favouritesChanged();
   }
 
   Future<void> removeFavourite(Favourite fav) async {
     await _favouritesService.remove(fav.busStopCode, fav.serviceNo);
+    await _favouritesChanged();
+  }
+
+  Future<void> _favouritesChanged() async {
     notifyListeners();
+    await _publishWidget();
+  }
+
+  /// Hands the widgets the favourites as shown on Home, with the last good
+  /// times. Never throws: widgets are an extra.
+  Future<void> _publishWidget() async {
+    final widgets = _widgets;
+    if (widgets == null) return;
+    try {
+      final favs = favourites;
+      await widgets.publishConfig(apiKey: widgets.apiKey, favs: favs);
+      await widgets.publish(
+        WidgetSnapshot.fromFavourites(
+          favs,
+          getArrivalForFavourite,
+          fetchedAt: _favouritesFetchedAt ?? _clock.now(),
+          now: _clock.now(),
+        ),
+      );
+    } catch (_) {}
   }
 
   Future<void> init() async {
@@ -158,6 +187,7 @@ class HomeProvider extends ChangeNotifier {
         (list) => list.any((a) => a.nextBus?.isLive == true),
       );
       if (anyLive) unawaited(_reviewPrompt?.onLiveTimes(now));
+      await _publishWidget();
       for (final entry in arrivals.entries) {
         for (final a in entry.value) {
           final first = a.nextBus;

@@ -20,6 +20,7 @@ import 'services/route_repository.dart';
 import 'services/search_service.dart';
 import 'services/settings_service.dart';
 import 'services/tile_config.dart';
+import 'services/widget_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -56,6 +57,9 @@ void main() async {
   );
   final locationService = LocationService();
   final settings = SettingsService(box: metaBox);
+  final widgetBridge = HomeWidgetPackageBridge();
+  await widgetBridge.init().catchError((Object _) => null);
+  final widgetService = WidgetService(widgetBridge, apiKey: apiKey);
   final reviewPrompt = ReviewPromptService(
     requester: const InAppReviewRequester(appStoreId: kAppStoreId),
     version: () async => (await PackageInfo.fromPlatform()).version,
@@ -69,6 +73,7 @@ void main() async {
         Provider.value(value: HintService(box: metaBox)),
         Provider.value(value: settings),
         Provider.value(value: TileConfig.oneMap()),
+        Provider<HomeWidgetBridge>.value(value: widgetBridge),
         Provider.value(value: api),
         Provider.value(value: favouritesService),
         Provider.value(value: busStopCache),
@@ -90,6 +95,7 @@ void main() async {
             routeRepository: routeRepository,
             settings: settings,
             reviewPrompt: reviewPrompt,
+            widgetService: widgetService,
           ),
         ),
       ],
