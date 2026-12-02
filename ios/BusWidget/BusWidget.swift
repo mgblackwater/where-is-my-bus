@@ -5,6 +5,10 @@ import WidgetKit
 struct BusWidgetBundle: WidgetBundle {
   var body: some Widget {
     BusWidget()
+    // Needs iOS 16.2 for the stale state; on 16.1 the reminder still works.
+    if #available(iOS 16.2, *) {
+      BusLiveActivity()
+    }
   }
 }
 

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../screens/stop_detail_screen.dart';
+import '../widgets/alert_sheet.dart';
 import 'bus_stop_cache_service.dart';
 import 'widget_service.dart';
 
@@ -33,6 +34,7 @@ class DeepLinkListener extends StatefulWidget {
 
 class _DeepLinkListenerState extends State<DeepLinkListener> {
   StreamSubscription<Uri?>? _sub;
+  StreamSubscription<String>? _reminderSub;
 
   @override
   void initState() {
@@ -40,11 +42,16 @@ class _DeepLinkListenerState extends State<DeepLinkListener> {
     final bridge = context.read<HomeWidgetBridge>();
     _sub = bridge.widgetClicked.listen(_open);
     bridge.initialUri().then(_open).catchError((Object _) {});
+    // Tapped arrival reminders carry the same stop link.
+    _reminderSub = alertsOf(
+      context,
+    )?.reminderTaps.listen((p) => _open(Uri.tryParse(p)));
   }
 
   @override
   void dispose() {
     _sub?.cancel();
+    _reminderSub?.cancel();
     super.dispose();
   }
 

@@ -13,7 +13,9 @@ import '../widgets/nearby_stop_tile.dart';
 import '../widgets/rename_dialog.dart';
 import '../widgets/search_bar_field.dart';
 import '../widgets/updated_ago.dart';
+import '../core/alert_rules.dart';
 import '../core/platform_features.dart';
+import '../widgets/alert_sheet.dart';
 import 'about_screen.dart';
 import 'map_tab.dart';
 import 'search_results.dart';
@@ -112,6 +114,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: const TextStyle(fontWeight: FontWeight.w600),
               ),
             ),
+            if (PlatformFeatures.current.alerts && alertsOf(context) != null)
+              ListTile(
+                leading: const Icon(Icons.notifications_none),
+                title: const Text('Remind me'),
+                onTap: () => Navigator.pop(context, 'alert'),
+              ),
             ListTile(
               leading: const Icon(Icons.route),
               title: const Text('Route'),
@@ -142,7 +150,15 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
     if (!mounted || action == null) return;
-    if (action == 'route') {
+    if (action == 'alert') {
+      await startArrivalAlert(
+        context,
+        busStopCode: fav.busStopCode,
+        serviceNo: fav.serviceNo,
+        title: fav.displayName,
+        current: provider.favouriteArrivals[fav.busStopCode] ?? const [],
+      );
+    } else if (action == 'route') {
       _openRoute(fav.serviceNo, fromStopCode: fav.busStopCode);
     } else if (action == 'rename') {
       final name = await showRenameDialog(
@@ -172,6 +188,41 @@ class _HomeScreenState extends State<HomeScreen> {
         results: results,
         onStopTap: _openStopFromSearch,
         onServiceTap: _openRoute,
+      ),
+    ];
+  }
+
+  /// Running alerts as chips; tapping one stops it.
+  List<Widget> _activeAlertSlivers() {
+    final alerts = alertsOf(context);
+    if (alerts == null) return const [];
+    return [
+      SliverToBoxAdapter(
+        child: StreamBuilder<List<AlertRequest>>(
+          stream: alerts.active,
+          initialData: alerts.current,
+          builder: (context, snap) {
+            final list = snap.data ?? const [];
+            if (list.isEmpty) return const SizedBox.shrink();
+            return Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final a in list)
+                    InputChip(
+                      avatar: const Icon(Icons.notifications_active, size: 18),
+                      label: Text('${a.serviceNo} · ${a.title}'),
+                      tooltip: 'Stop this reminder',
+                      onDeleted: () => alerts.stop(a.id),
+                      onPressed: () => alerts.stop(a.id),
+                    ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     ];
   }
@@ -259,6 +310,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 if (_query.trim().isNotEmpty)
                   ..._searchSlivers(provider)
                 else ...[
+                  ..._activeAlertSlivers(),
                   ..._recentSlivers(provider),
                   SliverToBoxAdapter(
                     child: _SectionHeader(
