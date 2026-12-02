@@ -673,7 +673,7 @@ Steps:
   - `onStartListening` queues a one-off widget refresh, so the subtitle updates when the shade opens.
 - [x] **Step 4: Run** the tests and verify. **Commit** `feat(android): pinned shortcuts and quick-settings tile`.
 
-### Task 19: Android alerts: arrival and get-off as foreground services
+### Task 19: Android alerts: arrival and get-off as foreground services ✅
 
 > `AlertRules` (with its tests) and the alert sheet already exist from Task 12. This task adds the Android foreground task that polls every 20 s, the notifications, and the manifest. Keep `AlertRules` shared; don't fork it.
 
@@ -701,7 +701,7 @@ Steps:
   The foreground task polls `LtaApiService.fetchBusArrivals(code, serviceNo:)` every 20 s and updates one notification per alert.
 
 Steps:
-- [ ] **Step 1: Failing tests.**
+- [x] **Step 1: Failing tests.**
   - `due at threshold`;
   - `scheduled time is labelled in the notification`;
   - `refresh failures for 2 min show warning`;
@@ -710,27 +710,27 @@ Steps:
   - `third alert refused`;
   - `permission denied: start returns false and explains`;
   - manifest: `foreground service types declared; no ACCESS_BACKGROUND_LOCATION`.
-- [ ] **Step 2: Implement.**
+- [x] **Step 2: Implement.**
   - A 🔔 on each bus row in Stop Detail and on each favourite (Android only) opens `AlertSheet` (threshold chips + **Start**).
   - Active alerts show as a chip on Home ("Watching 961 · 6 min"), and tapping the chip stops the alert.
-- [ ] **Step 3: Notification.**
+- [x] **Step 3: Notification.**
   - Two channels: "Bus alerts" (high importance, sound and vibration, used for the `due` alert) and "Watching" (low, the ongoing notification).
   - Actions: **Stop** and **Open**.
   - On Android 16+, request the promoted ongoing / Live Update style if `flutter_local_notifications` supports it. Otherwise keep the normal ongoing notification and note the gap in `dev/progress.md`.
-- [ ] **Step 4: Foreground service type.**
+- [x] **Step 4: Foreground service type.**
   - Use the type Play accepts for user-started, user-visible polling at release time. Check Play's current foreground-service policy page, and record the type and reason in `dev/store/play.md` for the declaration.
   - Expected: `dataSync` (time-limited on Android 15+, which our 60-min cap respects) or `specialUse` with a property explaining it.
-- [ ] **Step 5 (optional, only if you said yes to repeat alerts):** "Repeat on weekdays at 07:50".
+- [ ] **Step 5 (optional, only if you said yes to repeat alerts):** not done; no decision recorded for repeat alerts. "Repeat on weekdays at 07:50".
   - Exact alarm (`SCHEDULE_EXACT_ALARM`, explained before asking), and a boot receiver that reschedules.
   - Tests: `next fire time skips weekends`, `reschedules after reboot`.
-- [ ] **Step 6: Get-off alert on Android.**
+- [x] **Step 6: Get-off alert on Android.**
   - Reuse `AlightTracker` from Task 13 in a foreground task of type `location`.
   - Start it only from the visible Route screen, after while-in-use permission.
   - Request positions every 15 s at balanced accuracy, and stop on `arrived` or `expired`.
   - If the app process dies, the service stops and its notification is removed.
   - Add the manifest test `location FGS declared; no ACCESS_BACKGROUND_LOCATION`.
-- [ ] **Step 7: Run** the tests, verify, and build the release bundle. Set `PlatformFeatures.alerts` and `alightAlert` to true on Android. **Commit** `feat(android): arrival and get-off alerts`.
-- [ ] ⛔ HUMAN: on a real phone, start an alert, lock the phone, and check that it fires, can be stopped, and stops itself. Record the screen video for Play's foreground-service declaration.
+- [x] **Step 7: Run** the tests, verify, and build the release bundle. Set `PlatformFeatures.alerts` and `alightAlert` to true on Android. **Commit** `feat(android): arrival and get-off alerts`.
+- [ ] ⛔ HUMAN (issue #26): on a real phone, start an alert, lock the phone, and check that it fires, can be stopped, and stops itself. Record the screen video for Play's foreground-service declaration.
 
 ### Task 20: Play listing and Android launch readiness
 
