@@ -99,5 +99,75 @@ void main() {
       expect(stops[0].busStopCode, '01012');
       expect(callCount, 2);
     });
+    test('fetchAllBusRoutes pages until empty', () async {
+      final skips = <int>[];
+      dio = Dio(BaseOptions(baseUrl: 'https://datamall2.mytransport.sg'));
+      dio.interceptors.add(
+        FakeInterceptor((path, params) {
+          expect(path, '/ltaodataservice/BusRoutes');
+          final skip = params?['\$skip'] as int? ?? 0;
+          skips.add(skip);
+          if (skip >= 1000) return {'value': []};
+          return {
+            'value': [
+              {
+                'ServiceNo': '10',
+                'Operator': 'SBST',
+                'Direction': 1,
+                'StopSequence': skip ~/ 500 + 1,
+                'BusStopCode': '7500$skip',
+                'Distance': 1.5,
+                'WD_FirstBus': '0500',
+                'WD_LastBus': '2300',
+                'SAT_FirstBus': '0500',
+                'SAT_LastBus': '2300',
+                'SUN_FirstBus': '-',
+                'SUN_LastBus': '-',
+              },
+            ],
+          };
+        }),
+      );
+      service = LtaApiService(dio: dio);
+
+      final routes = await service.fetchAllBusRoutes();
+
+      expect(skips, [0, 500, 1000]);
+      expect(routes, hasLength(2));
+      expect(routes[1].stopSequence, 2);
+      expect(routes[0].distanceKm, 1.5);
+      expect(routes[0].sunFirst, '-');
+    });
+
+    test('fetchAllBusServices parses services', () async {
+      dio = Dio(BaseOptions(baseUrl: 'https://datamall2.mytransport.sg'));
+      dio.interceptors.add(
+        FakeInterceptor((path, params) {
+          expect(path, '/ltaodataservice/BusServices');
+          final skip = params?['\$skip'] as int? ?? 0;
+          if (skip > 0) return {'value': []};
+          return {
+            'value': [
+              {
+                'ServiceNo': '961M',
+                'Operator': 'SMRT',
+                'Direction': 2,
+                'Category': 'TRUNK',
+                'OriginCode': '46009',
+                'DestinationCode': '01112',
+              },
+            ],
+          };
+        }),
+      );
+      service = LtaApiService(dio: dio);
+
+      final services = await service.fetchAllBusServices();
+
+      expect(services, hasLength(1));
+      expect(services[0].serviceNo, '961M');
+      expect(services[0].direction, 2);
+      expect(services[0].originCode, '46009');
+    });
   });
 }
