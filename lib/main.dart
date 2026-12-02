@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'app.dart';
 import 'core/app_clock.dart';
+import 'core/constants.dart';
 import 'models/bus_service.dart';
 import 'models/bus_stop.dart';
 import 'models/favourite.dart';
@@ -13,8 +15,10 @@ import 'services/hint_service.dart';
 import 'services/location_service.dart';
 import 'services/lta_api_service.dart';
 import 'services/recent_service.dart';
+import 'services/review_prompt_service.dart';
 import 'services/route_repository.dart';
 import 'services/search_service.dart';
+import 'services/settings_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -50,12 +54,19 @@ void main() async {
     settingsBox: metaBox,
   );
   final locationService = LocationService();
+  final settings = SettingsService(box: metaBox);
+  final reviewPrompt = ReviewPromptService(
+    requester: const InAppReviewRequester(appStoreId: kAppStoreId),
+    version: () async => (await PackageInfo.fromPlatform()).version,
+    store: ReviewStore(box: metaBox),
+  );
 
   runApp(
     MultiProvider(
       providers: [
         Provider<AppClock>.value(value: const AppClock()),
         Provider.value(value: HintService(box: metaBox)),
+        Provider.value(value: settings),
         Provider.value(value: api),
         Provider.value(value: favouritesService),
         Provider.value(value: busStopCache),
@@ -75,6 +86,8 @@ void main() async {
             busStopCache: busStopCache,
             locationService: locationService,
             routeRepository: routeRepository,
+            settings: settings,
+            reviewPrompt: reviewPrompt,
           ),
         ),
       ],

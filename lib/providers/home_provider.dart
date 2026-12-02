@@ -11,7 +11,9 @@ import '../services/bus_stop_cache_service.dart';
 import '../services/favourites_service.dart';
 import '../services/location_service.dart';
 import '../services/lta_api_service.dart';
+import '../services/review_prompt_service.dart';
 import '../services/route_repository.dart';
+import '../services/settings_service.dart';
 
 /// Shown under Nearby Stops when location is off or not allowed.
 const String kLocationOffMessage =
@@ -24,6 +26,8 @@ class HomeProvider extends ChangeNotifier {
   final LocationService _locationService;
   final RouteRepository? _routeRepository;
   final AppClock _clock;
+  final SettingsService? _settings;
+  final ReviewPromptService? _reviewPrompt;
   final StuckTracker _stuck = StuckTracker();
 
   /// When the favourites' arrivals were last fetched successfully.
@@ -62,7 +66,11 @@ class HomeProvider extends ChangeNotifier {
     required LocationService locationService,
     RouteRepository? routeRepository,
     AppClock clock = const AppClock(),
+    SettingsService? settings,
+    ReviewPromptService? reviewPrompt,
   }) : _clock = clock,
+       _settings = settings,
+       _reviewPrompt = reviewPrompt,
        _api = api,
        _favouritesService = favouritesService,
        _busStopCache = busStopCache,
@@ -145,6 +153,10 @@ class HomeProvider extends ChangeNotifier {
       final now = _clock.now();
       _favouriteArrivals = arrivals;
       _favouritesFetchedAt = now;
+      final anyLive = arrivals.values.any(
+        (list) => list.any((a) => a.nextBus?.isLive == true),
+      );
+      if (anyLive) unawaited(_reviewPrompt?.onLiveTimes(now));
       for (final entry in arrivals.entries) {
         for (final a in entry.value) {
           final first = a.nextBus;
@@ -155,6 +167,7 @@ class HomeProvider extends ChangeNotifier {
       }
     } catch (e) {
       _error = 'Failed to load arrival times';
+      _reviewPrompt?.noteError();
     } finally {
       _isLoadingFavourites = false;
       notifyListeners();
@@ -167,7 +180,9 @@ class HomeProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final position = await _locationService.getCurrentPosition();
+      final position = await _locationService.getCurrentPosition(
+        request: _settings?.locationPromptAllowed ?? true,
+      );
       _currentLat = position.latitude;
       _currentLng = position.longitude;
       _nearbyStops = _busStopCache.getNearbyStops(
@@ -207,6 +222,12 @@ class HomeProvider extends ChangeNotifier {
       return info.isLive ? ArrivalTrust.live : ArrivalTrust.scheduled;
     }
     return _stuck.trustOf(fav.busStopCode, fav.serviceNo, info, _clock.now());
+  }
+
+  /// "Use my location" after "Search instead": allow the prompt and retry.
+  Future<void> useLocation() async {
+    await _settings?.allowLocationPrompt();
+    await refreshNearbyStops();
   }
 
   double? distanceToStop(BusStop stop) {

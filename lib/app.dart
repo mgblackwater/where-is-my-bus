@@ -1,7 +1,11 @@
+import 'package:dynamic_color/dynamic_color.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:quick_actions/quick_actions.dart';
+import 'core/theme.dart';
 import 'screens/home_screen.dart';
+import 'screens/onboarding_screen.dart';
 import 'screens/stop_detail_screen.dart';
 import 'models/favourite.dart';
 import 'services/favourites_service.dart';
@@ -85,26 +89,25 @@ class _WhereIsMyBusAppState extends State<WhereIsMyBusApp>
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      navigatorKey: _navigatorKey,
-      title: 'Where Is My Bus',
-      theme: ThemeData(
-        colorSchemeSeed: Colors.blue,
-        useMaterial3: true,
-        scaffoldBackgroundColor: Colors.grey[50],
-        appBarTheme: AppBarTheme(
-          backgroundColor: Colors.grey[50],
-          foregroundColor: Colors.black87,
-        ),
-        cardTheme: CardThemeData(
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-            side: BorderSide(color: Colors.grey[200]!),
+    return DynamicColorBuilder(
+      builder: (lightDynamic, darkDynamic) {
+        // Material You on Android 12+; the seed colours everywhere else.
+        final useDynamic = defaultTargetPlatform == TargetPlatform.android;
+        return MaterialApp(
+          navigatorKey: _navigatorKey,
+          title: 'Where Is My Bus SG',
+          theme: buildTheme(
+            Brightness.light,
+            dynamicScheme: useDynamic ? lightDynamic?.harmonized() : null,
           ),
-        ),
-      ),
-      home: const HomeScreen(),
+          darkTheme: buildTheme(
+            Brightness.dark,
+            dynamicScheme: useDynamic ? darkDynamic?.harmonized() : null,
+          ),
+          themeMode: ThemeMode.system,
+          home: const OnboardingGate(child: HomeScreen()),
+        );
+      },
     );
   }
 }

@@ -37,11 +37,13 @@ class LoadIndicator extends StatelessWidget {
       children: [
         Icon(_busTypeIcon, size: 14, color: Colors.grey[500]),
         const SizedBox(width: 4),
-        Text(
-          '$_busTypeLabel · ${arrival.loadDescription}',
-          style: Theme.of(
-            context,
-          ).textTheme.bodySmall?.copyWith(color: Colors.grey[600]),
+        Flexible(
+          child: Text(
+            '$_busTypeLabel · ${arrival.loadDescription}',
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: Colors.grey[600]),
+          ),
         ),
       ],
     );
