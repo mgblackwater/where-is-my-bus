@@ -162,7 +162,7 @@ class _StopDetailBodyState extends State<_StopDetailBody> {
                       TextButton(
                         style: TextButton.styleFrom(
                           visualDensity: VisualDensity.compact,
-                          textStyle: const TextStyle(fontSize: 12),
+                          textStyle: Theme.of(context).textTheme.labelSmall,
                         ),
                         onPressed: () => WhyWrongSheet.show(context),
                         child: const Text('Why might this be wrong?'),
