@@ -8,12 +8,14 @@ import '../services/bus_stop_cache_service.dart';
 import '../services/favourites_service.dart';
 import '../services/location_service.dart';
 import '../services/lta_api_service.dart';
+import '../services/route_repository.dart';
 
 class HomeProvider extends ChangeNotifier {
   final LtaApiService _api;
   final FavouritesService _favouritesService;
   final BusStopCacheService _busStopCache;
   final LocationService _locationService;
+  final RouteRepository? _routeRepository;
 
   Map<String, List<BusArrival>> _favouriteArrivals = {};
   Map<String, List<BusArrival>> get favouriteArrivals => _favouriteArrivals;
@@ -45,15 +47,20 @@ class HomeProvider extends ChangeNotifier {
     required FavouritesService favouritesService,
     required BusStopCacheService busStopCache,
     required LocationService locationService,
+    RouteRepository? routeRepository,
   }) : _api = api,
        _favouritesService = favouritesService,
        _busStopCache = busStopCache,
-       _locationService = locationService;
+       _locationService = locationService,
+       _routeRepository = routeRepository;
 
   List<Favourite> get favourites => _favouritesService.all;
 
   Future<void> init() async {
     await _busStopCache.loadStops();
+    // Routes and services load after stops, without blocking Home.
+    final routes = _routeRepository;
+    if (routes != null) unawaited(routes.load());
     await refresh();
     _startAutoRefresh();
   }

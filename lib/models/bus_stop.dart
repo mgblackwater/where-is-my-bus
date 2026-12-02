@@ -9,7 +9,7 @@ class BusStop {
 
   BusStop({
     required this.busStopCode,
-    required this.roadName,
+    this.roadName = '',
     required this.description,
     required this.latitude,
     required this.longitude,
@@ -18,7 +18,7 @@ class BusStop {
   factory BusStop.fromJson(Map<String, dynamic> json) {
     return BusStop(
       busStopCode: json['BusStopCode'] as String,
-      roadName: json['RoadName'] as String,
+      roadName: json['RoadName'] as String? ?? '',
       description: json['Description'] as String,
       latitude: (json['Latitude'] as num).toDouble(),
       longitude: (json['Longitude'] as num).toDouble(),

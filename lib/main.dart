@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 import 'app.dart';
+import 'models/bus_service.dart';
 import 'models/bus_stop.dart';
 import 'models/favourite.dart';
 import 'providers/home_provider.dart';
@@ -9,6 +10,7 @@ import 'services/bus_stop_cache_service.dart';
 import 'services/favourites_service.dart';
 import 'services/location_service.dart';
 import 'services/lta_api_service.dart';
+import 'services/route_repository.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,14 +18,28 @@ void main() async {
   await Hive.initFlutter();
   Hive.registerAdapter(BusStopAdapter());
   Hive.registerAdapter(FavouriteAdapter());
+  RouteRepository.registerAdapters();
 
   final busStopsBox = await Hive.openBox<BusStop>('bus_stops');
   final favouritesBox = await Hive.openBox<Favourite>('favourites');
+  final metaBox = await Hive.openBox<dynamic>('meta');
+  final routesBox = await Hive.openBox<dynamic>('routes');
+  final servicesBox = await Hive.openBox<BusService>('services');
 
   // Pass API key via --dart-define=LTA_API_KEY=your_key
   const apiKey = String.fromEnvironment('LTA_API_KEY', defaultValue: '');
   final api = LtaApiService(apiKey: apiKey);
-  final busStopCache = BusStopCacheService(api: api, box: busStopsBox);
+  final busStopCache = BusStopCacheService(
+    api: api,
+    box: busStopsBox,
+    metaBox: metaBox,
+  );
+  final routeRepository = RouteRepository(
+    api: api,
+    routesBox: routesBox,
+    servicesBox: servicesBox,
+    metaBox: metaBox,
+  );
   final favouritesService = FavouritesService(box: favouritesBox);
   final locationService = LocationService();
 
@@ -34,12 +50,14 @@ void main() async {
         Provider.value(value: favouritesService),
         Provider.value(value: busStopCache),
         Provider.value(value: locationService),
+        Provider.value(value: routeRepository),
         ChangeNotifierProvider(
           create: (_) => HomeProvider(
             api: api,
             favouritesService: favouritesService,
             busStopCache: busStopCache,
             locationService: locationService,
+            routeRepository: routeRepository,
           ),
         ),
       ],
