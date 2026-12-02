@@ -8,6 +8,7 @@ import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/stop_detail_screen.dart';
 import 'models/favourite.dart';
+import 'services/deep_link.dart';
 import 'services/favourites_service.dart';
 
 /// The home-screen quick action title for a favourite.
@@ -105,7 +106,11 @@ class _WhereIsMyBusAppState extends State<WhereIsMyBusApp>
             dynamicScheme: useDynamic ? darkDynamic?.harmonized() : null,
           ),
           themeMode: ThemeMode.system,
-          home: const OnboardingGate(child: HomeScreen()),
+          // Widget taps and links share the quick-actions navigator.
+          home: DeepLinkListener(
+            navigatorKey: _navigatorKey,
+            child: const OnboardingGate(child: HomeScreen()),
+          ),
         );
       },
     );
