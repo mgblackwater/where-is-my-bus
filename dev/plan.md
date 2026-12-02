@@ -492,7 +492,7 @@ Steps:
 - [x] **Step 6: Commit** `feat(ios): live activity countdown and arrival reminders`.
 - [ ] ⛔ HUMAN (issue #15): on a real iPhone, start a reminder, lock the phone, and check three things: the countdown ticks, the reminder fires, and the activity ends itself.
 
-### Task 13: Get-off (alight) alert (F10, iOS)
+### Task 13: Get-off (alight) alert (F10, iOS) ✅
 
 **Files:**
 - Dart: `lib/core/alight_tracker.dart`, `lib/services/alight_alert_service.dart`, `lib/services/location_session.dart` (an interface: start/stop the background position stream, with a fake)
@@ -518,7 +518,7 @@ Steps:
   - `Stream<AlightState> state`.
 
 Steps:
-- [ ] **Step 1: Failing tests,** with recorded coordinate tracks along a real route (from `BusRoutes` plus stop lat/lng, stored as fixtures):
+- [x] **Step 1: Failing tests,** with recorded coordinate tracks along a real route (from `BusRoutes` plus stop lat/lng, stored as fixtures):
   - `counts down stops along the route`;
   - `warns one stop before`;
   - `arriving at 300 m`;
@@ -526,17 +526,17 @@ Steps:
   - `lostFix after 2 min without updates`;
   - `alight tracker stops on arrival and on timeout`;
   - plist: `has location background mode, has no Always usage string`.
-- [ ] **Step 2: Implement the background location session.**
+- [x] **Step 2: Implement the background location session.**
   - Use `geolocator` with `AppleSettings(allowBackgroundLocationUpdates: true, showBackgroundLocationIndicator: true, pauseLocationUpdatesAutomatically: false, activityType: ActivityType.otherNavigation, distanceFilter: 25)`.
   - On iOS 17+, also hold a `CLBackgroundActivitySession` through a small method channel. If the plugin's own handling is enough, note that in `dev/progress.md`.
-- [ ] **Step 3: Alerts.**
+- [x] **Step 3: Alerts.**
   - Local notifications (time-sensitive) and vibration at `oneStopBefore` and `arriving`.
   - The Live Activity shows the stops left.
   - The session stops itself at `arrived` or `expired`, and on **Stop**.
-- [ ] **Step 4: Reuse the session for arrival times.** While a get-off session is running, it may also refresh any active arrival Live Activity, which is free extra background time.
-- [ ] **Step 5: App Review note.** Write `dev/store/review-notes.md`: why background location is used, and that it only runs during a user-started trip. Turn on `PlatformFeatures.alightAlert` on iOS.
-- [ ] **Step 6: Run** the tests, build on the Mac, and verify. **Commit** `feat(ios): get-off alerts`.
-- [ ] ⛔ HUMAN: ride one real trip with the alert on, with the phone locked.
+- [x] **Step 4: Reuse the session for arrival times.** While a get-off session is running, it may also refresh any active arrival Live Activity, which is free extra background time.
+- [x] **Step 5: App Review note.** Write `dev/store/review-notes.md`: why background location is used, and that it only runs during a user-started trip. Turn on `PlatformFeatures.alightAlert` on iOS.
+- [x] **Step 6: Run** the tests, build on the Mac, and verify. **Commit** `feat(ios): get-off alerts`.
+- [ ] ⛔ HUMAN (issue #17): ride one real trip with the alert on, with the phone locked.
 
 ### Task 14: Siri, App Shortcuts and the Control Center control (F4)
 
