@@ -195,7 +195,7 @@ Steps:
 - [x] **Step 4: Run** the tests and expect PASS. Then run verify.
 - [x] **Step 5: Commit** `feat: weekly stop refresh, road names, routes and services cache`.
 
-### Task 3: Search (F1)
+### Task 3: Search (F1) ✅
 
 **Files:**
 - Create: `lib/services/search_service.dart`, `lib/widgets/search_bar_field.dart`, `lib/screens/search_results.dart`, `lib/screens/service_stops_screen.dart` (the before-F5 list of stops served by a service, nearest first)
@@ -211,7 +211,7 @@ Steps:
 - Recent searches: the Hive box `recent` holds the last 5 stop codes; `FavouritesService`-style CRUD in `lib/services/recent_service.dart`.
 
 Steps:
-- [ ] **Step 1: Failing tests.**
+- [x] **Step 1: Failing tests.**
   - `5-digit code exact match first, then prefix`;
   - `name words in any order`;
   - `"opp blk 123" matches "Opp Blk 123"`;
@@ -222,14 +222,14 @@ Steps:
   - `blank or symbols returns []`;
   - `never more than 50`;
   - `sorted by distance when lat/lng given`.
-- [ ] **Step 2: Widget test.**
+- [x] **Step 2: Widget test.**
   - With location denied, typing `44229` shows the stop, and tapping it opens Stop Detail.
   - Tapping a service result opens `ServiceStopsScreen`.
-- [ ] **Step 3: Implement.**
+- [x] **Step 3: Implement.**
   - The search field sits at the top of Home. While the query is non-empty, results replace the Favourites/Nearby sections.
   - Recent stops show when the field is focused and empty.
-- [ ] **Step 4: Location denied state.** The "Location off" message on Home now says "Search for a stop above, or turn on location."
-- [ ] **Step 5: Run** the tests and verify. **Commit** `feat: search stops, roads and bus services`.
+- [x] **Step 4: Location denied state.** The "Location off" message on Home now says "Search for a stop above, or turn on location."
+- [x] **Step 5: Run** the tests and verify. **Commit** `feat: search stops, roads and bus services`.
 
 ### Task 4: Honest ETA rules (F2, logic)
 
