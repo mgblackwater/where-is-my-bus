@@ -3,50 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy - Where Is My Bus</title>
+  <title>Privacy Policy - Where Is My Bus SG</title>
   <style>
+    :root { color-scheme: light dark; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       max-width: 700px;
       margin: 0 auto;
-      padding: 24px;
+      padding: 24px 16px;
       line-height: 1.6;
-      color: #333;
     }
     h1 { color: #1565C0; }
     h2 { color: #1976D2; margin-top: 32px; }
-    p { margin: 12px 0; }
-    .updated { color: #666; font-size: 14px; }
+    p, li { margin: 8px 0; }
+    .updated { color: #777; font-size: 14px; }
+    @media (prefers-color-scheme: dark) {
+      h1 { color: #64B5F6; }
+      h2 { color: #90CAF9; }
+    }
   </style>
 </head>
 <body>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 1 April 2026</p>
+  <p class="updated">Last updated: 2 December 2026 (version 2.0)</p>
 
-  <h2>About Where Is My Bus</h2>
-  <p>Where Is My Bus is a mobile application that shows real-time bus arrival times in Singapore using data from the Land Transport Authority (LTA) DataMall API.</p>
+  <p><strong>In short:</strong> Where Is My Bus SG collects no data about you. There are no accounts, ads, analytics or tracking. Your location and your saved buses stay on your phone.</p>
 
-  <h2>Data We Collect</h2>
-  <p><strong>Location data:</strong> The app accesses your device's GPS location to find nearby bus stops. Your location is processed entirely on your device and is never sent to any server or third party.</p>
-  <p><strong>Favourites:</strong> Your favourite bus and stop combinations are stored locally on your device only. They are not synced to any cloud service or server.</p>
-  <p><strong>No personal information:</strong> We do not collect, store, or transmit any personal information such as your name, email, phone number, or device identifiers.</p>
+  <h2>About the app</h2>
+  <p>Where Is My Bus SG shows Singapore bus arrival times using data from the Land Transport Authority (LTA) DataMall. It is made by an independent developer. It is not an LTA app.</p>
 
-  <h2>Third-Party Services</h2>
-  <p>The app connects to the <strong>LTA DataMall API</strong> (operated by the Land Transport Authority of Singapore) to retrieve real-time bus arrival data and bus stop information. Your location is not sent to this service — only bus stop codes are used to query arrival times.</p>
+  <h2>Your location</h2>
+  <ul>
+    <li><strong>Nearby stops and the map:</strong> when you allow it, the app uses your location while you use it, to show stops near you and your position on the map. If you choose "Search instead", it never asks.</li>
+    <li><strong>Get-off alerts:</strong> only when you start a get-off alert, the app keeps using your location in the background during that trip, with the location indicator shown, to warn you before your stop. It stops when you arrive, after 90 minutes, or when you stop it. The app never asks for "Always" location access.</li>
+    <li>Your location is compared with bus stop positions <strong>on your phone</strong>. It is never sent to us, to LTA, to OneMap or to anyone else, and nothing is kept after a trip.</li>
+  </ul>
 
-  <h2>Data Storage</h2>
-  <p>All data (favourites and cached bus stop information) is stored locally on your device. No data is stored on external servers.</p>
+  <h2>What stays on your phone</h2>
+  <ul>
+    <li>Your saved buses, their names and groups, and your settings.</li>
+    <li>Recent searches (the last 5 stops).</li>
+    <li>A copy of the bus stop list, routes and map tiles, so the app is fast and works with a weak signal.</li>
+    <li>The times shown in widgets, the Live Activity and Siri answers, which the app shares with its own widget on your phone.</li>
+  </ul>
+  <p>None of this is synced to a server. Deleting the app deletes it.</p>
 
-  <h2>Analytics and Advertising</h2>
-  <p>This app does not use any analytics services, tracking tools, or advertising networks.</p>
+  <h2>Services the app talks to</h2>
+  <ul>
+    <li><strong>LTA DataMall</strong> (Land Transport Authority): bus arrival times, bus stops and routes. The app sends only bus stop codes and bus numbers.</li>
+    <li><strong>OneMap</strong> (Singapore Land Authority): map tiles. The app asks for the map area on screen, as any map does. It does not send your location as such.</li>
+  </ul>
 
-  <h2>Children's Privacy</h2>
-  <p>This app does not knowingly collect any information from children under 13.</p>
+  <h2>Notifications, widgets and Siri</h2>
+  <p>Arrival reminders and get-off alerts are local notifications created on your phone. There is no push server. Widgets, the Live Activity, Siri and the Control Center button read the same data on your phone.</p>
 
-  <h2>Changes to This Policy</h2>
-  <p>We may update this privacy policy from time to time. Any changes will be reflected on this page with an updated date.</p>
+  <h2>Analytics and advertising</h2>
+  <p>The app has no analytics, tracking, crash reporting or advertising.</p>
+
+  <h2>Children</h2>
+  <p>The app collects no information from anyone, including children.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, this page will show the new date.</p>
 
   <h2>Contact</h2>
-  <p>If you have any questions about this privacy policy, please open an issue on our <a href="https://github.com/mgblackwater/where-is-my-bus">GitHub repository</a>.</p>
+  <p>Questions? Open an issue on the app's <a href="https://github.com/mgblackwater/where-is-my-bus">GitHub page</a>.</p>
 </body>
 </html>

@@ -50,8 +50,8 @@ const Duration kAlightMaxDuration = Duration(minutes: 90);
 /// HUMAN: confirm the feedback address (placeholder until then).
 const String kFeedbackEmail = 'feedback@example.com';
 
-/// HUMAN: the App Store ID for "Rate the app" (empty hides the row).
-const String kAppStoreId = '';
+/// The App Store ID (public listing id6761615660), for "Rate the app".
+const String kAppStoreId = '6761615660';
 
 /// Apple's steps for adding a widget (onboarding card 3).
 const String kAddWidgetHelpUrl = 'https://support.apple.com/en-us/118610';

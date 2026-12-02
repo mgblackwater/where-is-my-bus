@@ -16,3 +16,13 @@
 2026-12-02 Task 12 Live Activity and arrival reminder — PR #16 — background refresh: BGAppRefreshTask sg.whereismybus.refresh is requested only while an alert runs; iOS decides if and when it runs, and nothing depends on it (the countdown ticks on-device, the activity goes stale at 3 min, the reminder is already scheduled). Live Activity needs iOS 16.2 (stale state). Plugin pins for Flutter 3.41: live_activities ^2.4.9, flutter_local_notifications ^22.3.3. HUMAN issue #15 (real-iPhone check).
 2026-12-02 Task 13 Get-off alert — PR #18 — CLBackgroundActivitySession is held by our own native channel (geolocator does not create one); test tracks are synthetic (no live LTA data offline), a straight route and a loop service; HUMAN issue #17 (real trip).
 2026-12-02 Task 14 Siri, Shortcuts, Control Center — PR #20 — App Shortcuts must live in the app target, so NextBusIntent/StartAlertIntent/AppShortcuts are in Runner (they run in the app's process without opening it); the Control widget is in BusWidget; HUMAN issue #19.
+2026-12-02 Task 15 search-rank baseline ("before" 2.0; iTunes search API, SG store, same method as research §1.3):
+| Search | Our position |
+|---|---|
+| where is my bus sg | 1 of 14 |
+| sg bus | 80 of 160 |
+| bus arrival | 91 of 184 |
+| singapore bus | not in top 163 |
+| bus timing | 178 of 193 |
+| bus stop | not in top 185 |
+2026-12-02 Task 15 iOS 2.0 store text, screenshots and readiness — PR #22 — screenshots: SCREENSHOTS=1 flutter test test/store/screenshots_test.dart --update-goldens (Mac fonts; skipped otherwise); TestFlight upload blocked: harness upload tool pins Flutter 3.38.5, app needs 3.41 (issue #21).
