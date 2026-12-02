@@ -1,7 +1,7 @@
-import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:hive/hive.dart';
 import '../core/constants.dart';
+import '../core/geo.dart' as geo;
 import '../models/bus_stop.dart';
 import 'lta_api_service.dart';
 
@@ -91,21 +91,7 @@ class BusStopCacheService {
     double lng1,
     double lat2,
     double lng2,
-  ) {
-    const earthRadius = 6371000.0;
-    final dLat = _toRadians(lat2 - lat1);
-    final dLng = _toRadians(lng2 - lng1);
-    final a =
-        sin(dLat / 2) * sin(dLat / 2) +
-        cos(_toRadians(lat1)) *
-            cos(_toRadians(lat2)) *
-            sin(dLng / 2) *
-            sin(dLng / 2);
-    final c = 2 * atan2(sqrt(a), sqrt(1 - a));
-    return earthRadius * c;
-  }
-
-  static double _toRadians(double degrees) => degrees * pi / 180;
+  ) => geo.distanceMeters(lat1, lng1, lat2, lng2);
 
   double distanceTo(double lat, double lng, BusStop stop) {
     return _distanceMeters(lat, lng, stop.latitude, stop.longitude);
