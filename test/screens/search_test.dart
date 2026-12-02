@@ -13,7 +13,7 @@ import 'package:where_is_my_bus/models/bus_stop.dart';
 import 'package:where_is_my_bus/models/favourite.dart';
 import 'package:where_is_my_bus/providers/home_provider.dart';
 import 'package:where_is_my_bus/screens/home_screen.dart';
-import 'package:where_is_my_bus/screens/service_stops_screen.dart';
+import 'package:where_is_my_bus/screens/route_screen.dart';
 import 'package:where_is_my_bus/screens/stop_detail_screen.dart';
 import 'package:where_is_my_bus/services/bus_stop_cache_service.dart';
 import 'package:where_is_my_bus/services/favourites_service.dart';
@@ -182,7 +182,7 @@ void main() {
     await unmount(tester);
   });
 
-  testWidgets('tapping a service opens ServiceStopsScreen', (tester) async {
+  testWidgets('tapping a service opens the route', (tester) async {
     await pumpHome(tester);
 
     await tester.enterText(find.byType(TextField), '961');
@@ -191,7 +191,7 @@ void main() {
     await tester.tap(find.text('Bus 961'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(ServiceStopsScreen), findsOneWidget);
+    expect(find.byType(RouteScreen), findsOneWidget);
     expect(find.text('Opp Blk 123'), findsOneWidget);
     expect(find.text('Bt Batok Int'), findsOneWidget);
     await unmount(tester);

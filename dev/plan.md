@@ -340,7 +340,7 @@ Steps:
 - [x] **Step 3: Run** the tests and verify. **Commit** `feat: dark mode, onboarding, about and rating prompt`.
 - [ ] HUMAN (issue #7): feedback address and App Store ID for `lib/core/constants.dart`; needed before Task 15.
 
-### Task 8: Route view and first/last bus (F8)
+### Task 8: Route view and first/last bus (F8) ✅
 
 **Files:**
 - Create: `lib/screens/route_screen.dart`, `lib/core/last_bus.dart`
@@ -353,18 +353,18 @@ Steps:
 - `bool lastBusSoon(BusRouteStop r, DateTime sgNow)`: within 30 min.
 
 Steps:
-- [ ] **Step 1: Failing tests.**
+- [x] **Step 1: Failing tests.**
   - `0030 last bus counts as the same service day`;
   - `'-' means no service`;
   - `Saturday uses SAT columns`;
   - `chip shows at 23:10 when last bus is 23:35`;
   - `route shows both directions with the origin stop highlighted`.
-- [ ] **Step 2: Implement.**
+- [x] **Step 2: Implement.**
   - Direction tabs, a stop list with first and last bus for today's day type, and an expandable row for the other day types.
   - The header shows the operator and category.
   - Each stop row has a ⋯ menu with **Open stop** and, where `PlatformFeatures.alightAlert` is true, **Get-off alert here** (wired in Task 13 for iOS and Task 19 for Android; hidden until then).
   - Add `ServiceStopsScreen`'s callers to Route and delete `ServiceStopsScreen`.
-- [ ] **Step 3: Run** the tests and verify. **Commit** `feat: route view with first and last bus`.
+- [x] **Step 3: Run** the tests and verify. **Commit** `feat: route view with first and last bus`.
 
 
 ### Task 9: Map (F9)

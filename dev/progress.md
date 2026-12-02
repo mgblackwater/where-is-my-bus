@@ -8,3 +8,4 @@
 2026-12-02 Task 5 Honest ETA UI and wheelchair marker — PR #5 — AppClock and HintService are providers; grey-out is re-checked on each 30 s refresh
 2026-12-02 Task 6 Favourite names, reorder and groups — PR #6 — also wires Task 5's sched/Arr?/stale styling into Home favourites (missed in PR #5); going out before 12:00
 2026-12-02 Task 7 Polish — PR #8 — dynamic_color 1.8.1 (1.9.0 fails the Android build), package_info_plus ^9; HUMAN issue #7 for feedback email and App Store ID
+2026-12-02 Task 8 Route view and first/last bus — PR #9 — service day starts 04:00; public holidays not yet treated as Sunday (no holiday list)

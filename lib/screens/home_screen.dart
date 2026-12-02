@@ -15,7 +15,7 @@ import '../widgets/search_bar_field.dart';
 import '../widgets/updated_ago.dart';
 import 'about_screen.dart';
 import 'search_results.dart';
-import 'service_stops_screen.dart';
+import 'route_screen.dart';
 import 'stop_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -53,16 +53,13 @@ class _HomeScreenState extends State<HomeScreen> {
     _navigateToStopDetail(stop.busStopCode, stop.description);
   }
 
-  void _openService(String serviceNo, HomeProvider provider) {
+  void _openRoute(String serviceNo, {String? fromStopCode}) {
     _searchFocus.unfocus();
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => ServiceStopsScreen(
-          serviceNo: serviceNo,
-          lat: provider.currentLat,
-          lng: provider.currentLng,
-        ),
+        builder: (_) =>
+            RouteScreen(serviceNo: serviceNo, fromStopCode: fromStopCode),
       ),
     );
   }
@@ -106,6 +103,11 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             ListTile(
+              leading: const Icon(Icons.route),
+              title: const Text('Route'),
+              onTap: () => Navigator.pop(context, 'route'),
+            ),
+            ListTile(
               leading: const Icon(Icons.edit),
               title: const Text('Rename'),
               onTap: () => Navigator.pop(context, 'rename'),
@@ -130,7 +132,9 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
     if (!mounted || action == null) return;
-    if (action == 'rename') {
+    if (action == 'route') {
+      _openRoute(fav.serviceNo, fromStopCode: fav.busStopCode);
+    } else if (action == 'rename') {
       final name = await showRenameDialog(
         context,
         current: fav.customName ?? '',
@@ -157,7 +161,7 @@ class _HomeScreenState extends State<HomeScreen> {
         query: _query,
         results: results,
         onStopTap: _openStopFromSearch,
-        onServiceTap: (no) => _openService(no, provider),
+        onServiceTap: _openRoute,
       ),
     ];
   }
@@ -311,6 +315,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             fav.stopDescription,
                           ),
                           onLongPress: () => _favouriteActions(provider, fav),
+                          lastBusSoon: provider.lastBusSoon(fav),
                         );
                       }, childCount: provider.favourites.length),
                     ),

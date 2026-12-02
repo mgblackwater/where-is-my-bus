@@ -26,6 +26,9 @@ class FavouriteTile extends StatelessWidget {
   /// Grey the times out: they are older than 90 s.
   final bool stale;
 
+  /// Shows the "Last bus soon" chip.
+  final bool lastBusSoon;
+
   const FavouriteTile({
     super.key,
     required this.favourite,
@@ -36,6 +39,7 @@ class FavouriteTile extends StatelessWidget {
     this.dragHandle,
     this.trustOf,
     this.stale = false,
+    this.lastBusSoon = false,
   });
 
   Widget _time(ArrivalInfo? info) => ArrivalTimeText(
@@ -94,6 +98,25 @@ class FavouriteTile extends StatelessWidget {
           child: Text(
             groupLabel(favourite.group!),
             style: TextStyle(fontSize: 11, color: Colors.blue[700]),
+          ),
+        ),
+      if (lastBusSoon)
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            decoration: BoxDecoration(
+              color: Colors.orange.withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Text(
+              'Last bus soon',
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: Colors.orange[900],
+              ),
+            ),
           ),
         ),
       const SizedBox(height: 4),

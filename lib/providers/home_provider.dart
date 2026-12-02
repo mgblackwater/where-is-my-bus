@@ -4,6 +4,7 @@ import 'package:geolocator/geolocator.dart';
 import '../core/app_clock.dart';
 import '../core/arrival_trust.dart' as trust_rules;
 import '../core/arrival_trust.dart' show ArrivalTrust, StuckTracker;
+import '../core/last_bus.dart' as last_bus;
 import '../models/bus_arrival.dart';
 import '../models/bus_stop.dart';
 import '../models/favourite.dart';
@@ -228,6 +229,12 @@ class HomeProvider extends ChangeNotifier {
   Future<void> useLocation() async {
     await _settings?.allowLocationPrompt();
     await refreshNearbyStops();
+  }
+
+  /// True when this favourite's last bus today is within 30 minutes.
+  bool lastBusSoon(Favourite fav) {
+    final r = _routeRepository?.routeStop(fav.serviceNo, fav.busStopCode);
+    return r != null && last_bus.lastBusSoon(r, last_bus.sgTime(_clock.now()));
   }
 
   double? distanceToStop(BusStop stop) {
