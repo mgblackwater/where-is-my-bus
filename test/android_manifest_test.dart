@@ -29,6 +29,11 @@ void main() {
     expect(manifest, contains('@xml/bus_widget_info'));
   });
 
+  test('declares the quick-settings tile', () {
+    expect(manifest, contains('android:name=".NextBusTileService"'));
+    expect(manifest, contains('android.permission.BIND_QUICK_SETTINGS_TILE'));
+  });
+
   test('adaptive launcher icon exists', () {
     expect(
       File(

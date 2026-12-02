@@ -35,6 +35,7 @@ class WidgetRefreshWorker(context: Context, params: WorkerParameters) : Coroutin
             }
         }
         BusWidgetProvider.updateAll(applicationContext)
+        NextBusTileService.requestUpdate(applicationContext)
         return Result.success()
     }
 

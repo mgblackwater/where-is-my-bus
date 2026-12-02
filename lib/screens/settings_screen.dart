@@ -32,10 +32,11 @@ class SettingsScreen extends StatelessWidget {
       );
       return;
     }
+    final tile = !PlatformFeatures.current.siri;
     final chosen = await showDialog<Favourite>(
       context: context,
       builder: (context) => SimpleDialog(
-        title: const Text('Control Center bus'),
+        title: Text(tile ? 'Quick-settings tile bus' : 'Control Center bus'),
         children: [
           for (final f in favs)
             SimpleDialogOption(
@@ -51,8 +52,10 @@ class SettingsScreen extends StatelessWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          'The Next bus control opens ${chosen.serviceNo} at '
-          '${chosen.displayName}.',
+          tile
+              ? 'The tile shows ${chosen.serviceNo} at ${chosen.displayName}.'
+              : 'The Next bus control opens ${chosen.serviceNo} at '
+                    '${chosen.displayName}.',
         ),
       ),
     );
@@ -65,6 +68,17 @@ class SettingsScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Settings')),
       body: ListView(
         children: [
+          // iOS: the Control Center control. Android: the quick-settings
+          // tile. Both read the same saved choice.
+          if (features.qsTile && !features.siri)
+            ListTile(
+              leading: const Icon(Icons.toggle_on_outlined),
+              title: const Text('Quick-settings tile bus'),
+              subtitle: const Text(
+                'The saved bus the "Next bus" tile shows and opens.',
+              ),
+              onTap: () => _chooseControlBus(context),
+            ),
           if (features.siri) ...[
             ListTile(
               leading: const Icon(Icons.toggle_on_outlined),
