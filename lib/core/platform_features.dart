@@ -35,6 +35,8 @@ class PlatformFeatures {
   static const PlatformFeatures _android = PlatformFeatures(
     map: true,
     widget: true, // Task 17
+    pinShortcut: true, // Task 18
+    qsTile: true, // Task 18
   );
 
   static PlatformFeatures? _override;

@@ -12,28 +12,24 @@ void main() {
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     var f = PlatformFeatures.current;
     expect([
+      f.map,
       f.widget,
       f.liveActivity,
       f.alerts,
       f.alightAlert,
       f.siri,
     ], everyElement(isTrue));
+    expect([f.pinShortcut, f.qsTile], everyElement(isFalse));
+
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     f = PlatformFeatures.current;
-    expect(f.widget, isTrue);
+    expect([f.map, f.widget, f.pinShortcut, f.qsTile], everyElement(isTrue));
     expect([
       f.liveActivity,
       f.alerts,
       f.alightAlert,
       f.siri,
     ], everyElement(isFalse));
-
-    for (final p in [TargetPlatform.iOS, TargetPlatform.android]) {
-      debugDefaultTargetPlatformOverride = p;
-      final f = PlatformFeatures.current;
-      expect(f.map, isTrue, reason: '$p');
-      expect([f.pinShortcut, f.qsTile], everyElement(isFalse), reason: '$p');
-    }
   });
 
   test('tests can override', () {

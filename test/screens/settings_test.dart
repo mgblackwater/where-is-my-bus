@@ -73,6 +73,22 @@ void main() {
     expect(find.text('Siri & Shortcuts'), findsOneWidget);
   });
 
+  testWidgets('settings saves tile favourite', (tester) async {
+    PlatformFeatures.debugOverride = const PlatformFeatures(qsTile: true);
+    final bridge = FakeBridge();
+    await tester.pumpWidget(app(bridge));
+
+    expect(find.text('Control Center bus'), findsNothing);
+    await tester.tap(find.text('Quick-settings tile bus'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('961 · Bt Batok Int'));
+    await tester.pumpAndSettle();
+
+    expect(bridge.saved[WidgetService.controlFavouriteKey], '44229_961');
+    expect(find.textContaining('The tile shows 961'), findsOneWidget);
+    expect(find.text('Siri & Shortcuts'), findsNothing);
+  });
+
   testWidgets('without Siri features, only welcome and About show', (
     tester,
   ) async {

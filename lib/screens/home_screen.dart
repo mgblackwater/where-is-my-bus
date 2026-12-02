@@ -16,6 +16,7 @@ import '../widgets/updated_ago.dart';
 import '../core/alert_rules.dart';
 import '../core/alight_tracker.dart';
 import '../services/alight_alert_service.dart';
+import '../services/android_shortcuts.dart';
 import '../core/platform_features.dart';
 import '../widgets/alert_sheet.dart';
 import 'settings_screen.dart';
@@ -122,6 +123,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 title: const Text('Remind me'),
                 onTap: () => Navigator.pop(context, 'alert'),
               ),
+            if (shortcutsOf(context)?.available ?? false)
+              ListTile(
+                leading: const Icon(Icons.add_to_home_screen),
+                title: const Text('Add to home screen'),
+                onTap: () => Navigator.pop(context, 'pin'),
+              ),
             ListTile(
               leading: const Icon(Icons.route),
               title: const Text('Route'),
@@ -152,7 +159,15 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
     if (!mounted || action == null) return;
-    if (action == 'alert') {
+    if (action == 'pin') {
+      final result = await shortcutsOf(context)?.pin(fav);
+      if (!mounted) return;
+      if (result == PinResult.unsupported) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text(AndroidShortcuts.unsupportedMessage)),
+        );
+      }
+    } else if (action == 'alert') {
       await startArrivalAlert(
         context,
         busStopCode: fav.busStopCode,

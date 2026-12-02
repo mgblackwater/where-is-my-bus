@@ -23,6 +23,7 @@ import 'services/tile_config.dart';
 import 'services/widget_service.dart';
 import 'services/arrival_alert_service.dart';
 import 'services/alight_alert_service.dart';
+import 'services/android_shortcuts.dart';
 import 'services/background_refresh.dart';
 import 'services/location_session.dart';
 import 'services/live_activity_bridge.dart';
@@ -101,6 +102,7 @@ void main() async {
         Provider.value(value: widgetService),
         Provider.value(value: alerts),
         Provider.value(value: alight),
+        Provider.value(value: AndroidShortcuts(MethodShortcutChannel())),
         Provider.value(value: api),
         Provider.value(value: favouritesService),
         Provider.value(value: busStopCache),
