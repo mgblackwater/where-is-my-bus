@@ -53,8 +53,10 @@ const String kFeedbackEmail = 'feedback@example.com';
 /// The App Store ID (public listing id6761615660), for "Rate the app".
 const String kAppStoreId = '6761615660';
 
-/// Apple's steps for adding a widget (onboarding card 3).
+/// Apple's and Google's steps for adding a widget (onboarding card 3).
 const String kAddWidgetHelpUrl = 'https://support.apple.com/en-us/118610';
+const String kAddWidgetHelpUrlAndroid =
+    'https://support.google.com/android/answer/9450271';
 
 const String kPrivacyUrl =
     'https://mgblackwater.github.io/where-is-my-bus/privacy/';

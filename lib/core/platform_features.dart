@@ -32,7 +32,10 @@ class PlatformFeatures {
     alightAlert: true, // Task 13
     siri: true, // Task 14
   );
-  static const PlatformFeatures _android = PlatformFeatures(map: true);
+  static const PlatformFeatures _android = PlatformFeatures(
+    map: true,
+    widget: true, // Task 17
+  );
 
   static PlatformFeatures? _override;
 

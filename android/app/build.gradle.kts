@@ -74,4 +74,9 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    // Widget refresh (Task 17).
+    implementation("androidx.work:work-runtime-ktx:2.10.1")
+    testImplementation("junit:junit:4.13.2")
+    // Android's org.json is a stub on the JVM; use the real one in tests.
+    testImplementation("org.json:json:20240303")
 }

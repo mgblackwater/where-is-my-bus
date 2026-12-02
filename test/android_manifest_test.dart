@@ -24,6 +24,11 @@ void main() {
     expect(manifest, contains('android:enableOnBackInvokedCallback="true"'));
   });
 
+  test('declares the home-screen widget', () {
+    expect(manifest, contains('android:name=".BusWidgetProvider"'));
+    expect(manifest, contains('@xml/bus_widget_info'));
+  });
+
   test('adaptive launcher icon exists', () {
     expect(
       File(
