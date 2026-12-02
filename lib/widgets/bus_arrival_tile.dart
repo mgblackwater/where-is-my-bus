@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/arrival_trust.dart';
 import '../models/bus_arrival.dart';
 import 'arrival_time_text.dart';
 import 'load_indicator.dart';
@@ -8,12 +9,26 @@ class BusArrivalTile extends StatelessWidget {
   final bool isFavourite;
   final VoidCallback onToggleFavourite;
 
+  /// Live, scheduled or stuck for each bus; defaults to what LTA says.
+  final ArrivalTrust Function(ArrivalInfo info)? trustOf;
+
+  /// Grey the times out: they are older than 90 s.
+  final bool stale;
+
   const BusArrivalTile({
     super.key,
     required this.arrival,
     required this.isFavourite,
     required this.onToggleFavourite,
+    this.trustOf,
+    this.stale = false,
   });
+
+  Widget _time(ArrivalInfo? info) => ArrivalTimeText(
+    arrival: info,
+    trust: info == null ? null : trustOf?.call(info),
+    stale: stale,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -45,16 +60,17 @@ class BusArrivalTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      ArrivalTimeText(arrival: arrival.nextBus),
+                      _time(arrival.nextBus),
                       if (arrival.nextBus2 != null) ...[
                         Text(' · ', style: TextStyle(color: Colors.grey[400])),
-                        ArrivalTimeText(arrival: arrival.nextBus2),
+                        _time(arrival.nextBus2),
                       ],
                       if (arrival.nextBus3 != null) ...[
                         Text(' · ', style: TextStyle(color: Colors.grey[400])),
-                        ArrivalTimeText(arrival: arrival.nextBus3),
+                        _time(arrival.nextBus3),
                       ],
                     ],
                   ),

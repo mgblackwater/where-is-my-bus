@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 import 'app.dart';
+import 'core/app_clock.dart';
 import 'models/bus_service.dart';
 import 'models/bus_stop.dart';
 import 'models/favourite.dart';
 import 'providers/home_provider.dart';
 import 'services/bus_stop_cache_service.dart';
 import 'services/favourites_service.dart';
+import 'services/hint_service.dart';
 import 'services/location_service.dart';
 import 'services/lta_api_service.dart';
 import 'services/recent_service.dart';
@@ -49,6 +51,8 @@ void main() async {
   runApp(
     MultiProvider(
       providers: [
+        Provider<AppClock>.value(value: const AppClock()),
+        Provider.value(value: HintService(box: metaBox)),
         Provider.value(value: api),
         Provider.value(value: favouritesService),
         Provider.value(value: busStopCache),

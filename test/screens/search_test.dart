@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:hive/hive.dart';
 import 'package:provider/provider.dart';
+import 'package:where_is_my_bus/core/app_clock.dart';
 import 'package:where_is_my_bus/models/bus_arrival.dart';
 import 'package:where_is_my_bus/models/bus_route_stop.dart';
 import 'package:where_is_my_bus/models/bus_service.dart';
@@ -16,6 +17,7 @@ import 'package:where_is_my_bus/screens/service_stops_screen.dart';
 import 'package:where_is_my_bus/screens/stop_detail_screen.dart';
 import 'package:where_is_my_bus/services/bus_stop_cache_service.dart';
 import 'package:where_is_my_bus/services/favourites_service.dart';
+import 'package:where_is_my_bus/services/hint_service.dart';
 import 'package:where_is_my_bus/services/location_service.dart';
 import 'package:where_is_my_bus/services/lta_api_service.dart';
 import 'package:where_is_my_bus/services/recent_service.dart';
@@ -122,6 +124,8 @@ void main() {
     await tester.pumpWidget(
       MultiProvider(
         providers: [
+          Provider<AppClock>.value(value: const AppClock()),
+          Provider.value(value: HintService()),
           Provider<LtaApiService>.value(value: api),
           Provider.value(value: favs),
           Provider.value(value: cache),
