@@ -554,3 +554,320 @@ class PromiseMock extends StatelessWidget {
     ),
   );
 }
+
+// ---------------------------------------------------------------- Android
+
+const _androidWallpaper = LinearGradient(
+  begin: Alignment.topCenter,
+  end: Alignment.bottomCenter,
+  colors: [Color(0xFF1B3A5B), Color(0xFF2E6E8E), Color(0xFF7FB3C8)],
+);
+
+class _AndroidNotification extends StatelessWidget {
+  final String app;
+  final String title;
+  final String body;
+  final List<String> actions;
+  const _AndroidNotification({
+    required this.app,
+    required this.title,
+    required this.body,
+    this.actions = const [],
+  });
+
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.only(bottom: 8),
+    padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
+    decoration: BoxDecoration(
+      color: const Color(0xFFF1F4F8),
+      borderRadius: BorderRadius.circular(22),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const Icon(
+              Icons.directions_bus,
+              size: 16,
+              color: Color(0xFF1976D2),
+            ),
+            const SizedBox(width: 6),
+            Text(
+              app,
+              style: const TextStyle(fontSize: 12, color: Colors.black54),
+            ),
+            const Text(
+              ' · now',
+              style: TextStyle(fontSize: 12, color: Colors.black54),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Text(
+          title,
+          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+        ),
+        Text(body, style: const TextStyle(fontSize: 14, color: Colors.black87)),
+        if (actions.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Row(
+              children: [
+                for (final a in actions)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 20),
+                    child: Text(
+                      a,
+                      style: const TextStyle(
+                        color: Color(0xFF1976D2),
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
+class _QsTile extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String? subtitle;
+  final bool on;
+  const _QsTile(this.icon, this.label, {this.subtitle, this.on = false});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    height: 64,
+    padding: const EdgeInsets.symmetric(horizontal: 14),
+    decoration: BoxDecoration(
+      color: on ? const Color(0xFFD3E3FD) : const Color(0xFF2B3036),
+      borderRadius: BorderRadius.circular(32),
+    ),
+    child: Row(
+      children: [
+        Icon(icon, color: on ? const Color(0xFF0B57D0) : Colors.white70),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: TextStyle(
+                  color: on ? Colors.black : Colors.white,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14,
+                ),
+              ),
+              if (subtitle != null)
+                Text(
+                  subtitle!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: on ? Colors.black54 : Colors.white60,
+                    fontSize: 12,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// The pulled-down shade: quick-settings tiles (with "Next bus") and the
+/// app's notifications.
+class AndroidShadeMock extends StatelessWidget {
+  final String tileSubtitle;
+  final List<(String, String, List<String>)> notifications;
+  const AndroidShadeMock({
+    super.key,
+    required this.tileSubtitle,
+    required this.notifications,
+  });
+
+  @override
+  Widget build(BuildContext context) => Container(
+    color: const Color(0xFF1B1D21),
+    padding: const EdgeInsets.fromLTRB(14, 44, 14, 0),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          '8:12',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 40,
+            fontWeight: FontWeight.w400,
+          ),
+        ),
+        const Text(
+          'Thu, 4 Dec',
+          style: TextStyle(color: Colors.white70, fontSize: 15),
+        ),
+        const SizedBox(height: 16),
+        Row(
+          children: const [
+            Expanded(
+              child: _QsTile(Icons.wifi, 'Wi-Fi', subtitle: 'Home', on: true),
+            ),
+            SizedBox(width: 8),
+            Expanded(child: _QsTile(Icons.bluetooth, 'Bluetooth')),
+          ],
+        ),
+        const SizedBox(height: 8),
+        // The app's tile, as wide as its subtitle needs.
+        _QsTile(
+          Icons.directions_bus,
+          'Next bus',
+          subtitle: tileSubtitle,
+          on: true,
+        ),
+        const SizedBox(height: 20),
+        for (final (title, body, actions) in notifications)
+          _AndroidNotification(
+            app: 'Where Is My Bus SG',
+            title: title,
+            body: body,
+            actions: actions,
+          ),
+      ],
+    ),
+  );
+}
+
+/// A Material home screen with the app's 4×2 and 2×2 widgets.
+class AndroidHomeWidgetsMock extends StatelessWidget {
+  final WidgetSnapshot snapshot;
+  const AndroidHomeWidgetsMock({super.key, required this.snapshot});
+
+  @override
+  Widget build(BuildContext context) {
+    const colours = [
+      Colors.green,
+      Colors.orange,
+      Colors.teal,
+      Colors.red,
+      Colors.indigo,
+      Colors.amber,
+      Colors.cyan,
+      Colors.pink,
+    ];
+    return Container(
+      decoration: const BoxDecoration(gradient: _androidWallpaper),
+      padding: const EdgeInsets.fromLTRB(18, 64, 18, 0),
+      child: Column(
+        children: [
+          SizedBox(height: 168, child: _WidgetCard(snapshot, rows: 2)),
+          const SizedBox(height: 18),
+          Row(
+            children: [
+              SizedBox(
+                width: 150,
+                height: 150,
+                child: _WidgetCard(snapshot, rows: 1, compact: true),
+              ),
+              const SizedBox(width: 18),
+              Expanded(
+                child: GridView.count(
+                  crossAxisCount: 2,
+                  shrinkWrap: true,
+                  mainAxisSpacing: 18,
+                  crossAxisSpacing: 18,
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: [for (final c in colours.take(4)) _RoundIcon(c)],
+                ),
+              ),
+            ],
+          ),
+          const Spacer(),
+          Container(
+            margin: const EdgeInsets.only(bottom: 28),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.85),
+              borderRadius: BorderRadius.circular(30),
+            ),
+            child: const Row(
+              children: [
+                Icon(Icons.search, color: Colors.black54),
+                SizedBox(width: 10),
+                Text('Search', style: TextStyle(color: Colors.black54)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RoundIcon extends StatelessWidget {
+  final Color color;
+  const _RoundIcon(this.color);
+
+  @override
+  Widget build(BuildContext context) => Container(
+    decoration: BoxDecoration(
+      color: color.withValues(alpha: 0.85),
+      shape: BoxShape.circle,
+    ),
+  );
+}
+
+/// Play's 1024 × 500 feature graphic.
+class FeatureGraphicMock extends StatelessWidget {
+  const FeatureGraphicMock({super.key});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    decoration: const BoxDecoration(
+      gradient: LinearGradient(colors: [Color(0xFF1565C0), Color(0xFF1E88E5)]),
+    ),
+    padding: const EdgeInsets.symmetric(horizontal: 64),
+    child: Row(
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(48),
+          child: Image.memory(appIconBytes, width: 220, height: 220),
+        ),
+        const SizedBox(width: 48),
+        const Expanded(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Where Is My Bus SG',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 52,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              SizedBox(height: 12),
+              Text(
+                'Live or scheduled: know which.',
+                style: TextStyle(color: Colors.white, fontSize: 32),
+              ),
+              SizedBox(height: 20),
+              Text(
+                'Widgets · Alerts · No ads',
+                style: TextStyle(color: Color(0xFFBBDEFB), fontSize: 26),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}

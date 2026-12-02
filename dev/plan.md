@@ -732,24 +732,24 @@ Steps:
 - [x] **Step 7: Run** the tests, verify, and build the release bundle. Set `PlatformFeatures.alerts` and `alightAlert` to true on Android. **Commit** `feat(android): arrival and get-off alerts`.
 - [ ] ⛔ HUMAN (issue #26): on a real phone, start an alert, lock the phone, and check that it fires, can be stopped, and stops itself. Record the screen video for Play's foreground-service declaration.
 
-### Task 20: Play listing and Android launch readiness
+### Task 20: Play listing and Android launch readiness ✅
 
 **Files:** `dev/store/play.md`, `test/store/listing_lengths_test.dart` (extended), `dev/store/screenshots/android-phone/`, `dev/store/screenshots/android-feature-1024x500.png`, `docs/index.html` and `docs/privacy/index.html` (add Android), `dev/release-notes-<version>.md`
 
-- [ ] **Step 1: Write `dev/store/play.md`** from spec §6:
+- [x] **Step 1: Write `dev/store/play.md`** from spec §6:
   - title, short and full description;
   - category, tags, content-rating answers, target audience;
   - data-safety answers, each with its reason;
   - foreground-service declaration text for `dataSync`/`specialUse` and `location`.
 
   The length test checks: Play title ≤ 30, short ≤ 80, full ≤ 4000.
-- [ ] **Step 2: Android screenshots.** 8 frames plus the feature graphic, as golden tests. The widget, tile and notification frames are drawn mock-ups made from the real text functions.
-- [ ] **Step 3: Version, pages and build.**
+- [x] **Step 2: Android screenshots.** 8 frames plus the feature graphic, as golden tests. The widget, tile and notification frames are drawn mock-ups made from the real text functions.
+- [x] **Step 3: Version, pages and build.**
   - Bump the version (shared with iOS, next build number).
   - Update the privacy and landing pages for Android.
-  - Verify PASS; build the release bundle; upload to internal testing (D11).
-- [ ] **Step 4: Commit** `chore: Play listing and Android launch readiness`.
-- [ ] ⛔ HUMAN: open the `needs-human` issue **Android launch**, which lists:
+  - Verify PASS; build the release bundle; upload to internal testing (D11). (Upload waits on issue #23.)
+- [x] **Step 4: Commit** `chore: Play listing and Android launch readiness`.
+- [ ] ⛔ HUMAN (issue #28): open the `needs-human` issue **Android launch**, which lists:
   1. the closed test has run 14 days with at least 12 testers;
   2. apply for production access;
   3. paste the listing and data safety;
