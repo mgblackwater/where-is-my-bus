@@ -4,12 +4,30 @@ class ArrivalInfo {
   final String feature;
   final String type;
 
+  /// True when LTA says the estimate comes from the bus's live GPS
+  /// (`Monitored == 1`); false when it comes from the schedule.
+  final bool monitored;
+
+  /// The bus's position; null when LTA sends it missing, empty or `0`.
+  final double? lat;
+  final double? lng;
+
   ArrivalInfo({
     required this.estimatedArrival,
     required this.load,
     required this.feature,
     required this.type,
+    this.monitored = false,
+    this.lat,
+    this.lng,
   });
+
+  /// Live only when monitored and the bus has a real position. A "live"
+  /// time at 0,0 is a ghost and counts as scheduled (spec F2).
+  bool get isLive => monitored && lat != null && lng != null;
+
+  /// Wheelchair-accessible bus.
+  bool get wheelchair => feature == 'WAB';
 
   /// Returns how many whole minutes until the bus arrives.
   /// Returns 0 if the bus is arriving now or has already passed.
@@ -57,12 +75,28 @@ class ArrivalInfo {
   }
 
   factory ArrivalInfo.fromJson(Map<String, dynamic> json) {
+    final lat = _coordinate(json['Latitude']);
+    final lng = _coordinate(json['Longitude']);
+    final bothKnown = lat != null && lng != null;
     return ArrivalInfo(
       estimatedArrival: DateTime.parse(json['EstimatedArrival'] as String),
-      load: json['Load'] as String,
-      feature: json['Feature'] as String,
-      type: json['Type'] as String,
+      load: json['Load'] as String? ?? '',
+      feature: json['Feature'] as String? ?? '',
+      type: json['Type'] as String? ?? '',
+      monitored: _asNum(json['Monitored']) == 1,
+      lat: bothKnown ? lat : null,
+      lng: bothKnown ? lng : null,
     );
+  }
+
+  static num? _asNum(Object? v) =>
+      v is num ? v : (v is String ? num.tryParse(v.trim()) : null);
+
+  /// LTA sends coordinates as strings; empty, unparsable or 0 means unknown.
+  static double? _coordinate(Object? v) {
+    final n = _asNum(v)?.toDouble();
+    if (n == null || n == 0 || n.isNaN) return null;
+    return n;
   }
 }
 
