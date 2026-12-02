@@ -10,6 +10,10 @@ import '../services/location_service.dart';
 import '../services/lta_api_service.dart';
 import '../services/route_repository.dart';
 
+/// Shown under Nearby Stops when location is off or not allowed.
+const String kLocationOffMessage =
+    'Search for a stop above, or turn on location.';
+
 class HomeProvider extends ChangeNotifier {
   final LtaApiService _api;
   final FavouritesService _favouritesService;
@@ -118,11 +122,11 @@ class HomeProvider extends ChangeNotifier {
         position.longitude,
       );
     } on LocationServiceDisabledException {
-      _locationError = 'Location services are disabled. Please enable GPS.';
+      _locationError = kLocationOffMessage;
     } on PermissionDeniedException {
-      _locationError = 'Location permission denied. Please enable in Settings.';
+      _locationError = kLocationOffMessage;
     } catch (e) {
-      _locationError = 'Unable to get your location';
+      _locationError = 'Unable to get your location. Search for a stop above.';
     } finally {
       _isLoadingNearby = false;
       notifyListeners();

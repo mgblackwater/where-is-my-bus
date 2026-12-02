@@ -10,7 +10,9 @@ import 'services/bus_stop_cache_service.dart';
 import 'services/favourites_service.dart';
 import 'services/location_service.dart';
 import 'services/lta_api_service.dart';
+import 'services/recent_service.dart';
 import 'services/route_repository.dart';
+import 'services/search_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -25,6 +27,7 @@ void main() async {
   final metaBox = await Hive.openBox<dynamic>('meta');
   final routesBox = await Hive.openBox<dynamic>('routes');
   final servicesBox = await Hive.openBox<BusService>('services');
+  final recentBox = await Hive.openBox<dynamic>('recent');
 
   // Pass API key via --dart-define=LTA_API_KEY=your_key
   const apiKey = String.fromEnvironment('LTA_API_KEY', defaultValue: '');
@@ -51,6 +54,13 @@ void main() async {
         Provider.value(value: busStopCache),
         Provider.value(value: locationService),
         Provider.value(value: routeRepository),
+        Provider.value(value: RecentService(box: recentBox)),
+        Provider.value(
+          value: SearchService(
+            stops: () => busStopCache.all,
+            services: routeRepository.allServiceNos,
+          ),
+        ),
         ChangeNotifierProvider(
           create: (_) => HomeProvider(
             api: api,
