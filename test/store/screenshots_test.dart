@@ -11,6 +11,7 @@ import 'package:where_is_my_bus/models/favourite.dart';
 import 'package:where_is_my_bus/screens/home_screen.dart';
 import 'package:where_is_my_bus/screens/route_screen.dart';
 import 'package:where_is_my_bus/screens/stop_detail_screen.dart';
+import 'package:where_is_my_bus/services/android_ongoing_bridge.dart';
 
 import 'fakes.dart';
 import 'mockups.dart';
@@ -38,6 +39,15 @@ const _devices = [
   // iPad 13": 2064 × 2752 px.
   _Device('ipad-13', Size(1032, 1376), 2, Size(1032, 1376), 52),
 ];
+
+/// Play phone screenshots: 1080 × 1920 px (9:16).
+const _android = _Device(
+  'android-phone',
+  Size(360, 640),
+  3,
+  Size(360, 780),
+  30,
+);
 
 /// A store frame: a caption above the device showing [screen].
 class _Frame extends StatelessWidget {
@@ -316,4 +326,165 @@ void main() {
       });
     });
   }
+
+  group('android-phone', () {
+    final d = _android;
+    // The same 08:12 the mock-ups show, so the text and the clock agree.
+    final at = DateTime(2026, 12, 4, 8, 12);
+    final ongoing = ongoingText({
+      'serviceNo': '961',
+      'title': 'To work · Bt Batok Int',
+      'hasBus': true,
+      'etaMs': at
+          .add(const Duration(minutes: 4, seconds: 20))
+          .millisecondsSinceEpoch,
+      'live': true,
+      'fetchedAtMs': at.millisecondsSinceEpoch,
+    }, at);
+
+    testWidgets('01 notification', skip: !_run, (tester) async {
+      await shoot(
+        tester,
+        d,
+        '01-notification',
+        'Your bus in a notification',
+        AndroidShadeMock(
+          tileSubtitle: '961 · 4 min (just now)',
+          notifications: [
+            ('Bus alerts', ongoing, const ['Stop', 'Open']),
+            (
+              'Bus 961',
+              'Your bus is about 3 min away. Open for the live time.',
+              const [],
+            ),
+          ],
+        ),
+        appScreen: false,
+      );
+    });
+
+    testWidgets('02 widgets', skip: !_run, (tester) async {
+      await shoot(
+        tester,
+        d,
+        '02-widgets',
+        'Home-screen widgets',
+        AndroidHomeWidgetsMock(snapshot: widgetSnapshot()),
+        appScreen: false,
+      );
+    });
+
+    testWidgets('03 live or scheduled', skip: !_run, (tester) async {
+      await shoot(
+        tester,
+        d,
+        '03-live-or-scheduled',
+        'Live or scheduled: know which',
+        const StopDetailScreen(
+          busStopCode: '43009',
+          stopDescription: 'Bt Batok Int',
+        ),
+      );
+    });
+
+    testWidgets('04 get-off alert', skip: !_run, (tester) async {
+      await shoot(
+        tester,
+        d,
+        '04-get-off-alert',
+        'Get an alert before your stop',
+        const AndroidShadeMock(
+          tileSubtitle: '961 · 2 min (just now)',
+          notifications: [
+            ('Bus 961', 'Next stop: Bt Batok Int. Get ready to get off.', []),
+            ('Get-off alert', 'Watching for your stop. Tap to open.', []),
+          ],
+        ),
+        appScreen: false,
+      );
+    });
+
+    testWidgets('05 search', skip: !_run, (tester) async {
+      await shoot(
+        tester,
+        d,
+        '05-search',
+        'Search any stop, road or bus',
+        const HomeScreen(),
+        interact: (t) async {
+          await t.enterText(find.byType(TextField), 'bt batok');
+          await t.pump(const Duration(milliseconds: 300));
+        },
+      );
+    });
+
+    testWidgets('06 route', skip: !_run, (tester) async {
+      await shoot(
+        tester,
+        d,
+        '06-route',
+        'Every stop, first and last bus',
+        const RouteScreen(serviceNo: '961', fromStopCode: '43009'),
+      );
+    });
+
+    testWidgets('07 map', skip: !_run, (tester) async {
+      await shoot(
+        tester,
+        d,
+        '07-map',
+        'See the bus on the map',
+        const RouteScreen(serviceNo: '961', fromStopCode: '43009'),
+        interact: (t) async {
+          await t.tap(find.byTooltip('Map'));
+          await t.pump(const Duration(seconds: 1));
+        },
+      );
+    });
+
+    testWidgets('08 free', skip: !_run, (tester) async {
+      await shoot(
+        tester,
+        d,
+        '08-free',
+        'Free. No ads. No login.',
+        const PromiseMock(),
+      );
+    });
+  });
+
+  testWidgets('android feature graphic', skip: !_run, (tester) async {
+    tester.view.physicalSize = const Size(1024, 500);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final key = GlobalKey();
+    await tester.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: RepaintBoundary(
+          key: key,
+          child: Material(
+            type: MaterialType.transparency,
+            child: DefaultTextStyle(
+              style: TextStyle(fontFamily: font),
+              child: const FeatureGraphicMock(),
+            ),
+          ),
+        ),
+      ),
+    );
+    final images = find.byType(Image).evaluate().toList();
+    await tester.runAsync(() async {
+      for (final e in images) {
+        await precacheImage((e.widget as Image).image, e);
+      }
+    });
+    await tester.pump();
+    await expectLater(
+      find.byKey(key),
+      matchesGoldenFile(
+        '../../dev/store/screenshots/android-feature-1024x500.png',
+      ),
+    );
+  });
 }

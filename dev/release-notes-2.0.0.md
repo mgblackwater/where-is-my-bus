@@ -1,4 +1,4 @@
-# Where Is My Bus SG 2.0.0 (build 4)
+# Where Is My Bus SG 2.0.0 (build 5, shared with Android)
 
 A big update for iOS.
 
