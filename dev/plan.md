@@ -649,7 +649,7 @@ Steps:
   - Commit `chore: Android test build`.
 - [ ] ⛔ HUMAN (issue #23): check the widget on a real Android phone, with battery saver on and off.
 
-### Task 18: Android quick access: pinned shortcut and quick-settings tile (F4)
+### Task 18: Android quick access: pinned shortcut and quick-settings tile (F4) ✅
 
 **Files:**
 - Kotlin: `ShortcutsChannel.kt` (method channel `whereismybus/shortcuts`), `NextBusTileService.kt` (`TileService`)
@@ -658,20 +658,20 @@ Steps:
 - Tests: `test/services/android_shortcuts_test.dart`, `test/screens/settings_test.dart`, `android/app/src/test/kotlin/.../TileTextTest.kt`
 
 Steps:
-- [ ] **Step 1: Failing tests.**
+- [x] **Step 1: Failing tests.**
   - `pin request sends code, title and service on Android`;
   - `pin hidden when PlatformFeatures.pinShortcut is false`;
   - `settings saves tile favourite`;
   - JVM test `tile subtitle shows "961 · 4 min (2 min ago)" and "Open app" when no data`.
-- [ ] **Step 2: Pinned shortcut.**
+- [x] **Step 2: Pinned shortcut.**
   - The favourite's long-press sheet gains **Add to home screen**.
   - It calls `ShortcutManagerCompat.requestPinShortcut` with the bus icon, the label `961 · <displayName>` (shortened to fit), and the intent `whereismybus://stop/<code>`.
   - If the launcher does not support pinning, show "Your home screen doesn't support pinned shortcuts."
-- [ ] **Step 3: Quick-settings tile.**
+- [x] **Step 3: Quick-settings tile.**
   - The tile is "Next bus". Its subtitle comes from the widget snapshot for the chosen favourite (default: the first).
   - Tapping it collapses the shade and opens that stop (`startActivityAndCollapse` with a `PendingIntent` on API 34+).
   - `onStartListening` queues a one-off widget refresh, so the subtitle updates when the shade opens.
-- [ ] **Step 4: Run** the tests and verify. **Commit** `feat(android): pinned shortcuts and quick-settings tile`.
+- [x] **Step 4: Run** the tests and verify. **Commit** `feat(android): pinned shortcuts and quick-settings tile`.
 
 ### Task 19: Android alerts: arrival and get-off as foreground services
 
