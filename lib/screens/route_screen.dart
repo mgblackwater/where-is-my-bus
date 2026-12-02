@@ -1,23 +1,94 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../core/app_clock.dart';
 import '../core/last_bus.dart';
 import '../core/platform_features.dart';
+import '../models/bus_arrival.dart';
 import '../models/bus_route_stop.dart';
+import '../models/bus_stop.dart';
 import '../services/bus_stop_cache_service.dart';
+import '../services/lta_api_service.dart';
 import '../services/route_repository.dart';
 import '../widgets/empty_state.dart';
+import '../widgets/route_map.dart';
 import 'stop_detail_screen.dart';
 
 /// One bus service: both directions, every stop in order, and first and
 /// last bus at each stop (spec F8).
-class RouteScreen extends StatelessWidget {
+class RouteScreen extends StatefulWidget {
   final String serviceNo;
 
   /// The stop you came from: its direction opens first and it is marked.
   final String? fromStopCode;
 
   const RouteScreen({super.key, required this.serviceNo, this.fromStopCode});
+
+  @override
+  State<RouteScreen> createState() => _RouteScreenState();
+}
+
+class _RouteScreenState extends State<RouteScreen> {
+  bool _showMap = false;
+  Timer? _busTimer;
+
+  /// Buses on their way to your stop, refreshed every 30 s on the map.
+  List<ArrivalInfo> _buses = const [];
+
+  String get serviceNo => widget.serviceNo;
+  String? get fromStopCode => widget.fromStopCode;
+
+  @override
+  void dispose() {
+    _busTimer?.cancel();
+    super.dispose();
+  }
+
+  void _toggleMap() {
+    setState(() => _showMap = !_showMap);
+    _busTimer?.cancel();
+    _busTimer = null;
+    if (_showMap && fromStopCode != null) {
+      _fetchBuses();
+      _busTimer = Timer.periodic(
+        const Duration(seconds: 30),
+        (_) => _fetchBuses(),
+      );
+    }
+  }
+
+  Future<void> _fetchBuses() async {
+    final stop = fromStopCode;
+    if (stop == null) return;
+    try {
+      final arrivals = await context.read<LtaApiService>().fetchBusArrivals(
+        stop,
+        serviceNo: serviceNo,
+      );
+      final mine = arrivals.where((a) => a.serviceNo == serviceNo);
+      if (!mounted) return;
+      setState(() {
+        _buses = [
+          for (final a in mine)
+            for (final b in [a.nextBus, a.nextBus2, a.nextBus3])
+              if (b != null) b,
+        ];
+      });
+    } catch (_) {
+      // Keep the last positions; the list view still works.
+    }
+  }
+
+  void _openStop(BusStop stop) => Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) => StopDetailScreen(
+        busStopCode: stop.busStopCode,
+        stopDescription: stop.description,
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -80,6 +151,14 @@ class RouteScreen extends StatelessWidget {
                 Text(details, style: Theme.of(context).textTheme.bodySmall),
             ],
           ),
+          actions: [
+            if (PlatformFeatures.current.map)
+              IconButton(
+                tooltip: _showMap ? 'List' : 'Map',
+                icon: Icon(_showMap ? Icons.list : Icons.map_outlined),
+                onPressed: _toggleMap,
+              ),
+          ],
           bottom: TabBar(
             isScrollable: directions.length > 1,
             tabAlignment: directions.length > 1 ? TabAlignment.start : null,
@@ -89,12 +168,23 @@ class RouteScreen extends StatelessWidget {
         body: TabBarView(
           children: [
             for (final d in directions)
-              _StopList(
-                stops: routes.route(serviceNo, d),
-                stopName: stopName,
-                fromStopCode: fromStopCode,
-                sgNow: today,
-              ),
+              if (_showMap)
+                RouteMap(
+                  stops: [
+                    for (final r in routes.route(serviceNo, d))
+                      ?cache.getStop(r.busStopCode),
+                  ],
+                  buses: d == directions[initial] ? _buses : const [],
+                  highlightCode: fromStopCode,
+                  onStopTap: _openStop,
+                )
+              else
+                _StopList(
+                  stops: routes.route(serviceNo, d),
+                  stopName: stopName,
+                  fromStopCode: fromStopCode,
+                  sgNow: today,
+                ),
           ],
         ),
       ),

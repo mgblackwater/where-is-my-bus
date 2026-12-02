@@ -6,6 +6,7 @@ import 'package:hive/hive.dart';
 import 'package:provider/provider.dart';
 import 'package:where_is_my_bus/core/app_clock.dart';
 import 'package:where_is_my_bus/core/platform_features.dart';
+import 'package:where_is_my_bus/models/bus_arrival.dart';
 import 'package:where_is_my_bus/models/bus_route_stop.dart';
 import 'package:where_is_my_bus/models/bus_service.dart';
 import 'package:where_is_my_bus/models/bus_stop.dart';
@@ -13,6 +14,38 @@ import 'package:where_is_my_bus/screens/route_screen.dart';
 import 'package:where_is_my_bus/services/bus_stop_cache_service.dart';
 import 'package:where_is_my_bus/services/lta_api_service.dart';
 import 'package:where_is_my_bus/services/route_repository.dart';
+import 'package:where_is_my_bus/services/tile_config.dart';
+import 'package:where_is_my_bus/widgets/route_map.dart';
+
+class _LiveApi extends LtaApiService {
+  int calls = 0;
+  _LiveApi() : super(apiKey: 'fake');
+
+  @override
+  Future<List<BusArrival>> fetchBusArrivals(
+    String busStopCode, {
+    String? serviceNo,
+  }) async {
+    calls++;
+    return [
+      BusArrival(
+        serviceNo: '961',
+        operator: 'SMRT',
+        nextBus: ArrivalInfo(
+          estimatedArrival: DateTime.now().add(
+            const Duration(minutes: 4, seconds: 30),
+          ),
+          load: 'SEA',
+          feature: '',
+          type: 'SD',
+          monitored: true,
+          lat: 1.31,
+          lng: 103.8,
+        ),
+      ),
+    ];
+  }
+}
 
 class _Clock extends AppClock {
   @override
@@ -47,17 +80,17 @@ void main() {
     final meta = await Hive.openBox<dynamic>('meta');
     final routesBox = await Hive.openBox<dynamic>('routes');
     final services = await Hive.openBox<BusService>('services');
-    for (final (code, name) in [
-      ('46009', 'Woodlands Int'),
-      ('44229', 'Bt Batok Int'),
-      ('01112', 'Opp Bugis Stn'),
+    for (final (code, name, lat) in [
+      ('46009', 'Woodlands Int', 1.30),
+      ('44229', 'Bt Batok Int', 1.32),
+      ('01112', 'Opp Bugis Stn', 1.34),
     ]) {
       await stops.put(
         code,
         BusStop(
           busStopCode: code,
           description: name,
-          latitude: 1.3,
+          latitude: lat,
           longitude: 103.8,
         ),
       );
@@ -94,11 +127,16 @@ void main() {
 
   tearDown(() => PlatformFeatures.debugOverride = null);
 
+  late _LiveApi liveApi;
+  setUp(() => liveApi = _LiveApi());
+
   Widget app(Widget home) => MultiProvider(
     providers: [
       Provider<AppClock>.value(value: _Clock()),
       Provider.value(value: routes),
       Provider.value(value: cache),
+      Provider<LtaApiService>.value(value: liveApi),
+      Provider.value(value: TileConfig.offline()),
     ],
     child: MaterialApp(home: home),
   );
@@ -159,6 +197,30 @@ void main() {
     await tester.tap(find.byTooltip('More').first);
     await tester.pumpAndSettle();
     expect(find.text('Get-off alert here'), findsOneWidget);
+  });
+
+  testWidgets('map toggle shows the route map with live buses', (tester) async {
+    await tester.pumpWidget(
+      app(const RouteScreen(serviceNo: '961', fromStopCode: '44229')),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Map'));
+    await tester.pumpAndSettle();
+    expect(find.byType(RouteMap), findsOneWidget);
+    expect(find.text('4 min'), findsOneWidget);
+    expect(liveApi.calls, 1);
+
+    await tester.pump(const Duration(seconds: 30));
+    await tester.pumpAndSettle();
+    expect(liveApi.calls, 2);
+
+    await tester.tap(find.byTooltip('List'));
+    await tester.pumpAndSettle();
+    expect(find.byType(RouteMap), findsNothing);
+    await tester.pump(const Duration(seconds: 60));
+    expect(liveApi.calls, 2, reason: 'polling stops with the map');
+    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('no route data yet shows a message', (tester) async {

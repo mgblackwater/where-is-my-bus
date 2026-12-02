@@ -3,6 +3,7 @@ import 'package:in_app_review/in_app_review.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../core/constants.dart';
+import '../services/tile_config.dart';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
@@ -51,7 +52,7 @@ class AboutScreen extends StatelessWidget {
           const ListTile(
             leading: Icon(Icons.map_outlined),
             title: Text('Map: OneMap'),
-            subtitle: Text('Map tiles © OneMap, Singapore Land Authority.'),
+            subtitle: Text(TileConfig.attribution),
           ),
           const ListTile(
             leading: Icon(Icons.info_outline),
