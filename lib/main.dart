@@ -19,6 +19,7 @@ import 'services/review_prompt_service.dart';
 import 'services/route_repository.dart';
 import 'services/search_service.dart';
 import 'services/settings_service.dart';
+import 'services/tile_config.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -67,6 +68,7 @@ void main() async {
         Provider<AppClock>.value(value: const AppClock()),
         Provider.value(value: HintService(box: metaBox)),
         Provider.value(value: settings),
+        Provider.value(value: TileConfig.oneMap()),
         Provider.value(value: api),
         Provider.value(value: favouritesService),
         Provider.value(value: busStopCache),

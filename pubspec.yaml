@@ -44,6 +44,8 @@ dependencies:
   url_launcher: ^6.3.3
   # 9.x is what the project already resolved; kept to avoid a major bump.
   package_info_plus: ^9.0.0
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
 
 dev_dependencies:
   flutter_test:

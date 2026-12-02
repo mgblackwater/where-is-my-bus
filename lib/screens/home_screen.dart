@@ -13,7 +13,9 @@ import '../widgets/nearby_stop_tile.dart';
 import '../widgets/rename_dialog.dart';
 import '../widgets/search_bar_field.dart';
 import '../widgets/updated_ago.dart';
+import '../core/platform_features.dart';
 import 'about_screen.dart';
+import 'map_tab.dart';
 import 'search_results.dart';
 import 'route_screen.dart';
 import 'stop_detail_screen.dart';
@@ -30,6 +32,14 @@ class _HomeScreenState extends State<HomeScreen> {
   final _searchFocus = FocusNode();
   String _query = '';
   bool _editing = false;
+  bool _nearbyMap = false;
+
+  bool _canShowNearbyMap(HomeProvider provider) =>
+      PlatformFeatures.current.map &&
+      provider.locationError == null &&
+      provider.currentLat != null &&
+      provider.currentLng != null &&
+      provider.nearbyStops.isNotEmpty;
 
   @override
   void initState() {
@@ -320,11 +330,22 @@ class _HomeScreenState extends State<HomeScreen> {
                       }, childCount: provider.favourites.length),
                     ),
 
-                  const SliverToBoxAdapter(
+                  SliverToBoxAdapter(
                     child: _SectionHeader(
                       icon: Icons.location_on,
                       title: 'Nearby Stops',
                       color: Colors.orange,
+                      trailing: [
+                        if (_canShowNearbyMap(provider))
+                          TextButton.icon(
+                            onPressed: () =>
+                                setState(() => _nearbyMap = !_nearbyMap),
+                            icon: Icon(
+                              _nearbyMap ? Icons.list : Icons.map_outlined,
+                            ),
+                            label: Text(_nearbyMap ? 'List' : 'Map'),
+                          ),
+                      ],
                     ),
                   ),
 
@@ -356,6 +377,27 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: EmptyState(
                         icon: Icons.location_searching,
                         message: 'No bus stops within 500m.',
+                      ),
+                    )
+                  else if (_nearbyMap && _canShowNearbyMap(provider))
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: SizedBox(
+                            height: 360,
+                            child: MapTab(
+                              stops: provider.nearbyStops,
+                              lat: provider.currentLat!,
+                              lng: provider.currentLng!,
+                              onStopTap: (s) => _navigateToStopDetail(
+                                s.busStopCode,
+                                s.description,
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
                     )
                   else
