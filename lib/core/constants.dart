@@ -47,5 +47,14 @@ const double kAlightArrivedMetres = 50;
 const Duration kAlightLostLocationAfter = Duration(minutes: 2);
 const Duration kAlightMaxDuration = Duration(minutes: 90);
 
+/// HUMAN: confirm the feedback address (placeholder until then).
+const String kFeedbackEmail = 'feedback@example.com';
+
+/// HUMAN: the App Store ID for "Rate the app" (empty hides the row).
+const String kAppStoreId = '';
+
+const String kPrivacyUrl =
+    'https://mgblackwater.github.io/where-is-my-bus/privacy/';
+
 /// Map tiles are cached this long.
 const Duration kMapTileCacheAge = Duration(days: 30);

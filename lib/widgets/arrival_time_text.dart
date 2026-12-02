@@ -38,7 +38,7 @@ class ArrivalTimeText extends StatelessWidget {
         ? '${info.displayText} sched'
         : info.displayText;
 
-    final Color color;
+    final Color? color;
     if (stale) {
       color = Colors.grey;
     } else if (scheduled) {
@@ -50,7 +50,7 @@ class ArrivalTimeText extends StatelessWidget {
     } else if (mins <= 10) {
       color = Colors.orange;
     } else {
-      color = Colors.black87;
+      color = null; // the theme's text colour, light or dark
     }
 
     final spoken = mins == 0 ? 'arriving' : '$mins minutes';
@@ -64,8 +64,10 @@ class ArrivalTimeText extends StatelessWidget {
     return Semantics(
       label: semantics,
       excludeSemantics: true,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+      // Wrap, not Row: at the largest text sizes the parts move to a new
+      // line instead of overflowing.
+      child: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           if (scheduled) ...[
             Icon(Icons.schedule, size: 13, color: color),

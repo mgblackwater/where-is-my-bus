@@ -13,6 +13,7 @@ import '../widgets/nearby_stop_tile.dart';
 import '../widgets/rename_dialog.dart';
 import '../widgets/search_bar_field.dart';
 import '../widgets/updated_ago.dart';
+import 'about_screen.dart';
 import 'search_results.dart';
 import 'service_stops_screen.dart';
 import 'stop_detail_screen.dart';
@@ -215,6 +216,16 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('Where Is My Bus'),
         elevation: 0,
+        actions: [
+          IconButton(
+            tooltip: 'About',
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const AboutScreen()),
+            ),
+          ),
+        ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(56),
           child: SearchBarField(
@@ -314,9 +325,18 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   if (provider.locationError != null)
                     SliverToBoxAdapter(
-                      child: EmptyState(
-                        icon: Icons.location_off,
-                        message: provider.locationError!,
+                      child: Column(
+                        children: [
+                          EmptyState(
+                            icon: Icons.location_off,
+                            message: provider.locationError!,
+                          ),
+                          OutlinedButton.icon(
+                            onPressed: provider.useLocation,
+                            icon: const Icon(Icons.my_location),
+                            label: const Text('Use my location'),
+                          ),
+                        ],
                       ),
                     )
                   else if (provider.isLoadingNearby)

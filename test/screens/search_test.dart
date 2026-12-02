@@ -45,7 +45,7 @@ class _FakeApi extends LtaApiService {
 
 class _DeniedLocation extends LocationService {
   @override
-  Future<Position> getCurrentPosition() async =>
+  Future<Position> getCurrentPosition({bool request = true}) async =>
       throw const PermissionDeniedException('denied');
 }
 

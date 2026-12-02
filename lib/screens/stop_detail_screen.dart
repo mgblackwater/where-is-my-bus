@@ -118,7 +118,7 @@ class _StopDetailBodyState extends State<_StopDetailBody> {
                     vertical: 4,
                     horizontal: 16,
                   ),
-                  color: Colors.grey[100],
+                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
                   child: Column(
                     children: [
                       UpdatedAgo(

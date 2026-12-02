@@ -318,7 +318,7 @@ Steps:
   - Quick actions read `displayName`.
 - [x] **Step 3: Run** the tests and verify. **Commit** `feat: rename, reorder and group favourites`.
 
-### Task 7: Polish (F6): Material You, dark mode, large text, onboarding, About, rating prompt
+### Task 7: Polish (F6): Material You, dark mode, large text, onboarding, About, rating prompt ✅
 
 **Files:**
 - Modify: `lib/app.dart`, `ios/Runner/Info.plist` (location text), `pubspec.yaml`
@@ -326,18 +326,19 @@ Steps:
 - Test: `test/screens/onboarding_test.dart`, `test/screens/about_test.dart`, `test/services/review_prompt_service_test.dart`, `test/screens/large_text_test.dart`
 
 Steps:
-- [ ] **Step 1: Failing tests.**
+- [x] **Step 1: Failing tests.**
   - `onboarding shows once, then Home`;
   - `"Search instead" skips the location prompt`;
   - `About shows LTA and OneMap attributions, "Not an LTA app" and the privacy link`;
   - `review prompt asks on 5th distinct day with live times, once per version, not after an error` (fake `InAppReview` behind a small interface);
   - `Home, Stop Detail and Search render at textScaler 2.0 without overflow`.
-- [ ] **Step 2: Implement.**
+- [x] **Step 2: Implement.**
   - Theme: `dynamic_color` (Material You) on Android 12+, otherwise light and dark `ThemeData` from one seed, plus `ThemeMode.system`. Add `PlatformFeatures` in `lib/core/platform_features.dart`, with a test override. It has flags for `widget`, `liveActivity`, `alerts`, `alightAlert`, `siri`, `pinShortcut`, `qsTile` and `map`; each flag is true only where that feature has shipped on the current platform. At first only `map` is true; later tasks turn the others on.
   - Onboarding: the four cards from spec F6.
   - About: the version from `package_info_plus`, `mailto:` (feedback address: `HUMAN:` confirm which address, and use a placeholder constant until then), and the privacy URL.
   - The Info.plist location text is exactly the spec F6 text.
-- [ ] **Step 3: Run** the tests and verify. **Commit** `feat: dark mode, onboarding, about and rating prompt`.
+- [x] **Step 3: Run** the tests and verify. **Commit** `feat: dark mode, onboarding, about and rating prompt`.
+- [ ] HUMAN (issue #7): feedback address and App Store ID for `lib/core/constants.dart`; needed before Task 15.
 
 ### Task 8: Route view and first/last bus (F8)
 
