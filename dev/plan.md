@@ -538,7 +538,7 @@ Steps:
 - [x] **Step 6: Run** the tests, build on the Mac, and verify. **Commit** `feat(ios): get-off alerts`.
 - [ ] ⛔ HUMAN (issue #17): ride one real trip with the alert on, with the phone locked.
 
-### Task 14: Siri, App Shortcuts and the Control Center control (F4)
+### Task 14: Siri, App Shortcuts and the Control Center control (F4) ✅
 
 **Files:**
 - iOS:
@@ -551,22 +551,22 @@ Steps:
 - Tests: `ios/BusWidgetTests/NextBusIntentTests.swift` (dialog text from a fake `LtaClient`: live, scheduled, no bus, failure).
 
 Steps:
-- [ ] **Step 1: Failing XCTests.**
+- [x] **Step 1: Failing XCTests.**
   - `"961 at Bt Batok Int: 4 minutes, live"`;
   - `scheduled says "scheduled"`;
   - `no service says "No 961 bus is due"`;
   - `network failure says "Couldn't get live times"`.
-- [ ] **Step 2: Intents.** Implement the intents, the entity and the shortcuts provider. The intents run in the extension, using `ios/Shared/LtaClient.swift`.
-- [ ] **Step 3: Control Center control.**
+- [x] **Step 2: Intents.** Implement the intents, the entity and the shortcuts provider. The intents run in the extension, using `ios/Shared/LtaClient.swift`.
+- [x] **Step 3: Control Center control.**
   - Opens the chosen favourite's stop via `OpenURLIntent`.
   - Its configuration picks a favourite (default: the first).
-- [ ] **Step 4: Settings screen.** Add a settings screen (`lib/screens/settings_screen.dart`) with:
+- [x] **Step 4: Settings screen.** Add a settings screen (`lib/screens/settings_screen.dart`) with:
   - the Control Center favourite;
   - a link to the Shortcuts app;
   - the onboarding again;
   - About.
-- [ ] **Step 5: Turn it on.** Set `PlatformFeatures.siri = true` on iOS. Build on the Mac, and verify. **Commit** `feat(ios): Siri shortcuts and Control Center control`.
-- [ ] ⛔ HUMAN: try "Hey Siri, when's my bus in Where Is My Bus" on your iPhone, and add the control to Control Center and the Lock Screen.
+- [x] **Step 5: Turn it on.** Set `PlatformFeatures.siri = true` on iOS. Build on the Mac, and verify. **Commit** `feat(ios): Siri shortcuts and Control Center control`.
+- [ ] ⛔ HUMAN (issue #19): try "Hey Siri, when's my bus in Where Is My Bus" on your iPhone, and add the control to Control Center and the Lock Screen.
 
 ### Task 15: iOS 2.0 store text, screenshots and release readiness
 

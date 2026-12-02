@@ -3,6 +3,7 @@ import BackgroundTasks
 import CoreLocation
 import Flutter
 import UIKit
+import WidgetKit
 
 /// Small native helpers the Dart side calls on channel
 /// "whereismybus/native":
@@ -59,6 +60,13 @@ final class NativeBridge: NSObject {
         (backgroundActivity as? CLBackgroundActivitySession)?.invalidate()
       }
       backgroundActivity = nil
+      result(nil)
+    case "favouritesChanged":
+      // Siri phrases like "Next 961 in …" use the saved buses.
+      BusShortcuts.updateAppShortcutParameters()
+      if #available(iOS 18.0, *) {
+        ControlCenter.shared.reloadAllControls()
+      }
       result(nil)
     case "cancelRefresh":
       BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: Self.refreshTaskId)

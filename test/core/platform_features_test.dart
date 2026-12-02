@@ -16,6 +16,7 @@ void main() {
       f.liveActivity,
       f.alerts,
       f.alightAlert,
+      f.siri,
     ], everyElement(isTrue));
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     f = PlatformFeatures.current;
@@ -24,17 +25,14 @@ void main() {
       f.liveActivity,
       f.alerts,
       f.alightAlert,
+      f.siri,
     ], everyElement(isFalse));
 
     for (final p in [TargetPlatform.iOS, TargetPlatform.android]) {
       debugDefaultTargetPlatformOverride = p;
       final f = PlatformFeatures.current;
       expect(f.map, isTrue, reason: '$p');
-      expect(
-        [f.siri, f.pinShortcut, f.qsTile],
-        everyElement(isFalse),
-        reason: '$p',
-      );
+      expect([f.pinShortcut, f.qsTile], everyElement(isFalse), reason: '$p');
     }
   });
 

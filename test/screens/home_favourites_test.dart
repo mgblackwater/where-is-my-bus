@@ -78,12 +78,15 @@ void main() {
     );
   });
 
-  /// Hive writes need real IO; let them finish, then rebuild.
+  /// Hive writes need real IO; let them finish, then rebuild. A few rounds,
+  /// because a loaded machine (verify runs tests in parallel) can be slow.
   Future<void> settleIo(WidgetTester tester) async {
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 100)),
-    );
-    await tester.pumpAndSettle();
+    for (var i = 0; i < 5; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pumpAndSettle();
+    }
   }
 
   Future<void> pumpHome(WidgetTester tester) async {

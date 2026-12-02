@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/services.dart';
 import 'package:home_widget/home_widget.dart';
 import '../core/widget_snapshot.dart';
 import '../models/favourite.dart';
@@ -31,6 +32,8 @@ class HomeWidgetPackageBridge implements HomeWidgetBridge {
   Future<void> save(String key, Object? value) =>
       HomeWidget.saveWidgetData(key, value);
 
+  static const MethodChannel _native = MethodChannel('whereismybus/native');
+
   @override
   Future<void> update() async {
     try {
@@ -41,6 +44,10 @@ class HomeWidgetPackageBridge implements HomeWidgetBridge {
     } catch (_) {
       // No widget is installed yet (or not built for this platform yet).
     }
+    try {
+      // Siri's list of saved buses and the Control Center control.
+      await _native.invokeMethod('favouritesChanged');
+    } catch (_) {}
   }
 
   @override
@@ -57,6 +64,7 @@ class WidgetService {
   static const String snapshotKey = 'snapshot';
   static const String favouritesKey = 'favourites';
   static const String apiKeyKey = 'lta_api_key';
+  static const String controlFavouriteKey = 'control_favourite';
 
   final HomeWidgetBridge _bridge;
   final String apiKey;
@@ -65,6 +73,12 @@ class WidgetService {
 
   Future<void> publish(WidgetSnapshot snapshot) async {
     await _bridge.save(snapshotKey, snapshot.toJson());
+    await _bridge.update();
+  }
+
+  /// The saved bus the Control Center control opens (`stop_service`).
+  Future<void> setControlFavourite(String favouriteKey) async {
+    await _bridge.save(controlFavouriteKey, favouriteKey);
     await _bridge.update();
   }
 

@@ -175,6 +175,15 @@ void main() {
     },
   );
 
+  test('alertFromUri', () {
+    expect(
+      alertFromUri(Uri.parse('whereismybus://alert/44229/961?homeWidget')),
+      ('44229', '961'),
+    );
+    expect(alertFromUri(Uri.parse('whereismybus://alert/44229')), isNull);
+    expect(alertFromUri(Uri.parse('whereismybus://stop/44229')), isNull);
+  });
+
   test('stopCodeFromUri', () {
     expect(stopCodeFromUri(Uri.parse('whereismybus://stop/44229')), '44229');
     expect(

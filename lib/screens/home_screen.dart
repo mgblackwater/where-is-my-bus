@@ -18,7 +18,7 @@ import '../core/alight_tracker.dart';
 import '../services/alight_alert_service.dart';
 import '../core/platform_features.dart';
 import '../widgets/alert_sheet.dart';
-import 'about_screen.dart';
+import 'settings_screen.dart';
 import 'map_tab.dart';
 import 'search_results.dart';
 import 'route_screen.dart';
@@ -311,11 +311,11 @@ class _HomeScreenState extends State<HomeScreen> {
         elevation: 0,
         actions: [
           IconButton(
-            tooltip: 'About',
-            icon: const Icon(Icons.info_outline),
+            tooltip: 'Settings',
+            icon: const Icon(Icons.settings_outlined),
             onPressed: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => const AboutScreen()),
+              MaterialPageRoute(builder: (_) => const SettingsScreen()),
             ),
           ),
         ],

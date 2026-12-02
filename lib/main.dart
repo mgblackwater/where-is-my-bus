@@ -98,6 +98,7 @@ void main() async {
         Provider.value(value: settings),
         Provider.value(value: TileConfig.oneMap()),
         Provider<HomeWidgetBridge>.value(value: widgetBridge),
+        Provider.value(value: widgetService),
         Provider.value(value: alerts),
         Provider.value(value: alight),
         Provider.value(value: api),

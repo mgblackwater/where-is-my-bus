@@ -9,6 +9,9 @@ struct BusWidgetBundle: WidgetBundle {
     if #available(iOS 16.2, *) {
       BusLiveActivity()
     }
+    if #available(iOS 18.0, *) {
+      NextBusControl()
+    }
   }
 }
 

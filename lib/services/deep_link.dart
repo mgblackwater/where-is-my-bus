@@ -7,6 +7,16 @@ import '../widgets/alert_sheet.dart';
 import 'bus_stop_cache_service.dart';
 import 'widget_service.dart';
 
+/// `whereismybus://alert/<stop>/<service>` → (stop, service): Siri's
+/// "Start a bus alert" opens the reminder sheet for that bus.
+(String, String)? alertFromUri(Uri? uri) {
+  if (uri == null || uri.scheme != 'whereismybus' || uri.host != 'alert') {
+    return null;
+  }
+  final s = uri.pathSegments.where((s) => s.isNotEmpty).toList();
+  return s.length >= 2 ? (s[0], s[1]) : null;
+}
+
 /// `whereismybus://stop/<code>` → `<code>`; anything else → null.
 String? stopCodeFromUri(Uri? uri) {
   if (uri == null || uri.scheme != 'whereismybus' || uri.host != 'stop') {
@@ -56,7 +66,8 @@ class _DeepLinkListenerState extends State<DeepLinkListener> {
   }
 
   void _open(Uri? uri) {
-    final code = stopCodeFromUri(uri);
+    final alert = alertFromUri(uri);
+    final code = alert?.$1 ?? stopCodeFromUri(uri);
     if (code == null || !mounted) return;
     final stop = context.read<BusStopCacheService>().getStop(code);
     widget.navigatorKey.currentState?.push(
@@ -64,6 +75,7 @@ class _DeepLinkListenerState extends State<DeepLinkListener> {
         builder: (_) => StopDetailScreen(
           busStopCode: code,
           stopDescription: stop?.description ?? code,
+          openAlertFor: alert?.$2,
         ),
       ),
     );
