@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../core/app_clock.dart';
 import '../models/bus_stop.dart';
+import '../models/favourite.dart';
 import '../providers/home_provider.dart';
 import '../services/bus_stop_cache_service.dart';
 import '../services/recent_service.dart';
@@ -9,6 +10,7 @@ import '../services/search_service.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/favourite_tile.dart';
 import '../widgets/nearby_stop_tile.dart';
+import '../widgets/rename_dialog.dart';
 import '../widgets/search_bar_field.dart';
 import '../widgets/updated_ago.dart';
 import 'search_results.dart';
@@ -26,6 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final _searchController = TextEditingController();
   final _searchFocus = FocusNode();
   String _query = '';
+  bool _editing = false;
 
   @override
   void initState() {
@@ -61,6 +64,85 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+  }
+
+  Widget _reorderableFavourites(HomeProvider provider) {
+    final favs = provider.manualFavourites;
+    return SliverReorderableList(
+      itemCount: favs.length,
+      onReorder: provider.reorderFavourites,
+      itemBuilder: (context, index) {
+        final fav = favs[index];
+        return FavouriteTile(
+          key: ValueKey(fav.key),
+          favourite: fav,
+          onTap: () {},
+          dragHandle: ReorderableDragStartListener(
+            index: index,
+            child: const Padding(
+              padding: EdgeInsets.all(8),
+              child: Icon(Icons.drag_handle, semanticLabel: 'Drag to reorder'),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _favouriteActions(HomeProvider provider, Favourite fav) async {
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (context) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            ListTile(
+              title: Text(
+                '${fav.serviceNo} · ${fav.displayName}',
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.edit),
+              title: const Text('Rename'),
+              onTap: () => Navigator.pop(context, 'rename'),
+            ),
+            for (final g in [FavGroup.goingOut, FavGroup.comingBack, null])
+              ListTile(
+                leading: Icon(
+                  fav.group == g
+                      ? Icons.radio_button_checked
+                      : Icons.radio_button_unchecked,
+                ),
+                title: Text(g == null ? 'No group' : groupLabel(g)),
+                onTap: () => Navigator.pop(context, 'group:${g?.name ?? ''}'),
+              ),
+            ListTile(
+              leading: const Icon(Icons.delete_outline),
+              title: const Text('Remove'),
+              onTap: () => Navigator.pop(context, 'remove'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || action == null) return;
+    if (action == 'rename') {
+      final name = await showRenameDialog(
+        context,
+        current: fav.customName ?? '',
+        stopName: fav.stopDescription,
+      );
+      if (name != null) await provider.renameFavourite(fav, name);
+    } else if (action.startsWith('group:')) {
+      final name = action.substring('group:'.length);
+      final group = FavGroup.values.where((g) => g.name == name).firstOrNull;
+      await provider.setFavouriteGroup(fav, group);
+    } else if (action == 'remove') {
+      await provider.removeFavourite(fav);
+    }
   }
 
   List<Widget> _searchSlivers(HomeProvider provider) {
@@ -153,11 +235,30 @@ class _HomeScreenState extends State<HomeScreen> {
                   ..._searchSlivers(provider)
                 else ...[
                   ..._recentSlivers(provider),
-                  const SliverToBoxAdapter(
+                  SliverToBoxAdapter(
                     child: _SectionHeader(
                       icon: Icons.star,
                       title: 'Favourites',
                       color: Colors.blue,
+                      trailing: [
+                        if (provider.favourites.isNotEmpty && !_editing)
+                          IconButton(
+                            tooltip: provider.grouping
+                                ? 'Time-of-day order is on'
+                                : 'Time-of-day order is off',
+                            isSelected: provider.grouping,
+                            icon: const Icon(Icons.schedule_outlined),
+                            selectedIcon: const Icon(Icons.schedule),
+                            onPressed: () =>
+                                provider.setGrouping(!provider.grouping),
+                          ),
+                        if (provider.favourites.length > 1 || _editing)
+                          TextButton(
+                            onPressed: () =>
+                                setState(() => _editing = !_editing),
+                            child: Text(_editing ? 'Done' : 'Edit'),
+                          ),
+                      ],
                     ),
                   ),
 
@@ -178,19 +279,27 @@ class _HomeScreenState extends State<HomeScreen> {
                             'No favourites yet.\nTap a bus at any stop to add it.',
                       ),
                     )
+                  else if (_editing)
+                    _reorderableFavourites(provider)
                   else
                     SliverList(
                       delegate: SliverChildBuilderDelegate((context, index) {
                         final fav = provider.favourites[index];
                         final arrival = provider.getArrivalForFavourite(fav);
                         return FavouriteTile(
+                          key: ValueKey(fav.key),
                           favourite: fav,
                           arrival: arrival,
                           isLoaded: !provider.isLoadingFavourites,
+                          stale: provider.favouritesStale,
+                          trustOf: arrival == null
+                              ? null
+                              : (info) => provider.trustOf(fav, arrival, info),
                           onTap: () => _navigateToStopDetail(
                             fav.busStopCode,
                             fav.stopDescription,
                           ),
+                          onLongPress: () => _favouriteActions(provider, fav),
                         );
                       }, childCount: provider.favourites.length),
                     ),
@@ -255,17 +364,19 @@ class _SectionHeader extends StatelessWidget {
   final IconData icon;
   final String title;
   final Color color;
+  final List<Widget> trailing;
 
   const _SectionHeader({
     required this.icon,
     required this.title,
     required this.color,
+    this.trailing = const [],
   });
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
+      padding: EdgeInsets.fromLTRB(16, 20, trailing.isEmpty ? 16 : 4, 8),
       child: Row(
         children: [
           Icon(icon, size: 18, color: color),
@@ -279,6 +390,8 @@ class _SectionHeader extends StatelessWidget {
               letterSpacing: 0.5,
             ),
           ),
+          const Spacer(),
+          ...trailing,
         ],
       ),
     );

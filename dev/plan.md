@@ -286,7 +286,7 @@ Steps:
   - The first-time "sched" hint is a `SnackBar`, shown once (a Hive `meta` flag).
 - [x] **Step 3: Run** the tests and verify. **Commit** `feat: show live vs scheduled, data age and stuck arrivals`.
 
-### Task 6: Favourite names, reorder and groups (F3)
+### Task 6: Favourite names, reorder and groups (F3) ✅
 
 **Files:**
 - Modify: `lib/models/favourite.dart`, `lib/services/favourites_service.dart`, `lib/widgets/favourite_tile.dart`, `lib/screens/home_screen.dart`, `lib/app.dart`
@@ -303,7 +303,7 @@ Steps:
   - `List<Favourite> ordered({required DateTime now, required bool grouping})`: the group that fits the time of day first.
 
 Steps:
-- [ ] **Step 1: Failing tests.**
+- [x] **Step 1: Failing tests.**
   - `v1 Favourite bytes still load`;
   - `rename trims and caps at 30`;
   - `empty name restores stop name`;
@@ -311,12 +311,12 @@ Steps:
   - `08:00 shows goingOut first, 18:00 comingBack first`;
   - `grouping off keeps manual order`;
   - `quick action title uses displayName`.
-- [ ] **Step 2: Implement.**
+- [x] **Step 2: Implement.**
   - Long-press a favourite to open a sheet with **Rename · Group · Remove**.
   - **Edit** on the Favourites header turns on a `ReorderableListView`.
   - The grouping toggle sits in the section header.
   - Quick actions read `displayName`.
-- [ ] **Step 3: Run** the tests and verify. **Commit** `feat: rename, reorder and group favourites`.
+- [x] **Step 3: Run** the tests and verify. **Commit** `feat: rename, reorder and group favourites`.
 
 ### Task 7: Polish (F6): Material You, dark mode, large text, onboarding, About, rating prompt
 

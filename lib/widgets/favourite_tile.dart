@@ -5,11 +5,20 @@ import '../models/favourite.dart';
 import 'arrival_time_text.dart';
 import 'load_indicator.dart';
 
+String groupLabel(FavGroup group) => switch (group) {
+  FavGroup.goingOut => 'Going out',
+  FavGroup.comingBack => 'Coming back',
+};
+
 class FavouriteTile extends StatelessWidget {
   final Favourite favourite;
   final BusArrival? arrival;
   final bool isLoaded;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
+
+  /// In Edit mode: a drag handle shown instead of the times.
+  final Widget? dragHandle;
 
   /// Live, scheduled or stuck for each bus; defaults to what LTA says.
   final ArrivalTrust Function(ArrivalInfo info)? trustOf;
@@ -23,6 +32,8 @@ class FavouriteTile extends StatelessWidget {
     this.arrival,
     this.isLoaded = false,
     required this.onTap,
+    this.onLongPress,
+    this.dragHandle,
     this.trustOf,
     this.stale = false,
   });
@@ -38,7 +49,8 @@ class FavouriteTile extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       child: InkWell(
-        onTap: onTap,
+        onTap: dragHandle == null ? onTap : null,
+        onLongPress: dragHandle == null ? onLongPress : null,
         borderRadius: BorderRadius.circular(12),
         child: Padding(
           padding: const EdgeInsets.all(12),
@@ -69,12 +81,28 @@ class FavouriteTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      favourite.stopDescription,
+                      favourite.displayName,
                       style: const TextStyle(
                         fontWeight: FontWeight.w500,
                         fontSize: 14,
                       ),
                     ),
+                    if (favourite.displayName != favourite.stopDescription)
+                      Text(
+                        favourite.stopDescription,
+                        style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                      ),
+                    if (favourite.group != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Text(
+                          groupLabel(favourite.group!),
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: Colors.blue[700],
+                          ),
+                        ),
+                      ),
                     const SizedBox(height: 4),
                     if (arrival?.nextBus != null)
                       LoadIndicator(arrival: arrival!.nextBus!),
@@ -83,7 +111,9 @@ class FavouriteTile extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               // Arrival times stacked vertically
-              if (arrival != null)
+              if (dragHandle != null)
+                dragHandle!
+              else if (arrival != null)
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
