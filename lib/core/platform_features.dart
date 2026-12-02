@@ -37,6 +37,8 @@ class PlatformFeatures {
     widget: true, // Task 17
     pinShortcut: true, // Task 18
     qsTile: true, // Task 18
+    alerts: true, // Task 19
+    alightAlert: true, // Task 19
   );
 
   static PlatformFeatures? _override;

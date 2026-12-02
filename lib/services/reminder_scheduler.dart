@@ -38,8 +38,8 @@ class LocalNotificationsScheduler implements ReminderScheduler {
       interruptionLevel: InterruptionLevel.timeSensitive,
     ),
     android: AndroidNotificationDetails(
-      'arrival_reminders',
-      'Arrival reminders',
+      'bus_alerts',
+      'Bus alerts',
       importance: Importance.high,
       priority: Priority.high,
     ),

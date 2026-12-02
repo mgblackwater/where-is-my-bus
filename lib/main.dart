@@ -1,7 +1,11 @@
+import 'dart:io' show Platform;
+
 import 'package:flutter/material.dart';
+import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
+import 'alerts/alert_task.dart';
 import 'app.dart';
 import 'core/app_clock.dart';
 import 'core/constants.dart';
@@ -23,6 +27,7 @@ import 'services/tile_config.dart';
 import 'services/widget_service.dart';
 import 'services/arrival_alert_service.dart';
 import 'services/alight_alert_service.dart';
+import 'services/android_ongoing_bridge.dart';
 import 'services/android_shortcuts.dart';
 import 'services/background_refresh.dart';
 import 'services/location_session.dart';
@@ -67,7 +72,13 @@ void main() async {
   final widgetBridge = HomeWidgetPackageBridge();
   await widgetBridge.init().catchError((Object _) => null);
   final widgetService = WidgetService(widgetBridge, apiKey: apiKey);
-  final liveActivities = LiveActivitiesPluginBridge();
+  // iOS: Live Activities. Android: one ongoing foreground-service
+  // notification that also wakes the app every 20 s (Task 19).
+  final androidOngoing = Platform.isAndroid
+      ? AndroidOngoingBridge(FlutterForegroundController())
+      : null;
+  final LiveActivityBridge liveActivities =
+      androidOngoing ?? LiveActivitiesPluginBridge();
   final reminders = LocalNotificationsScheduler();
   final alerts = ArrivalAlertService(
     activities: liveActivities,
@@ -78,12 +89,24 @@ void main() async {
   final alight = AlightAlertService(
     session: GeolocatorLocationSession(),
     reminders: reminders,
-    activities: liveActivities,
+    // On Android, geolocator's own location service shows the notification.
+    activities: androidOngoing == null ? liveActivities : null,
     routeOf: routeRepository.route,
     stopOf: busStopCache.getStop,
     // A running get-off session is free background time for arrival alerts.
     onBackgroundTime: alerts.refreshAll,
   );
+  if (androidOngoing != null) {
+    FlutterForegroundTask.initCommunicationPort();
+    FlutterForegroundTask.addTaskDataCallback((Object data) {
+      if (data == AlertTask.tickMessage) {
+        alerts.refreshAll().then((_) => androidOngoing.refresh());
+      } else if (data == AlertTask.stopMessage) {
+        alerts.stopAll();
+        alight.stop();
+      }
+    });
+  }
   alerts.active.listen((list) => background.setEnabled(list.isNotEmpty));
   final reviewPrompt = ReviewPromptService(
     requester: const InAppReviewRequester(appStoreId: kAppStoreId),

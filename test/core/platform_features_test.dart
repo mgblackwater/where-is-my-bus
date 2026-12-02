@@ -23,13 +23,15 @@ void main() {
 
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     f = PlatformFeatures.current;
-    expect([f.map, f.widget, f.pinShortcut, f.qsTile], everyElement(isTrue));
     expect([
-      f.liveActivity,
+      f.map,
+      f.widget,
+      f.pinShortcut,
+      f.qsTile,
       f.alerts,
       f.alightAlert,
-      f.siri,
-    ], everyElement(isFalse));
+    ], everyElement(isTrue));
+    expect([f.liveActivity, f.siri], everyElement(isFalse));
   });
 
   test('tests can override', () {
