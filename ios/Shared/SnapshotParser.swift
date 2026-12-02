@@ -8,6 +8,8 @@ enum SharedStore {
   static let snapshotKey = "snapshot"
   static let favouritesKey = "favourites"
   static let apiKeyKey = "lta_api_key"
+  /// The saved bus the Control Center control opens (set in Settings).
+  static let controlFavouriteKey = "control_favourite"
 
   /// lib/core/constants.dart kWidgetStaleAfter.
   static let staleAfter: TimeInterval = 5 * 60

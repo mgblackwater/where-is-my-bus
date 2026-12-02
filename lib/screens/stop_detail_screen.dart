@@ -17,10 +17,15 @@ class StopDetailScreen extends StatelessWidget {
   final String busStopCode;
   final String stopDescription;
 
+  /// Opens the reminder sheet for this bus once its times load
+  /// ("Start a bus alert" from Siri or Shortcuts).
+  final String? openAlertFor;
+
   const StopDetailScreen({
     super.key,
     required this.busStopCode,
     required this.stopDescription,
+    this.openAlertFor,
   });
 
   @override
@@ -36,6 +41,7 @@ class StopDetailScreen extends StatelessWidget {
       child: _StopDetailBody(
         busStopCode: busStopCode,
         stopDescription: stopDescription,
+        openAlertFor: openAlertFor,
       ),
     );
   }
@@ -44,10 +50,12 @@ class StopDetailScreen extends StatelessWidget {
 class _StopDetailBody extends StatefulWidget {
   final String busStopCode;
   final String stopDescription;
+  final String? openAlertFor;
 
   const _StopDetailBody({
     required this.busStopCode,
     required this.stopDescription,
+    this.openAlertFor,
   });
 
   @override
@@ -62,15 +70,38 @@ class _StopDetailBodyState extends State<_StopDetailBody> {
     super.initState();
     _provider = context.read<StopDetailProvider>();
     _provider.addListener(_maybeShowSchedHint);
+    if (widget.openAlertFor != null) _provider.addListener(_maybeOpenAlert);
   }
 
   @override
   void dispose() {
     _provider.removeListener(_maybeShowSchedHint);
+    _provider.removeListener(_maybeOpenAlert);
     super.dispose();
   }
 
   /// The first time a scheduled time appears, explain it once.
+  bool _alertOpened = false;
+
+  /// Once the first times arrive, open the reminder sheet for the bus.
+  void _maybeOpenAlert() {
+    final service = widget.openAlertFor;
+    if (_alertOpened || service == null || !mounted) return;
+    if (_provider.fetchedAt == null) return;
+    _alertOpened = true;
+    _provider.removeListener(_maybeOpenAlert);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      startArrivalAlert(
+        context,
+        busStopCode: widget.busStopCode,
+        serviceNo: service,
+        title: widget.stopDescription,
+        current: _provider.arrivals,
+      );
+    });
+  }
+
   void _maybeShowSchedHint() {
     if (!mounted || !_provider.hasScheduled) return;
     final hints = context.read<HintService>();
