@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Your saved buses and their next arrivals.</string>
+    <string name="widget_empty">Save a bus in the app</string>
+    <string name="widget_refresh">Refresh bus times</string>
+    <string name="widget_stale">Tap ↻ for live times</string>
+</resources>

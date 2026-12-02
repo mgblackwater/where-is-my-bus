@@ -20,8 +20,8 @@ void main() {
     ], everyElement(isTrue));
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     f = PlatformFeatures.current;
+    expect(f.widget, isTrue);
     expect([
-      f.widget,
       f.liveActivity,
       f.alerts,
       f.alightAlert,

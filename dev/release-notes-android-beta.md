@@ -1,0 +1,1 @@
+First Android test of Where Is My Bus SG. Please try: search a stop, road or bus number; the "live" vs "sched" times and "Arr?"; saving, naming and reordering buses; the home-screen widget (↻ to refresh); the route view with first and last bus; the map. Tell me anything that looks wrong.

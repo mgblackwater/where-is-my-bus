@@ -19,3 +19,10 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze --fatal-infos
       - run: flutter test
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      # Android widget logic (JVM tests); --config-only writes Gradle's local.properties.
+      - run: flutter build apk --config-only
+      - run: cd android && ./gradlew :app:testDebugUnitTest

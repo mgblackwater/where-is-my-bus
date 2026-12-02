@@ -614,7 +614,7 @@ The app loop never writes to the harness. A harness session does this on its own
   - Every post discloses that you made the app.
 - [ ] Run `cd dashboard && npm test` to check the files parse. Open the harness PR. Never approve or post (D11).
 
-### Task 17: Android widget, and the Android test build
+### Task 17: Android widget, and the Android test build ✅
 
 **Files:**
 - Kotlin, under `android/app/src/main/kotlin/.../`: `BusWidgetProvider.kt`, `LtaClient.kt`, `SnapshotParser.kt`, `WidgetRefreshWorker.kt`
@@ -622,32 +622,32 @@ The app loop never writes to the harness. A harness session does this on its own
 - Tests: `android/app/src/test/kotlin/.../SnapshotParserTest.kt`, `LtaClientParseTest.kt`
 
 Steps:
-- [ ] **Step 1: JVM tests first.**
+- [x] **Step 1: JVM tests first.**
   - `SnapshotParser` reads the Dart `WidgetSnapshot` JSON.
   - `LtaClient` parsing follows the same `Monitored` and zero-lat/lng rule as Dart (Task 4), against a recorded JSON sample in `test/resources`.
   - Run `cd android && ./gradlew testDebugUnitTest` and expect FAIL.
-- [ ] **Step 2: Provider.**
+- [x] **Step 2: Provider.**
   - Sizes 2×2 (1 favourite), 4×2 (2) and 4×4 (4), resizable, with a preview image and a description.
   - Dark mode, and Material You colours on Android 12+.
   - Rows deep-link to `whereismybus://stop/<code>`.
-- [ ] **Step 3: Refresh.**
+- [x] **Step 3: Refresh.**
   - The ↻ button sends a broadcast that queues a `OneTimeWorkRequest` calling `LtaClient` with the key and favourites from `SharedPreferences`.
   - A `PeriodicWorkRequest` runs every 15 min with the constraint "network connected". It is enqueued when the first widget is added and cancelled when the last is removed.
   - If a fetch fails, the old snapshot stays.
-- [ ] **Step 4: Stale and empty states.**
+- [x] **Step 4: Stale and empty states.**
   - Older than 5 min: the times grey out, and the widget shows "Tap ↻ for live times".
   - No favourites: "Save a bus in the app".
-- [ ] **Step 5: CI.** Add `./gradlew testDebugUnitTest` to `.github/workflows/ci.yml`.
-- [ ] **Step 6: Build.** Run `flutter build appbundle --release --dart-define=LTA_API_KEY=dummy` and verify.
-- [ ] **Step 7: Commit** `feat(android): home-screen widget`.
-- [ ] **Step 8: Android test build.** This build starts the Play closed test.
+- [x] **Step 5: CI.** Add `./gradlew testDebugUnitTest` to `.github/workflows/ci.yml`.
+- [x] **Step 6: Build.** Run `flutter build appbundle --release --dart-define=LTA_API_KEY=dummy` and verify.
+- [x] **Step 7: Commit** `feat(android): home-screen widget`.
+- [x] **Step 8: Android test build.** (Notes, tester guide and dry run done; the upload waits for the Play account, keys and the upload tool's Flutter pin, issue #23.) This build starts the Play closed test.
   - Use the current shared version with the next build number.
   - Write `dev/release-notes-android-beta.md`: under 500 characters, saying what to test (search, live vs scheduled, the widget, the route view, the map).
   - Write `dev/store/tester-guide.md`: how to join, what to try, and how to send feedback.
   - Run `scripts/upload-test-build.sh where-is-my-bus android` as a dry run, then with `--upload` to **internal testing only**, if your Play account and keys exist (D11).
   - Open a `needs-human` issue **Start Play closed test**: promote the build to closed testing, add the testers' email list or Google Group, and post the R4 Reddit draft.
   - Commit `chore: Android test build`.
-- [ ] ⛔ HUMAN: check the widget on a real Android phone, with battery saver on and off.
+- [ ] ⛔ HUMAN (issue #23): check the widget on a real Android phone, with battery saver on and off.
 
 ### Task 18: Android quick access: pinned shortcut and quick-settings tile (F4)
 

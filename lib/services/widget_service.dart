@@ -24,7 +24,10 @@ abstract class HomeWidgetBridge {
 class HomeWidgetPackageBridge implements HomeWidgetBridge {
   static const String appGroupId = 'group.com.whereismybus.whereIsMyBus';
   static const String iOSWidgetKind = 'BusWidget';
-  static const String androidProvider = 'BusWidgetProvider';
+
+  /// Fully qualified: the Kotlin package differs from the application id.
+  static const String androidProvider =
+      'com.whereismybus.where_is_my_bus.BusWidgetProvider';
 
   Future<void> init() => HomeWidget.setAppGroupId(appGroupId);
 
@@ -39,7 +42,7 @@ class HomeWidgetPackageBridge implements HomeWidgetBridge {
     try {
       await HomeWidget.updateWidget(
         iOSName: iOSWidgetKind,
-        androidName: androidProvider,
+        qualifiedAndroidName: androidProvider,
       );
     } catch (_) {
       // No widget is installed yet (or not built for this platform yet).

@@ -26,3 +26,5 @@
 | bus timing | 178 of 193 |
 | bus stop | not in top 185 |
 2026-12-02 Task 15 iOS 2.0 store text, screenshots and readiness — PR #22 — screenshots: SCREENSHOTS=1 flutter test test/store/screenshots_test.dart --update-goldens (Mac fonts; skipped otherwise); TestFlight upload blocked: harness upload tool pins Flutter 3.38.5, app needs 3.41 (issue #21).
+2026-12-02 Task 16 skipped by the loop: it is a harness session's job (Reddit drafts), started by the owner after iOS 2.0.
+2026-12-02 Task 17 Android widget and test build — PR #24 — JVM tests: `JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home" ./gradlew :app:testDebugUnitTest` in android/ (plain `testDebugUnitTest` also runs plugin tests, and geolocator_android's fail); upload blocked on the Play account, keys and the upload tool's Flutter pin (issue #23).

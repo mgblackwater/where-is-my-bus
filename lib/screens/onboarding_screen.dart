@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -86,7 +87,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           'to see your next bus without opening the app.',
                       action: TextButton(
                         onPressed: () => launchUrl(
-                          Uri.parse(kAddWidgetHelpUrl),
+                          Uri.parse(
+                            defaultTargetPlatform == TargetPlatform.android
+                                ? kAddWidgetHelpUrlAndroid
+                                : kAddWidgetHelpUrl,
+                          ),
                           mode: LaunchMode.externalApplication,
                         ),
                         child: const Text('How to add a widget'),
