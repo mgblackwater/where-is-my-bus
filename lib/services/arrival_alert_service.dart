@@ -176,6 +176,13 @@ class ArrivalAlertService {
     await tick(_now());
   }
 
+  /// The notification's Stop button: end every alert.
+  Future<void> stopAll() async {
+    for (final id in _alerts.keys.toList()) {
+      await stop(id);
+    }
+  }
+
   Future<void> stop(String id) async {
     final alert = _alerts.remove(id);
     if (alert == null) return;

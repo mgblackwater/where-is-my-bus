@@ -49,6 +49,22 @@ class GeolocatorLocationSession implements LocationSession {
         showBackgroundLocationIndicator: true,
       );
     }
+    if (Platform.isAndroid) {
+      // A location foreground service (geolocator's, type "location"),
+      // started from the visible Route screen with while-in-use permission.
+      // It stops with the stream, and with the app.
+      return AndroidSettings(
+        accuracy: LocationAccuracy.medium, // balanced power
+        distanceFilter: 25,
+        intervalDuration: kAlightFixInterval,
+        foregroundNotificationConfig: const ForegroundNotificationConfig(
+          notificationTitle: 'Get-off alert',
+          notificationText: 'Watching for your stop. Tap to open.',
+          enableWakeLock: true,
+          setOngoing: true,
+        ),
+      );
+    }
     return const LocationSettings(
       accuracy: LocationAccuracy.best,
       distanceFilter: 25,

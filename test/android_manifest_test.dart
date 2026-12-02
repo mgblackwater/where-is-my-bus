@@ -34,6 +34,25 @@ void main() {
     expect(manifest, contains('android.permission.BIND_QUICK_SETTINGS_TILE'));
   });
 
+  test('foreground service types declared; no ACCESS_BACKGROUND_LOCATION', () {
+    expect(
+      manifest,
+      contains('android.permission.FOREGROUND_SERVICE_DATA_SYNC'),
+    );
+    expect(manifest, contains('android:foregroundServiceType="dataSync"'));
+    expect(manifest, contains('android.permission.POST_NOTIFICATIONS'));
+    expect(manifest, isNot(contains('ACCESS_BACKGROUND_LOCATION')));
+  });
+
+  test('location FGS declared; no ACCESS_BACKGROUND_LOCATION', () {
+    // geolocator's own service declares foregroundServiceType="location".
+    expect(
+      manifest,
+      contains('android.permission.FOREGROUND_SERVICE_LOCATION'),
+    );
+    expect(manifest, isNot(contains('ACCESS_BACKGROUND_LOCATION')));
+  });
+
   test('adaptive launcher icon exists', () {
     expect(
       File(
