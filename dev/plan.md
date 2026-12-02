@@ -367,7 +367,7 @@ Steps:
 - [x] **Step 3: Run** the tests and verify. **Commit** `feat: route view with first and last bus`.
 
 
-### Task 9: Map (F9)
+### Task 9: Map (F9) ✅
 
 **Files:**
 - Create: `lib/screens/map_tab.dart`, `lib/widgets/route_map.dart`, `lib/services/tile_config.dart`
@@ -375,20 +375,21 @@ Steps:
 - Tests: `test/screens/map_tab_test.dart`, `test/widgets/route_map_test.dart`
 
 Steps:
-- [ ] **Step 0: Check terms first.**
+- [x] **Step 0: Check terms first.**
   - Read OneMap's current terms for basemap tiles: the URL pattern, whether a token is needed, the attribution text and usage limits. Record them in `dev/progress.md`.
   - If tiles need a token tied to an account, stop: mark a `HUMAN:` step (you register) and open a `needs-human` issue. Ship iOS 2.0 without the map, behind `PlatformFeatures.map = false`.
-- [ ] **Step 1: Failing widget tests** (tiles stubbed with a blank tile provider, no network):
+- [x] **Step 1: Failing widget tests** (tiles stubbed with a blank tile provider, no network):
   - `nearby map shows a marker per stop within 500 m`;
   - `tapping a marker opens Stop Detail`;
   - `route map shows stops in order and only live buses`;
   - `attribution is visible`.
-- [ ] **Step 2: Implement.**
+- [x] **Step 2: Implement.**
   - `flutter_map` with the OneMap layer and attribution.
   - A disk tile cache with a 30-day expiry.
   - Bus markers labelled with minutes, refreshed with Stop Detail's 30 s cycle.
   - The caption: "Line joins stops; not the exact road."
-- [ ] **Step 3: Run** the tests and verify. **Commit** `feat: map of nearby stops and live buses`.
+- [x] **Step 3: Run** the tests and verify. **Commit** `feat: map of nearby stops and live buses`.
+- [ ] HUMAN (issue #10): register as a OneMap developer (terms ask app builders to), or tell the loop to turn the map off. Needed before Task 15.
 
 ### Task 10: Widget snapshot (F7, Dart side)
 

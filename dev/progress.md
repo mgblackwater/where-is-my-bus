@@ -9,3 +9,5 @@
 2026-12-02 Task 6 Favourite names, reorder and groups — PR #6 — also wires Task 5's sched/Arr?/stale styling into Home favourites (missed in PR #5); going out before 12:00
 2026-12-02 Task 7 Polish — PR #8 — dynamic_color 1.8.1 (1.9.0 fails the Android build), package_info_plus ^9; HUMAN issue #7 for feedback email and App Store ID
 2026-12-02 Task 8 Route view and first/last bus — PR #9 — service day starts 04:00; public holidays not yet treated as Sunday (no holiday list)
+2026-12-02 Task 9 OneMap terms check (docs/maps and legal/termsofuse, read 2026-12-02): tiles at https://www.onemap.gov.sg/maps/tiles/Default/{z}/{x}/{y}.png need no token; logo + attribution required ("OneMap © contributors | Singapore Land Authority" used; exact wording not given by OneMap); no rate limits stated; free now, SLA may charge or change terms without notice; terms ask app builders to register as a developer — owner to do (needs-human issue #10); 30-day device cache not expressly addressed.
+2026-12-02 Task 9 Map — PR #11 — no extra cache package: flutter_map 8.4's built-in cache with overrideFreshAge 30 days
