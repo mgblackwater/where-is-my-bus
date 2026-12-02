@@ -568,7 +568,7 @@ Steps:
 - [x] **Step 5: Turn it on.** Set `PlatformFeatures.siri = true` on iOS. Build on the Mac, and verify. **Commit** `feat(ios): Siri shortcuts and Control Center control`.
 - [ ] ⛔ HUMAN (issue #19): try "Hey Siri, when's my bus in Where Is My Bus" on your iPhone, and add the control to Control Center and the Lock Screen.
 
-### Task 15: iOS 2.0 store text, screenshots and release readiness
+### Task 15: iOS 2.0 store text, screenshots and release readiness ✅
 
 **Files:**
 - Create: `dev/store/app-store.md` (name, subtitle, keywords, promotional text, description, What's New, category, App Privacy answers), `dev/store/outreach.md`, `test/store/listing_lengths_test.dart`, `test/store/screenshots_test.dart`, `test/store/fakes.dart`
@@ -576,24 +576,24 @@ Steps:
 - Modify: `pubspec.yaml` (`2.0.0+<next build>`, or `1.1.0` if you chose that), `docs/privacy/index.html`, `docs/index.html` (new), `dev/release-notes-2.0.0.md`
 
 Steps:
-- [ ] **Step 1: Store text.** Write it from spec §5. Every feature named must exist on `growth`.
-- [ ] **Step 2: Length test.** It checks:
+- [x] **Step 1: Store text.** Write it from spec §5. Every feature named must exist on `growth`.
+- [x] **Step 2: Length test.** It checks:
   - name ≤ 30, subtitle ≤ 30;
   - keywords ≤ 100, with no spaces after commas and no words repeated from the name;
   - promotional ≤ 170, description ≤ 4000.
-- [ ] **Step 3: Screenshots.** Build the eight frames in spec §5 as golden-style tests, with fake data and no network.
+- [x] **Step 3: Screenshots.** Build the eight frames in spec §5 as golden-style tests, with fake data and no network.
   - The Lock Screen, Live Activity and widget frames are drawn mock-ups made from the same snapshot data and text functions as the real widgets.
   - Check them by eye: no real location, key or personal data.
-- [ ] **Step 4: Privacy page.** Update it for search, widgets, the map and OneMap. It must also say that get-off alerts use location in the background only during a trip you start, and that nothing leaves the phone. Add a date.
-- [ ] **Step 5: Landing page.** Add a one-page landing site: the one line, the App Store badge, three screenshots and the privacy link.
-- [ ] **Step 6: Review notes.** Check that `dev/store/review-notes.md` (from Task 13) explains the background location mode and the Live Activity.
-- [ ] **Step 7: Verify and upload.**
+- [x] **Step 4: Privacy page.** Update it for search, widgets, the map and OneMap. It must also say that get-off alerts use location in the background only during a trip you start, and that nothing leaves the phone. Add a date.
+- [x] **Step 5: Landing page.** Add a one-page landing site: the one line, the App Store badge, three screenshots and the privacy link.
+- [x] **Step 6: Review notes.** Check that `dev/store/review-notes.md` (from Task 13) explains the background location mode and the Live Activity.
+- [x] **Step 7: Verify and upload.** (Verify and build done; the TestFlight upload is blocked on the upload tool's Flutter 3.38.5 pin, see issue #21.)
   - `./scripts/verify.sh where-is-my-bus --build` prints `VERIFY PASS`.
   - `flutter build ios --no-codesign` succeeds on the Mac.
   - `scripts/upload-test-build.sh where-is-my-bus ios` as a dry run, then with `--upload` to TestFlight if your keys are there (D11).
-- [ ] **Step 8: Search ranks.** Re-run the search-rank table in the research note (§1.3) as a "before" baseline. Record it in `dev/progress.md`.
-- [ ] **Step 9: Commit** `chore: iOS 2.0.0 store text, screenshots and readiness`.
-- [ ] ⛔ HUMAN: the loop opens a `needs-human` issue **iOS 2.0** for you. It lists:
+- [x] **Step 8: Search ranks.** Re-run the search-rank table in the research note (§1.3) as a "before" baseline. Record it in `dev/progress.md`.
+- [x] **Step 9: Commit** `chore: iOS 2.0.0 store text, screenshots and readiness`.
+- [ ] ⛔ HUMAN (issue #21): the loop opens a `needs-human` issue **iOS 2.0** for you. It lists:
   1. add the App Group to the App IDs and regenerate profiles, if not done in Task 11;
   2. a TestFlight check on your iPhone covering widgets, the Live Activity, a reminder, one get-off trip, Siri and the Control Center control;
   3. in App Store Connect, update the name, subtitle, keywords, category, description, promotional text and screenshots from `dev/store/`;

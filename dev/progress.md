@@ -25,3 +25,4 @@
 | singapore bus | not in top 163 |
 | bus timing | 178 of 193 |
 | bus stop | not in top 185 |
+2026-12-02 Task 15 iOS 2.0 store text, screenshots and readiness — PR #22 — screenshots: SCREENSHOTS=1 flutter test test/store/screenshots_test.dart --update-goldens (Mac fonts; skipped otherwise); TestFlight upload blocked: harness upload tool pins Flutter 3.38.5, app needs 3.41 (issue #21).
