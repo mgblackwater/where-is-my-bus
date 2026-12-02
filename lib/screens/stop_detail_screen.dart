@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../core/app_clock.dart';
 import '../providers/stop_detail_provider.dart';
 import '../services/favourites_service.dart';
+import '../services/hint_service.dart';
 import '../services/lta_api_service.dart';
 import '../widgets/bus_arrival_tile.dart';
 import '../widgets/empty_state.dart';
-import 'package:intl/intl.dart';
+import '../widgets/updated_ago.dart';
+import '../widgets/why_wrong_sheet.dart';
 
 class StopDetailScreen extends StatelessWidget {
   final String busStopCode;
@@ -25,6 +28,7 @@ class StopDetailScreen extends StatelessWidget {
         favouritesService: context.read<FavouritesService>(),
         busStopCode: busStopCode,
         stopDescription: stopDescription,
+        clock: context.read<AppClock>(),
       )..init(),
       child: _StopDetailBody(
         busStopCode: busStopCode,
@@ -34,7 +38,7 @@ class StopDetailScreen extends StatelessWidget {
   }
 }
 
-class _StopDetailBody extends StatelessWidget {
+class _StopDetailBody extends StatefulWidget {
   final String busStopCode;
   final String stopDescription;
 
@@ -42,6 +46,49 @@ class _StopDetailBody extends StatelessWidget {
     required this.busStopCode,
     required this.stopDescription,
   });
+
+  @override
+  State<_StopDetailBody> createState() => _StopDetailBodyState();
+}
+
+class _StopDetailBodyState extends State<_StopDetailBody> {
+  late final StopDetailProvider _provider;
+
+  @override
+  void initState() {
+    super.initState();
+    _provider = context.read<StopDetailProvider>();
+    _provider.addListener(_maybeShowSchedHint);
+  }
+
+  @override
+  void dispose() {
+    _provider.removeListener(_maybeShowSchedHint);
+    super.dispose();
+  }
+
+  /// The first time a scheduled time appears, explain it once.
+  void _maybeShowSchedHint() {
+    if (!mounted || !_provider.hasScheduled) return;
+    final hints = context.read<HintService>();
+    if (!hints.shouldShow(HintService.schedHint)) return;
+    hints.markShown(HintService.schedHint);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text(
+          '"sched" means LTA has no live position for that bus, so the time '
+          'comes from the timetable.',
+        ),
+        action: SnackBarAction(
+          label: 'More',
+          onPressed: () => WhyWrongSheet.show(context),
+        ),
+      ),
+    );
+  }
+
+  String get busStopCode => widget.busStopCode;
+  String get stopDescription => widget.stopDescription;
 
   @override
   Widget build(BuildContext context) {
@@ -65,20 +112,30 @@ class _StopDetailBody extends StatelessWidget {
             onRefresh: provider.refresh,
             child: Column(
               children: [
-                if (provider.lastUpdated != null)
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 6,
-                      horizontal: 16,
-                    ),
-                    color: Colors.grey[100],
-                    child: Text(
-                      'Last updated: ${DateFormat('h:mm a').format(provider.lastUpdated!)}',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: Colors.grey[500]),
-                    ),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 4,
+                    horizontal: 16,
                   ),
+                  color: Colors.grey[100],
+                  child: Column(
+                    children: [
+                      UpdatedAgo(
+                        fetchedAt: provider.fetchedAt,
+                        clock: context.read<AppClock>(),
+                      ),
+                      TextButton(
+                        style: TextButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                          textStyle: const TextStyle(fontSize: 12),
+                        ),
+                        onPressed: () => WhyWrongSheet.show(context),
+                        child: const Text('Why might this be wrong?'),
+                      ),
+                    ],
+                  ),
+                ),
                 Expanded(child: _buildContent(provider)),
               ],
             ),
@@ -126,6 +183,8 @@ class _StopDetailBody extends StatelessWidget {
           arrival: arrival,
           isFavourite: provider.isFavourite(arrival.serviceNo),
           onToggleFavourite: () => provider.toggleFavourite(arrival.serviceNo),
+          trustOf: (info) => provider.trustOf(arrival, info),
+          stale: provider.isStale,
         );
       },
     );

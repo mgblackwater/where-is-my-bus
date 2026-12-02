@@ -266,7 +266,7 @@ Steps:
 - [x] **Step 2: Run** the tests and expect FAIL. **Step 3: Implement.** **Step 4: Run** the tests and expect PASS.
 - [x] **Step 5: Commit** `feat: live vs scheduled and stuck-arrival rules`.
 
-### Task 5: Honest ETA UI (F2) and wheelchair marker
+### Task 5: Honest ETA UI (F2) and wheelchair marker ✅
 
 **Files:**
 - Modify: `lib/widgets/arrival_time_text.dart`, `lib/widgets/bus_arrival_tile.dart`, `lib/widgets/favourite_tile.dart`, `lib/providers/home_provider.dart`, `lib/providers/stop_detail_provider.dart`, `lib/screens/stop_detail_screen.dart`
@@ -274,17 +274,17 @@ Steps:
 - Test: `test/widgets/arrival_time_text_test.dart`, `test/screens/stop_detail_test.dart`
 
 Steps:
-- [ ] **Step 1: Failing widget tests.**
+- [x] **Step 1: Failing widget tests.**
   - `scheduled time shows "sched" and has semantics label containing "scheduled"`;
   - `stuck first bus shows "Arr?"`;
   - `refresh failure keeps old times and greys after 90 s` (fake clock and fake API);
   - `"Why might this be wrong?" opens the sheet`;
   - `wheelchair icon shown for WAB`.
-- [ ] **Step 2: Implement.**
+- [x] **Step 2: Implement.**
   - Providers keep `fetchedAt` and the last good result per stop, and own one `StuckTracker`.
   - Home and Stop Detail show `UpdatedAgo`, which ticks every second and doesn't rebuild the list.
   - The first-time "sched" hint is a `SnackBar`, shown once (a Hive `meta` flag).
-- [ ] **Step 3: Run** the tests and verify. **Commit** `feat: show live vs scheduled, data age and stuck arrivals`.
+- [x] **Step 3: Run** the tests and verify. **Commit** `feat: show live vs scheduled, data age and stuck arrivals`.
 
 ### Task 6: Favourite names, reorder and groups (F3)
 

@@ -1,6 +1,9 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
+import '../core/app_clock.dart';
+import '../core/arrival_trust.dart' as trust_rules;
+import '../core/arrival_trust.dart' show ArrivalTrust, StuckTracker;
 import '../models/bus_arrival.dart';
 import '../models/bus_stop.dart';
 import '../models/favourite.dart';
@@ -20,6 +23,12 @@ class HomeProvider extends ChangeNotifier {
   final BusStopCacheService _busStopCache;
   final LocationService _locationService;
   final RouteRepository? _routeRepository;
+  final AppClock _clock;
+  final StuckTracker _stuck = StuckTracker();
+
+  /// When the favourites' arrivals were last fetched successfully.
+  DateTime? _favouritesFetchedAt;
+  DateTime? get favouritesFetchedAt => _favouritesFetchedAt;
 
   Map<String, List<BusArrival>> _favouriteArrivals = {};
   Map<String, List<BusArrival>> get favouriteArrivals => _favouriteArrivals;
@@ -52,7 +61,9 @@ class HomeProvider extends ChangeNotifier {
     required BusStopCacheService busStopCache,
     required LocationService locationService,
     RouteRepository? routeRepository,
-  }) : _api = api,
+    AppClock clock = const AppClock(),
+  }) : _clock = clock,
+       _api = api,
        _favouritesService = favouritesService,
        _busStopCache = busStopCache,
        _locationService = locationService,
@@ -99,7 +110,17 @@ class HomeProvider extends ChangeNotifier {
       for (final stopCode in stopCodes) {
         arrivals[stopCode] = await _api.fetchBusArrivals(stopCode);
       }
+      final now = _clock.now();
       _favouriteArrivals = arrivals;
+      _favouritesFetchedAt = now;
+      for (final entry in arrivals.entries) {
+        for (final a in entry.value) {
+          final first = a.nextBus;
+          if (first != null) {
+            _stuck.observe(entry.key, a.serviceNo, first, now);
+          }
+        }
+      }
     } catch (e) {
       _error = 'Failed to load arrival times';
     } finally {
@@ -140,6 +161,20 @@ class HomeProvider extends ChangeNotifier {
       (a) => a!.serviceNo == fav.serviceNo,
       orElse: () => null,
     );
+  }
+
+  /// True when the favourites' times are older than 90 s.
+  bool get favouritesStale {
+    final at = _favouritesFetchedAt;
+    return at != null && trust_rules.isStale(at, _clock.now());
+  }
+
+  /// Live, scheduled or stuck. Only a first bus can be stuck.
+  ArrivalTrust trustOf(Favourite fav, BusArrival arrival, ArrivalInfo info) {
+    if (!identical(info, arrival.nextBus)) {
+      return info.isLive ? ArrivalTrust.live : ArrivalTrust.scheduled;
+    }
+    return _stuck.trustOf(fav.busStopCode, fav.serviceNo, info, _clock.now());
   }
 
   double? distanceToStop(BusStop stop) {

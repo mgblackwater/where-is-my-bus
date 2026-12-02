@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../core/app_clock.dart';
 import '../models/bus_stop.dart';
 import '../providers/home_provider.dart';
 import '../services/bus_stop_cache_service.dart';
@@ -9,6 +10,7 @@ import '../widgets/empty_state.dart';
 import '../widgets/favourite_tile.dart';
 import '../widgets/nearby_stop_tile.dart';
 import '../widgets/search_bar_field.dart';
+import '../widgets/updated_ago.dart';
 import 'search_results.dart';
 import 'service_stops_screen.dart';
 import 'stop_detail_screen.dart';
@@ -158,6 +160,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       color: Colors.blue,
                     ),
                   ),
+
+                  if (provider.favourites.isNotEmpty &&
+                      provider.favouritesFetchedAt != null)
+                    SliverToBoxAdapter(
+                      child: UpdatedAgo(
+                        fetchedAt: provider.favouritesFetchedAt,
+                        clock: context.read<AppClock>(),
+                      ),
+                    ),
 
                   if (provider.favourites.isEmpty)
                     const SliverToBoxAdapter(
