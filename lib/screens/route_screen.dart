@@ -9,6 +9,7 @@ import '../models/bus_arrival.dart';
 import '../models/bus_route_stop.dart';
 import '../models/bus_stop.dart';
 import '../services/bus_stop_cache_service.dart';
+import '../services/alight_alert_service.dart';
 import '../services/lta_api_service.dart';
 import '../services/route_repository.dart';
 import '../widgets/empty_state.dart';
@@ -78,6 +79,28 @@ class _RouteScreenState extends State<RouteScreen> {
     } catch (_) {
       // Keep the last positions; the list view still works.
     }
+  }
+
+  /// "Get-off alert here": started from this visible screen (spec F10).
+  Future<void> _startAlight(BusRouteStop r, String stopName) async {
+    final alight = alightOf(context);
+    if (alight == null) return;
+    final ok = await alight.start(
+      serviceNo: serviceNo,
+      direction: r.direction,
+      destinationCode: r.busStopCode,
+    );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          ok
+              ? "Get-off alert on. We'll warn you before $stopName. "
+                    'Stop it any time from Home.'
+              : alight.lastError ?? "Couldn't start the get-off alert.",
+        ),
+      ),
+    );
   }
 
   void _openStop(BusStop stop) => Navigator.push(
@@ -184,6 +207,9 @@ class _RouteScreenState extends State<RouteScreen> {
                   stopName: stopName,
                   fromStopCode: fromStopCode,
                   sgNow: today,
+                  onAlight: alightOf(context) == null
+                      ? null
+                      : (r) => _startAlight(r, stopName(r.busStopCode)),
                 ),
           ],
         ),
@@ -200,19 +226,21 @@ class _StopList extends StatelessWidget {
   final String Function(String code) stopName;
   final String? fromStopCode;
   final DateTime sgNow;
+  final void Function(BusRouteStop r)? onAlight;
 
   const _StopList({
     required this.stops,
     required this.stopName,
     required this.fromStopCode,
     required this.sgNow,
+    this.onAlight,
   });
 
   @override
   Widget build(BuildContext context) {
     final today = dayTypeOf(sgNow);
     final scheme = Theme.of(context).colorScheme;
-    final alight = PlatformFeatures.current.alightAlert;
+    final alight = PlatformFeatures.current.alightAlert && onAlight != null;
 
     return ListView.builder(
       padding: const EdgeInsets.only(bottom: 24),
@@ -277,7 +305,7 @@ class _StopList extends StatelessWidget {
               icon: const Icon(Icons.more_horiz),
               onSelected: (v) {
                 if (v == 'open') openStop();
-                // 'alight' is wired by the get-off alert tasks (13, 19).
+                if (v == 'alight') onAlight?.call(r);
               },
               itemBuilder: (_) => [
                 const PopupMenuItem(value: 'open', child: Text('Open stop')),

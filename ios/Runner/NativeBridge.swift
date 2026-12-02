@@ -1,5 +1,6 @@
 import ActivityKit
 import BackgroundTasks
+import CoreLocation
 import Flutter
 import UIKit
 
@@ -15,6 +16,8 @@ final class NativeBridge: NSObject {
   static let shared = NativeBridge()
 
   private var channel: FlutterMethodChannel?
+  /// CLBackgroundActivitySession (iOS 17+) during a get-off alert.
+  private var backgroundActivity: AnyObject?
 
   /// Must be called before the app finishes launching.
   func registerBackgroundTask() {
@@ -45,6 +48,17 @@ final class NativeBridge: NSObject {
       result(nil)
     case "scheduleRefresh":
       scheduleRefresh()
+      result(nil)
+    case "startBackgroundActivity":
+      if #available(iOS 17.0, *), backgroundActivity == nil {
+        backgroundActivity = CLBackgroundActivitySession()
+      }
+      result(nil)
+    case "stopBackgroundActivity":
+      if #available(iOS 17.0, *) {
+        (backgroundActivity as? CLBackgroundActivitySession)?.invalidate()
+      }
+      backgroundActivity = nil
       result(nil)
     case "cancelRefresh":
       BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: Self.refreshTaskId)

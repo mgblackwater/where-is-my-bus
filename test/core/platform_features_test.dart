@@ -11,17 +11,27 @@ void main() {
   test('what has shipped on each platform', () {
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     var f = PlatformFeatures.current;
-    expect([f.widget, f.liveActivity, f.alerts], everyElement(isTrue));
+    expect([
+      f.widget,
+      f.liveActivity,
+      f.alerts,
+      f.alightAlert,
+    ], everyElement(isTrue));
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     f = PlatformFeatures.current;
-    expect([f.widget, f.liveActivity, f.alerts], everyElement(isFalse));
+    expect([
+      f.widget,
+      f.liveActivity,
+      f.alerts,
+      f.alightAlert,
+    ], everyElement(isFalse));
 
     for (final p in [TargetPlatform.iOS, TargetPlatform.android]) {
       debugDefaultTargetPlatformOverride = p;
       final f = PlatformFeatures.current;
       expect(f.map, isTrue, reason: '$p');
       expect(
-        [f.alightAlert, f.siri, f.pinShortcut, f.qsTile],
+        [f.siri, f.pinShortcut, f.qsTile],
         everyElement(isFalse),
         reason: '$p',
       );
